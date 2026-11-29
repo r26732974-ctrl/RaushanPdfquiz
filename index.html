@@ -55,6 +55,13 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
 @media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:1fr}.auth-card{padding:22px}.brand h1{font-size:15px}}
 </style>
 </head>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/RaushanPdfquiz/service-worker.js");
+  });
+}
+ </script>
 <body>
 <section id="authView" class="auth-wrap">
  <div class="auth-card">
