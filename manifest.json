@@ -1,0 +1,11 @@
+{
+  "name": "Bihar Board Study Library",
+  "short_name": "Study Library",
+  "description": "Bihar Board Classes 8-12 Study Library",
+  "start_url": "/RaushanPdfquiz/",
+  "scope": "/RaushanPdfquiz/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait"
+}
