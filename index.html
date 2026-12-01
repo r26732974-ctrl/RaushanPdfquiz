@@ -208,18 +208,30 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    });
    if(!data?.length) grid.innerHTML='<div class="empty">अभी कोई class उपलब्ध नहीं है।</div>';
  }
- function resetSelection(){selectedSubject=null;selectedBook=null;selectedFolder=null;stack=[];}
+ function resetSelection(){selectedSubject=null;selectedBook=null;selectedFolder=null;folderPath=[];}
  async function openClass(row){
    selectedClass=row; resetSelection(); $('libraryArea').classList.remove('hidden');
    await showSubjects();
    $('libraryArea').scrollIntoView({behavior:'smooth',block:'start'});
  }
  function setBreadcrumb(){
-   const bits=[`Class ${selectedClass?.class_number||''}`];
-   if(selectedSubject) bits.push(selectedSubject.name);
-   if(selectedBook) bits.push(selectedBook.title);
-   if(selectedFolder) bits.push(selectedFolder.name);
-   $('breadcrumb').innerHTML=bits.map((x,i)=>`<span class="crumb">${escapeText(x)}</span>${i<bits.length-1?'<span>›</span>':''}`).join('');
+   const crumbs=[{label:`Class ${selectedClass?.class_number||''}`,go:()=>showSubjects()}];
+   if(selectedSubject) crumbs.push({label:selectedSubject.name,go:()=>showBooks(selectedSubject)});
+   if(selectedBook) crumbs.push({label:selectedBook.title,go:()=>showFolders(selectedBook)});
+   folderPath.forEach((folder,index)=>{
+     crumbs.push({label:folder.name,go:()=>showSubfolders(folder,{push:false,keep:index+1})});
+   });
+   const box=$('breadcrumb');box.innerHTML='';
+   crumbs.forEach((crumb,index)=>{
+     if(index){const sep=document.createElement('span');sep.textContent='›';box.appendChild(sep);}
+     const button=document.createElement('button');button.type='button';
+     button.className='crumb'+(index===crumbs.length-1?' current':'');
+     button.textContent=crumb.label;
+     button.setAttribute('aria-label',`Go to ${crumb.label}`);
+     if(index!==crumbs.length-1)button.addEventListener('click',crumb.go);
+     else button.disabled=true;
+     box.appendChild(button);
+   });
  }
  function setAdminForm(html){
    const box=$('adminActions');
@@ -240,7 +252,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    wrap.append(input,button); return wrap;
  }
  async function showSubjects(){
-   selectedBook=null;selectedFolder=null;setBreadcrumb();$('listHeading').textContent='Subjects';
+   selectedSubject=null;selectedBook=null;selectedFolder=null;folderPath=[];setBreadcrumb();$('listHeading').textContent='Subjects';
    $('backBtn').classList.add('hidden');
    setAdminForm('');
    if(isAdmin){
@@ -254,7 +266,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    renderList(data,error,'subject');
  }
  async function showBooks(subject){
-   selectedSubject=subject;selectedBook=null;selectedFolder=null;setBreadcrumb();$('listHeading').textContent='Study Material';
+   selectedSubject=subject;selectedBook=null;selectedFolder=null;folderPath=[];setBreadcrumb();$('listHeading').textContent='Study Material';
    $('backBtn').classList.remove('hidden');$('backBtn').onclick=showSubjects;
    setAdminForm('');
    if(isAdmin){
@@ -267,7 +279,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    renderList(data,error,'book');
  }
  async function showFolders(book){
-   selectedBook=book;selectedFolder=null;setBreadcrumb();$('listHeading').textContent='Notes';
+   selectedBook=book;selectedFolder=null;folderPath=[];setBreadcrumb();$('listHeading').textContent='Notes';
    $('backBtn').classList.remove('hidden');$('backBtn').onclick=()=>showBooks(selectedSubject);
    setAdminForm('');
    if(isAdmin){
@@ -279,9 +291,24 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    const {data,error}=await supabase.from('folders').select('id,name').eq('book_id',book.id).is('parent_id',null).order('name');
    renderList(data,error,'folder');
  }
- async function showSubfolders(folder){
+ async function showSubfolders(folder,options={}){
+   if(options.push===false){
+     folderPath=folderPath.slice(0,options.keep||1);
+   }else{
+     const existing=folderPath.findIndex(x=>x.id===folder.id);
+     if(existing>=0) folderPath=folderPath.slice(0,existing+1);
+     else folderPath.push(folder);
+   }
    selectedFolder=folder;setBreadcrumb();$('listHeading').textContent='Chapters';
-   $('backBtn').classList.remove('hidden');$('backBtn').onclick=()=>showFolders(selectedBook);
+   $('backBtn').classList.remove('hidden');
+   $('backBtn').onclick=()=>{
+     if(folderPath.length>1){
+       const parent=folderPath[folderPath.length-2];
+       showSubfolders(parent,{push:false,keep:folderPath.length-1});
+     }else{
+       showFolders(selectedBook);
+     }
+   };
    setAdminForm('');
    if(isAdmin){
      $('adminActions').appendChild(addForm('Chapter name','नया Chapter नाम','Add Chapter',async name=>{
@@ -407,7 +434,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    if(supabase) await supabase.auth.signOut();
    currentUser=null;isAdmin=false;appView.classList.add('hidden');authView.classList.remove('hidden');setMode('login');
  });
- $('backBtn').addEventListener('click',showSubjects);
+ $('backBtn').addEventListener('click',()=>{if(folderPath.length>1){const parent=folderPath[folderPath.length-2];showSubfolders(parent,{push:false,keep:folderPath.length-1});}else if(folderPath.length===1){showFolders(selectedBook);}else if(selectedBook){showBooks(selectedSubject);}else if(selectedSubject){showSubjects();}else{loadClasses();}});
 
  async function start(){
    if(!initSupabase())return;
