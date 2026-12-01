@@ -44,13 +44,32 @@ input:focus,select:focus{border-color:#6288f5;box-shadow:0 0 0 3px #2563eb18}
 .item-list{display:grid;gap:9px}
 .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .item-main{min-width:0}.item-main strong{display:block;overflow-wrap:anywhere}.item-main small{color:var(--muted)}
-.item button{flex-shrink:0}.item-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.item-actions .btn{padding:8px 10px;font-size:12px}
+.item button{flex-shrink:0}.item-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.item-actions .btn{padding:10px 13px;font-size:13px;min-height:40px}
 .admin-tag{font-size:11px;background:#fef3c7;color:#92400e;padding:5px 8px;border-radius:20px;font-weight:800}
 .empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:13px;background:#fafcff}
 .modalform{display:grid;grid-template-columns:1fr auto;gap:8px}
 footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
 @media(max-width:700px){.wrap{padding:14px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.toprow{align-items:flex-start}.userbar{flex-direction:column;align-items:flex-end}.hero{padding:20px}.hero h2{font-size:21px}}
 @media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:1fr}.auth-card{padding:22px}.brand h1{font-size:15px}}
+
+/* Full-screen level navigation and approved subject screen */
+.screen-enter{animation:screenEnter .22s ease-out}
+@keyframes screenEnter{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.subject-hero{display:flex;align-items:center;gap:18px;margin:10px 0 22px;padding:22px;border-radius:24px;color:#fff;background:linear-gradient(110deg,#0875ee,#4f36e8 65%,#8b20ec);box-shadow:0 12px 28px #4f46e533}
+.subject-symbol{width:94px;height:94px;flex:0 0 94px;display:grid;place-items:center;border-right:2px solid #ffffff80;font-size:58px}
+.subject-hero h2{font-size:clamp(25px,5vw,38px);margin:0 0 6px}
+.subject-hero p{font-size:15px;color:#f0eaff;margin:0;font-weight:700}
+.level-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}
+.level-heading h2{margin:0;font-size:22px;color:#1e1b4b}
+.level-count{background:#eeeaff;color:#4338ca;border-radius:22px;padding:9px 14px;font-weight:800}
+.item-list.subject-list{gap:12px}
+.item-list.subject-list .item{border-radius:22px;padding:17px 16px;min-height:86px;box-shadow:0 5px 14px #312e8110}
+.item-list.subject-list .item-main strong{font-size:17px;color:#171b55}
+.item-list.subject-list .item-main small{font-size:13px}
+.item-list.subject-list .item-actions .btn{border-radius:22px;padding:10px 14px}
+.back-wide{border:1.5px solid #8b5cf6;background:#fff;color:#4f20d8;border-radius:28px;padding:12px 20px;font-weight:800}
+@media(max-width:480px){.subject-hero{padding:17px;gap:12px}.subject-symbol{width:70px;height:76px;flex-basis:70px;font-size:44px}.subject-hero p{font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -87,7 +106,9 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
   </div>
   <div id="libraryArea" class="hidden">
    <div class="breadcrumb" id="breadcrumb"></div>
-   <div class="section-title"><h2 id="listHeading">Subjects</h2><button id="backBtn" class="btn ghost hidden" type="button">← Back</button></div>
+   <div id="subjectHero" class="subject-hero hidden"></div>
+   <div class="level-heading"><h2 id="listHeading">Subjects</h2><span id="levelCount" class="level-count hidden"></span></div>
+   <div class="section-title" style="justify-content:flex-end;margin-top:0"><button id="backBtn" class="back-wide hidden" type="button">← Back</button></div>
    <div id="adminActions" class="panel hidden"></div>
    <div id="itemList" class="item-list"></div>
   </div>
@@ -211,16 +232,34 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    if(!data?.length) grid.innerHTML='<div class="empty">अभी कोई class उपलब्ध नहीं है।</div>';
  }
  function resetSelection(){selectedSubject=null;selectedBook=null;selectedFolder=null;folderPath=[];}
+ function animateScreen(){
+   const area=$('libraryArea');
+   area.classList.remove('screen-enter');
+   void area.offsetWidth;
+   area.classList.add('screen-enter');
+   window.scrollTo({top:0,behavior:'smooth'});
+ }
+ function setLevelCount(count){
+   const el=$('levelCount');
+   if(typeof count==='number'){el.textContent='Total: '+count;el.classList.remove('hidden');}
+   else{el.classList.add('hidden');el.textContent='';}
+ }
+ function setScreenTitle(title){
+   $('listHeading').textContent=title;
+   animateScreen();
+ }
+
  async function openClass(row){
    selectedClass=row; resetSelection();
    $('homeView').classList.add('hidden');
    $('libraryArea').classList.remove('hidden');
    await showSubjects();
-   $('libraryArea').scrollIntoView({behavior:'smooth',block:'start'});
+   animateScreen();
  }
  function returnToClasses(){
    selectedClass=null; resetSelection();
    $('libraryArea').classList.add('hidden');
+   $('subjectHero').classList.add('hidden');$('subjectHero').innerHTML='';setLevelCount(null);
    $('homeView').classList.remove('hidden');
    window.scrollTo({top:0,behavior:'smooth'});
  }
@@ -262,8 +301,10 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    wrap.append(input,button); return wrap;
  }
  async function showSubjects(){
-   selectedSubject=null;selectedBook=null;selectedFolder=null;folderPath=[];setBreadcrumb();$('listHeading').textContent='Subjects';
-   $('backBtn').classList.remove('hidden');
+   selectedSubject=null;selectedBook=null;selectedFolder=null;folderPath=[];
+   $('subjectHero').classList.add('hidden');$('subjectHero').innerHTML='';
+   setLevelCount(null);setBreadcrumb();$('listHeading').textContent='Subjects';
+   $('backBtn').classList.remove('hidden');$('backBtn').textContent='← Back to Classes';
    $('backBtn').onclick=returnToClasses;
    setAdminForm('');
    if(isAdmin){
@@ -274,11 +315,15 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
      $('adminActions').appendChild(f);
    }
    const {data,error}=await supabase.from('subjects').select('id,name').eq('class_id',selectedClass.id).order('name');
-   renderList(data,error,'subject');
+   renderList(data,error,'subject'); animateScreen();
  }
  async function showBooks(subject){
-   selectedSubject=subject;selectedBook=null;selectedFolder=null;folderPath=[];setBreadcrumb();$('listHeading').textContent='Study Material';
-   $('backBtn').classList.remove('hidden');$('backBtn').onclick=showSubjects;
+   selectedSubject=subject;selectedBook=null;selectedFolder=null;folderPath=[];setBreadcrumb();
+   const subjectIcon=/physics/i.test(subject.name)?'⚛️':/chem/i.test(subject.name)?'🧪':/bio/i.test(subject.name)?'🧬':/math/i.test(subject.name)?'📐':'📘';
+   $('subjectHero').innerHTML=`<div class="subject-symbol">${subjectIcon}</div><div><h2>${escapeText(subject.name)}</h2><p>Study Material &amp; Notes</p></div>`;
+   $('subjectHero').classList.remove('hidden');
+   $('listHeading').textContent='Study Material';
+   $('backBtn').classList.remove('hidden');$('backBtn').textContent='← Back to Subjects';$('backBtn').onclick=showSubjects;
    setAdminForm('');
    if(isAdmin){
      $('adminActions').appendChild(addForm('Study Material name','नया Study Material नाम','Add Study Material',async title=>{
@@ -287,11 +332,13 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
      }));
    }
    const {data,error}=await supabase.from('books').select('id,title').eq('subject_id',subject.id).order('title');
-   renderList(data,error,'book');
+   renderList(data,error,'book'); animateScreen();
  }
  async function showFolders(book){
-   selectedBook=book;selectedFolder=null;folderPath=[];setBreadcrumb();$('listHeading').textContent='Notes';
-   $('backBtn').classList.remove('hidden');$('backBtn').onclick=()=>showBooks(selectedSubject);
+   selectedBook=book;selectedFolder=null;folderPath=[];setBreadcrumb();
+   $('subjectHero').classList.add('hidden');$('subjectHero').innerHTML='';setLevelCount(null);
+   $('listHeading').textContent='Notes';
+   $('backBtn').classList.remove('hidden');$('backBtn').textContent='← Back to Study Material';$('backBtn').onclick=()=>showBooks(selectedSubject);
    setAdminForm('');
    if(isAdmin){
      $('adminActions').appendChild(addForm('Notes name','नया Notes नाम','Add Notes',async name=>{
@@ -300,7 +347,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
      }));
    }
    const {data,error}=await supabase.from('folders').select('id,name').eq('book_id',book.id).is('parent_id',null).order('name');
-   renderList(data,error,'folder');
+   renderList(data,error,'folder'); animateScreen();
  }
  async function showSubfolders(folder,options={}){
    if(options.push===false){
@@ -310,8 +357,8 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
      if(existing>=0) folderPath=folderPath.slice(0,existing+1);
      else folderPath.push(folder);
    }
-   selectedFolder=folder;setBreadcrumb();$('listHeading').textContent='Chapters';
-   $('backBtn').classList.remove('hidden');
+   selectedFolder=folder;setBreadcrumb();$('subjectHero').classList.add('hidden');$('subjectHero').innerHTML='';setLevelCount(null);$('listHeading').textContent='Chapters';
+   $('backBtn').classList.remove('hidden');$('backBtn').textContent='← Back';
    $('backBtn').onclick=()=>{
      if(folderPath.length>1){
        const parent=folderPath[folderPath.length-2];
@@ -342,6 +389,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    (foldersRes.data||[]).forEach(x=>addItem(list,'📖',x.name,'Open chapter',()=>showSubfolders(x), isAdmin?{edit:()=>editName('folders',x,'name',()=>showSubfolders(folder),'Chapter'),remove:()=>deleteRow('folders',x,()=>showSubfolders(folder),'Chapter')}:null));
    (materialsRes.data||[]).forEach(x=>addItem(list,x.file_type==='pdf'?'📕':'🖼️',x.title,(x.file_type||'file').toUpperCase(),()=>openMaterial(x), isAdmin?{edit:()=>editMaterial(x),replace:()=>replaceMaterial(x),remove:()=>deleteMaterial(x)}:null));
    if(!foldersRes.data?.length&&!materialsRes.data?.length)list.innerHTML='<div class="empty">इस folder में अभी सामग्री नहीं है।</div>';
+   animateScreen();
  }
  function addItem(list,icon,title,tag,action,adminActions=null){
    const row=document.createElement('div');row.className='item';
@@ -402,7 +450,8 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    await showSubfolders(selectedFolder);
  }
  function renderList(data,error,type){
-   const list=$('itemList');list.innerHTML='';
+   const list=$('itemList');list.classList.add('subject-list');list.innerHTML='';
+   setLevelCount(error?null:(data||[]).length);
    if(error){showMessage(list,'Data load नहीं हुआ: '+error.message,'error');return;}
    if(!data?.length){list.innerHTML='<div class="empty">अभी यहाँ कोई सामग्री नहीं है।</div>';return;}
    data.forEach(row=>{
@@ -445,7 +494,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    if(supabase) await supabase.auth.signOut();
    currentUser=null;isAdmin=false;appView.classList.add('hidden');authView.classList.remove('hidden');setMode('login');
  });
- $('backBtn').addEventListener('click',()=>{if(folderPath.length>1){const parent=folderPath[folderPath.length-2];showSubfolders(parent,{push:false,keep:folderPath.length-1});}else if(folderPath.length===1){showFolders(selectedBook);}else if(selectedBook){showBooks(selectedSubject);}else if(selectedSubject){showSubjects();}else{loadClasses();}});
+ // Back navigation is assigned by the active screen so it always moves exactly one level.
 
  async function start(){
    if(!initSupabase())return;
