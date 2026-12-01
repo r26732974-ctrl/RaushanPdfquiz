@@ -3,41 +3,371 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#047857">
-<link rel="manifest" href="/RaushanPdfquiz/manifest.json">
-<link rel="icon" href="/RaushanPdfquiz/app-icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#172554">
 <title>Bihar Board Study Library</title>
 <style>
-:root{--ink:#172033;--muted:#64748b;--line:#e5eaf2;--bg:#f5f7fc;--white:#fff;--green:#047857}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}.wrap{max-width:1120px;margin:auto;padding:16px}
-.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 15%,#d1fae5,transparent 35%),radial-gradient(circle at 90% 85%,#ede9fe,transparent 34%),#f8fafc}.auth-card{width:min(100%,430px);background:white;border:1px solid #e7eaf2;border-radius:24px;padding:28px;box-shadow:0 20px 60px #17255418}.brandmark{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;color:#fff;font-size:25px;font-weight:900;background:linear-gradient(135deg,#059669,#16a34a);box-shadow:0 8px 20px #05966944}h1,h2,h3,p{margin-top:0}.auth-card h1{font-size:24px;margin:16px 0 5px}.sub{color:var(--muted);font-size:14px;line-height:1.5}.tabs{display:flex;gap:8px;background:#f1f5f9;padding:5px;border-radius:12px;margin:20px 0}.tabs button{flex:1;padding:10px;border-radius:9px;background:transparent;color:#475569;font-weight:700}.tabs button.active{background:#fff;color:#047857;box-shadow:0 2px 8px #0f172a12}.field{display:block;margin:13px 0}.field span{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#334155}input,select{width:100%;padding:13px 14px;border:1px solid #d8deea;border-radius:11px;background:#fff;outline:none;color:#172033}input:focus,select:focus{border-color:#34a576;box-shadow:0 0 0 3px #05966918}.btn{padding:12px 16px;border-radius:11px;font-weight:750}.btn:disabled{opacity:.55;cursor:wait}.primary{color:white;background:linear-gradient(100deg,#059669,#16a34a)}.secondary{background:#ecfdf5;color:#047857}.ghost{background:#f1f5f9;color:#334155}.danger{background:#fee2e2;color:#991b1b}.full{width:100%}.msg{padding:11px 12px;border-radius:10px;font-size:13px;margin:12px 0;line-height:1.45}.msg.error{background:#fef2f2;color:#991b1b}.msg.ok{background:#ecfdf5;color:#065f46}.msg.info{background:#eff6ff;color:#1e40af}
-.topbar{background:linear-gradient(110deg,#047857,#16a34a 60%,#059669);color:white;padding:15px 0}.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand .brandmark{width:46px;height:46px;border-radius:14px;font-size:18px;background:#ffffff20;border:1px solid #ffffff40;box-shadow:none}.brand h1{font-size:18px;margin:0}.brand small{display:block;color:#d1fae5;font-size:11px;margin-top:3px}.userbar{display:flex;align-items:center;gap:10px}.userbar span{font-size:12px;color:#e0f2fe}
-.hero{margin:18px 0;padding:23px;border-radius:22px;color:#064e3b;background:linear-gradient(115deg,#d1fae5,#ecfdf5,#fef3c7);border:1px solid #a7f3d0;box-shadow:0 10px 25px #05966912}.hero h2{font-size:25px;margin-bottom:7px;color:#047857}.hero p{margin:0;color:#334155;font-size:14px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}.section-title h2{font-size:18px;margin:0;color:#172554}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.class-card{padding:18px 10px;border:0;border-radius:17px;background:white;text-align:center;box-shadow:0 5px 16px #0f172a08;min-height:110px;color:white}.class-card strong{display:block;font-size:26px;color:white}.class-card span{font-size:12px;color:white;font-weight:650}.class-card:nth-child(1){background:linear-gradient(135deg,#0284c7,#2563eb)}.class-card:nth-child(2){background:linear-gradient(135deg,#16a34a,#059669)}.class-card:nth-child(3){background:linear-gradient(135deg,#9333ea,#6d28d9)}.class-card:nth-child(4){background:linear-gradient(135deg,#f97316,#ea580c)}.class-card:nth-child(5){background:linear-gradient(135deg,#e11d48,#ec4899)}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{padding:16px;border-radius:16px;background:white;border:1px solid var(--line);display:flex;align-items:center;gap:12px;text-align:left;color:var(--ink);font-weight:750}.tile .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:#ecfdf5}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin:14px 0}.panel h3{font-size:16px;margin-bottom:12px}.actions{display:flex;flex-wrap:wrap;gap:8px}.breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:13px;margin:15px 0}.crumb{color:#047857;background:#ecfdf5;border-radius:8px;padding:6px 9px;font-weight:700}.item-list{display:grid;gap:9px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}.item-main{min-width:0}.item-main strong{display:block;overflow-wrap:anywhere}.item-main small{color:var(--muted)}.item button{flex-shrink:0}.admin-tag{font-size:11px;background:#fef3c7;color:#92400e;padding:5px 8px;border-radius:20px;font-weight:800}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:13px;background:#fafcff}.modalform{display:grid;grid-template-columns:1fr auto;gap:8px}.credit{text-align:center;color:#047857;font-size:12px;font-weight:800;padding:25px 10px 10px}footer{text-align:center;color:#94a3b8;font-size:11px;padding:8px 10px}
-@media(max-width:700px){.wrap{padding:14px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.toprow{align-items:flex-start}.userbar{flex-direction:column;align-items:flex-end}.hero{padding:20px}.hero h2{font-size:21px}}@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:1fr}.auth-card{padding:22px}.brand h1{font-size:15px}}
+:root{--navy:#172554;--blue:#2563eb;--purple:#6d28d9;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--bg:#f5f7fc;--white:#fff;--green:#0f9d75;--red:#dc2626}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.hidden{display:none!important}.wrap{max-width:1120px;margin:auto;padding:18px}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 15%,#dbeafe,transparent 34%),radial-gradient(circle at 90% 85%,#ede9fe,transparent 34%),#f8fafc}
+.auth-card{width:min(100%,430px);background:white;border:1px solid #e7eaf2;border-radius:24px;padding:28px;box-shadow:0 20px 60px #17255418}
+.brandmark{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;color:#fff;font-size:25px;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 8px 20px #4f46e544}
+h1,h2,h3,p{margin-top:0}.auth-card h1{font-size:24px;margin:16px 0 5px}.sub{color:var(--muted);font-size:14px;line-height:1.5}
+.tabs{display:flex;gap:8px;background:#f1f5f9;padding:5px;border-radius:12px;margin:20px 0}
+.tabs button{flex:1;padding:10px;border-radius:9px;background:transparent;color:#475569;font-weight:700}
+.tabs button.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px #0f172a12}
+.field{display:block;margin:13px 0}.field span{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#334155}
+input,select{width:100%;padding:13px 14px;border:1px solid #d8deea;border-radius:11px;background:#fff;outline:none;color:#172033}
+input:focus,select:focus{border-color:#6288f5;box-shadow:0 0 0 3px #2563eb18}
+.btn{padding:12px 16px;border-radius:11px;font-weight:750;transition:.15s}.btn:disabled{opacity:.55;cursor:wait}
+.primary{color:white;background:linear-gradient(100deg,#2563eb,#6d28d9)}.secondary{background:#eef2ff;color:#3730a3}.ghost{background:#f1f5f9;color:#334155}.danger{background:#fee2e2;color:#991b1b}
+.full{width:100%}.msg{padding:11px 12px;border-radius:10px;font-size:13px;margin:12px 0;line-height:1.45}.msg.error{background:#fef2f2;color:#991b1b}.msg.ok{background:#ecfdf5;color:#065f46}.msg.info{background:#eff6ff;color:#1e40af}
+.topbar{background:linear-gradient(110deg,#172554,#3730a3 60%,#6d28d9);color:white;padding:18px 0}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand .brandmark{width:46px;height:46px;border-radius:14px;font-size:18px;background:#ffffff20;border:1px solid #ffffff40;box-shadow:none}
+.brand h1{font-size:18px;margin:0}.brand small{display:block;color:#dbeafe;font-size:11px;margin-top:3px}
+.userbar{display:flex;align-items:center;gap:10px}.userbar span{font-size:12px;color:#e0e7ff}
+.hero{margin:20px 0;padding:24px;border-radius:22px;color:white;background:linear-gradient(115deg,#1d4ed8,#6d28d9);box-shadow:0 14px 35px #4338ca26}
+.hero h2{font-size:25px;margin-bottom:7px}.hero p{margin:0;color:#e0e7ff;font-size:14px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}.section-title h2{font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.class-card{padding:18px 10px;border:1px solid var(--line);border-radius:17px;background:white;text-align:center;box-shadow:0 5px 16px #0f172a08}
+.class-card strong{display:block;font-size:22px;color:#312e81}.class-card span{font-size:12px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{padding:17px;border-radius:16px;background:white;border:1px solid var(--line);display:flex;align-items:center;gap:12px;text-align:left;color:var(--ink);font-weight:750}
+.tile .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:#eef2ff}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin:14px 0}
+.panel h3{font-size:16px;margin-bottom:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:13px;margin:15px 0}
+.crumb{color:#3730a3;background:#eef2ff;border-radius:8px;padding:6px 9px;font-weight:700}
+.item-list{display:grid;gap:9px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.item-main{min-width:0}.item-main strong{display:block;overflow-wrap:anywhere}.item-main small{color:var(--muted)}
+.item button{flex-shrink:0}
+.admin-tag{font-size:11px;background:#fef3c7;color:#92400e;padding:5px 8px;border-radius:20px;font-weight:800}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:13px;background:#fafcff}
+.modalform{display:grid;grid-template-columns:1fr auto;gap:8px}
+footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
+@media(max-width:700px){.wrap{padding:14px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.toprow{align-items:flex-start}.userbar{flex-direction:column;align-items:flex-end}.hero{padding:20px}.hero h2{font-size:21px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:1fr}.auth-card{padding:22px}.brand h1{font-size:15px}}
 </style>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/RaushanPdfquiz/service-worker.js'));}</script>
 </head>
 <body>
-<section id="authView" class="auth-wrap"><div class="auth-card"><div class="brandmark">BB</div><h1>Bihar Board Study Library</h1><p class="sub">Class 8–12 के Notes, Books, PYQ और Question Bank एक जगह।</p><div class="tabs"><button id="loginTab" class="active" type="button">Login</button><button id="signupTab" type="button">Create account</button></div><div id="signupNameWrap" class="field hidden"><span>पूरा नाम</span><input id="fullName" autocomplete="name" placeholder="अपना नाम लिखें"></div><label class="field"><span>Email</span><input id="email" type="email" autocomplete="email" placeholder="Email address"></label><label class="field"><span>Password</span><input id="password" type="password" autocomplete="current-password" placeholder="Password"></label><button id="authButton" class="btn primary full" type="button">Login</button><div id="authMessage" aria-live="polite"></div><p class="sub" style="margin:15px 0 0;font-size:12px">यह अध्ययन सामग्री के लिए बनाया गया प्लेटफॉर्म है। अपना पासवर्ड किसी के साथ साझा न करें।</p></div></section>
-<section id="appView" class="hidden"><header class="topbar"><div class="wrap toprow"><div class="brand"><div class="brandmark">BB</div><div><h1>Bihar Board Study Library</h1><small>विद्या ददाति विनयम् · Class 8–12</small></div></div><div class="userbar"><span id="userLabel"></span><span id="roleLabel"></span><button id="logoutBtn" class="btn ghost" type="button">Logout</button></div></div></header><main class="wrap"><div class="hero"><h2 id="welcomeHeading">Welcome Back, Raushan! 📚</h2><p>अपनी कक्षा चुनें और Notes, Books, PYQ तथा Question Bank पढ़ें।</p></div><div class="panel"><div class="section-title"><h2>Study Shortcuts</h2></div><div class="tiles"><div class="tile"><span class="ico">📚</span>Books & Chapters</div><div class="tile"><span class="ico">📝</span>Notes</div><div class="tile"><span class="ico">📄</span>Year-wise PYQ</div><div class="tile"><span class="ico">✍️</span>Handwritten Notes</div><div class="tile"><span class="ico">❓</span>Question Bank</div><div class="tile"><span class="ico">🎯</span>Study Library</div></div></div><div id="adminPanel" class="panel hidden"><div class="section-title"><h2>Admin Dashboard</h2><span class="admin-tag">ADMIN ACCESS</span></div><p class="sub">पहले कक्षा चुनें, फिर Subject → Book → Folder बनाएं। सामग्री PDF या image के रूप में upload करें।</p><div id="adminHint" class="msg info">Admin tools देखने के लिए कोई कक्षा चुनें।</div></div><div class="section-title"><h2>अपनी कक्षा चुनें</h2></div><div id="classGrid" class="grid"><div class="empty">कक्षाएं लोड हो रही हैं…</div></div><div id="libraryArea" class="hidden"><div class="breadcrumb" id="breadcrumb"></div><div class="section-title"><h2 id="listHeading">Subjects</h2><button id="backBtn" class="btn ghost hidden" type="button">← Back</button></div><div id="adminActions" class="panel hidden"></div><div id="itemList" class="item-list"></div></div><div class="credit">Developed by Raushan ❤️</div><footer>Bihar Board Study Library · अध्ययन के उद्देश्य से</footer></main></section>
+<section id="authView" class="auth-wrap">
+ <div class="auth-card">
+  <div class="brandmark">BB</div>
+  <h1>Bihar Board Study Library</h1>
+  <p class="sub">Class 8–12 के Notes, Books, PYQ और Question Bank एक जगह।</p>
+  <div class="tabs"><button id="loginTab" class="active" type="button">Login</button><button id="signupTab" type="button">Create account</button></div>
+  <div id="signupNameWrap" class="field hidden"><span>पूरा नाम</span><input id="fullName" autocomplete="name" placeholder="अपना नाम लिखें"></div>
+  <label class="field"><span>Email</span><input id="email" type="email" autocomplete="email" placeholder="Email address"></label>
+  <label class="field"><span>Password</span><input id="password" type="password" autocomplete="current-password" placeholder="Password"></label>
+  <button id="authButton" class="btn primary full" type="button">Login</button>
+  <div id="authMessage" aria-live="polite"></div>
+  <p class="sub" style="margin:15px 0 0;font-size:12px">यह अध्ययन सामग्री के लिए बनाया गया प्लेटफॉर्म है। अपना पासवर्ड किसी के साथ साझा न करें।</p>
+ </div>
+</section>
+
+<section id="appView" class="hidden">
+ <header class="topbar"><div class="wrap toprow">
+  <div class="brand"><div class="brandmark">BB</div><div><h1>Bihar Board Study Library</h1><small>विद्या ददाति विनयम् · Class 8–12</small></div></div>
+  <div class="userbar"><span id="userLabel"></span><span id="roleLabel"></span><button id="logoutBtn" class="btn ghost" type="button">Logout</button></div>
+ </div></header>
+ <main class="wrap">
+  <div class="hero"><h2>पढ़ाई अब एक ही जगह 📚</h2><p>अपनी कक्षा चुनें और Study Material, Notes, Chapter तथा PYQ पढ़ें।</p></div>
+  <div id="adminPanel" class="panel hidden">
+   <div class="section-title"><h2>Admin Dashboard</h2><span class="admin-tag">ADMIN ACCESS</span></div>
+   <p class="sub">पहले कक्षा चुनें, फिर Subject → Study Material → Notes → Chapter बनाएं। सामग्री PDF या image के रूप में upload करें।</p>
+   <div id="adminHint" class="msg info">Admin tools देखने के लिए कोई कक्षा चुनें।</div>
+  </div>
+  <div class="section-title"><h2>अपनी कक्षा चुनें</h2></div>
+  <div id="classGrid" class="grid"><div class="empty">कक्षाएं लोड हो रही हैं…</div></div>
+  <div id="libraryArea" class="hidden">
+   <div class="breadcrumb" id="breadcrumb"></div>
+   <div class="section-title"><h2 id="listHeading">Subjects</h2><button id="backBtn" class="btn ghost hidden" type="button">← Back</button></div>
+   <div id="adminActions" class="panel hidden"></div>
+   <div id="itemList" class="item-list"></div>
+  </div>
+  <footer>Bihar Board Study Library · अध्ययन के उद्देश्य से</footer>
+ </main>
+</section>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(()=>{'use strict';const SUPABASE_URL='https://vzxpbgzgriyjpmmcaejs.supabase.co';const SUPABASE_ANON_KEY='sb_publishable_lvpy4LTNXzxZI-g4oTYicA_tWhbhhaz';const BUCKET='study-materials';const $=id=>document.getElementById(id);const authView=$('authView'),appView=$('appView');let supabase=null,currentUser=null,isAdmin=false,authMode='login';let selectedClass=null,selectedSubject=null,selectedBook=null,selectedFolder=null;
-function showMessage(target,text,type='info'){target.innerHTML='';const div=document.createElement('div');div.className='msg '+type;div.textContent=text;target.appendChild(div)}function clearMessage(target){target.innerHTML=''}function escapeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function configReady(){return SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('PASTE_')&&SUPABASE_ANON_KEY.length>20&&!SUPABASE_ANON_KEY.includes('PASTE_')}
-function setMode(mode){authMode=mode;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('signupNameWrap').classList.toggle('hidden',mode!=='signup');$('authButton').textContent=mode==='login'?'Login':'Create account';$('password').autocomplete=mode==='login'?'current-password':'new-password';clearMessage($('authMessage'))}$('loginTab').addEventListener('click',()=>setMode('login'));$('signupTab').addEventListener('click',()=>setMode('signup'));
-function initSupabase(){if(!window.supabase||!window.supabase.createClient){showMessage($('authMessage'),'Supabase library load नहीं हुई। Internet चालू करके page refresh करें।','error');return false}if(!configReady()){showMessage($('authMessage'),'Supabase URL या Publishable key placeholder है।','error');return false}try{supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);return true}catch(err){showMessage($('authMessage'),'Supabase setup error: '+err.message,'error');return false}}
-async function handleAuth(){clearMessage($('authMessage'));if(!supabase&&!initSupabase())return;const email=$('email').value.trim(),password=$('password').value;if(!email||!password){showMessage($('authMessage'),'Email और password दोनों भरें।','error');return}if(password.length<6){showMessage($('authMessage'),'Password कम-से-कम 6 characters का होना चाहिए।','error');return}const btn=$('authButton');btn.disabled=true;btn.textContent='Please wait…';try{if(authMode==='login'){const{data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;if(data.user)await enterApp(data.user)}else{const fullName=$('fullName').value.trim();if(!fullName)throw new Error('अपना पूरा नाम लिखें।');const{data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});if(error)throw error;if(data.session&&data.user)await enterApp(data.user);else showMessage($('authMessage'),'Account request सफल हुई। Email confirmation की जरूरत हो सकती है; अपने email में confirmation link देखें।','ok')}}catch(err){showMessage($('authMessage'),friendlyError(err),'error')}finally{btn.disabled=false;btn.textContent=authMode==='login'?'Login':'Create account'}}function friendlyError(err){const m=String(err?.message||err||'Unknown error');if(/invalid login credentials/i.test(m))return'Email या password सही नहीं है।';if(/email not confirmed/i.test(m))return'Email अभी confirm नहीं हुआ है। अपने email में confirmation link खोलें।';if(/failed to fetch|network/i.test(m))return'Internet या Supabase connection में समस्या है।';return m}$('authButton').addEventListener('click',handleAuth);$('password').addEventListener('keydown',e=>{if(e.key==='Enter')handleAuth()});$('email').addEventListener('keydown',e=>{if(e.key==='Enter')handleAuth()});
-async function enterApp(user){currentUser=user;const{data:profile,error}=await supabase.from('profiles').select('full_name,role').eq('id',user.id).maybeSingle();if(error)throw error;if(!profile)throw new Error('Profile नहीं मिला। Supabase profiles table check करें।');isAdmin=profile.role==='admin';$('userLabel').textContent=profile.full_name||user.email||'Student';$('roleLabel').textContent=isAdmin?'Admin':'Student';$('welcomeHeading').textContent='Welcome Back, '+(profile.full_name||'Raushan')+'! 📚';$('adminPanel').classList.toggle('hidden',!isAdmin);authView.classList.add('hidden');appView.classList.remove('hidden');await loadClasses()}
-async function loadClasses(){const grid=$('classGrid');grid.innerHTML='<div class="empty">कक्षाएं लोड हो रही हैं…</div>';const{data,error}=await supabase.from('classes').select('id,class_number').order('class_number');if(error){grid.innerHTML='';showMessage(grid,'Classes load नहीं हुईं: '+error.message,'error');return}grid.innerHTML='';(data||[]).forEach(row=>{const b=document.createElement('button');b.type='button';b.className='class-card';b.innerHTML='<strong>Class '+escapeText(row.class_number)+'</strong><span>Bihar Board</span>';b.addEventListener('click',()=>openClass(row));grid.appendChild(b)});if(!data?.length)grid.innerHTML='<div class="empty">अभी कोई class उपलब्ध नहीं है।</div>'}
-function resetSelection(){selectedSubject=null;selectedBook=null;selectedFolder=null}async function openClass(row){selectedClass=row;resetSelection();$('libraryArea').classList.remove('hidden');await showSubjects();$('libraryArea').scrollIntoView({behavior:'smooth',block:'start'})}function setBreadcrumb(){const bits=[`Class ${selectedClass?.class_number||''}`];if(selectedSubject)bits.push(selectedSubject.name);if(selectedBook)bits.push(selectedBook.title);if(selectedFolder)bits.push(selectedFolder.name);$('breadcrumb').innerHTML=bits.map((x,i)=>`<span class="crumb">${escapeText(x)}</span>${i<bits.length-1?'<span>›</span>':''}`).join('')}function setAdminForm(html){const box=$('adminActions');box.classList.toggle('hidden',!isAdmin);box.innerHTML=isAdmin?html:''}
-function addForm(label,placeholder,buttonText,callback){const wrap=document.createElement('div');wrap.className='modalform';const input=document.createElement('input');input.placeholder=placeholder;input.setAttribute('aria-label',label);const button=document.createElement('button');button.className='btn primary';button.type='button';button.textContent=buttonText;button.addEventListener('click',async()=>{const value=input.value.trim();if(!value){input.focus();return}button.disabled=true;try{await callback(value);input.value=''}catch(e){alert(friendlyError(e))}finally{button.disabled=false}});wrap.append(input,button);return wrap}
-async function showSubjects(){selectedBook=null;selectedFolder=null;setBreadcrumb();$('listHeading').textContent='Subjects';$('backBtn').classList.add('hidden');setAdminForm('');if(isAdmin)$('adminActions').appendChild(addForm('Subject name','नया Subject नाम','Add Subject',async name=>{const{error}=await supabase.from('subjects').insert({class_id:selectedClass.id,name});if(error)throw error;await showSubjects()}));const{data,error}=await supabase.from('subjects').select('id,name').eq('class_id',selectedClass.id).order('name');renderList(data,error,'subject')}
-async function showBooks(subject){selectedSubject=subject;selectedBook=null;selectedFolder=null;setBreadcrumb();$('listHeading').textContent='Books';$('backBtn').classList.remove('hidden');$('backBtn').onclick=showSubjects;setAdminForm('');if(isAdmin)$('adminActions').appendChild(addForm('Book title','नई Book का नाम','Add Book',async title=>{const{error}=await supabase.from('books').insert({subject_id:subject.id,title});if(error)throw error;await showBooks(subject)}));const{data,error}=await supabase.from('books').select('id,title').eq('subject_id',subject.id).order('title');renderList(data,error,'book')}
-async function showFolders(book){selectedBook=book;selectedFolder=null;setBreadcrumb();$('listHeading').textContent='Folders';$('backBtn').classList.remove('hidden');$('backBtn').onclick=()=>showBooks(selectedSubject);setAdminForm('');if(isAdmin)$('adminActions').appendChild(addForm('Folder name','नया Folder नाम','Add Folder',async name=>{const{error}=await supabase.from('folders').insert({book_id:book.id,parent_id:null,name});if(error)throw error;await showFolders(book)}));const{data,error}=await supabase.from('folders').select('id,name').eq('book_id',book.id).is('parent_id',null).order('name');renderList(data,error,'folder')}
-async function showSubfolders(folder){selectedFolder=folder;setBreadcrumb();$('listHeading').textContent='Folders & Materials';$('backBtn').classList.remove('hidden');$('backBtn').onclick=()=>showFolders(selectedBook);setAdminForm('');if(isAdmin){$('adminActions').appendChild(addForm('Subfolder name','नया Subfolder नाम','Add Folder',async name=>{const{error}=await supabase.from('folders').insert({book_id:selectedBook.id,parent_id:folder.id,name});if(error)throw error;await showSubfolders(folder)}));const upload=document.createElement('div');upload.style.marginTop='12px';upload.innerHTML='<label class="field"><span>PDF / Image upload</span><input id="materialFile" type="file" accept=".pdf,image/*"></label><label class="field"><span>Material title</span><input id="materialTitle" placeholder="जैसे Chapter 1 Notes"></label><button id="uploadBtn" class="btn secondary" type="button">Upload Material</button>';$('adminActions').appendChild(upload);$('uploadBtn').addEventListener('click',uploadMaterial)}const list=$('itemList');list.innerHTML='<div class="empty">लोड हो रहा है…</div>';const[foldersRes,materialsRes]=await Promise.all([supabase.from('folders').select('id,name').eq('book_id',selectedBook.id).eq('parent_id',folder.id).order('name'),supabase.from('materials').select('id,title,file_path,file_type,created_at').eq('folder_id',folder.id).order('created_at',{ascending:false})]);list.innerHTML='';if(foldersRes.error){showMessage(list,'Folders load नहीं हुए: '+foldersRes.error.message,'error');return}if(materialsRes.error){showMessage(list,'Materials load नहीं हुए: '+materialsRes.error.message,'error');return}(foldersRes.data||[]).forEach(x=>addItem(list,'📁',x.name,'Open folder',()=>showSubfolders(x)));(materialsRes.data||[]).forEach(x=>addItem(list,x.file_type==='pdf'?'📕':'🖼️',x.title,(x.file_type||'file').toUpperCase(),()=>openMaterial(x)));if(!foldersRes.data?.length&&!materialsRes.data?.length)list.innerHTML='<div class="empty">इस folder में अभी सामग्री नहीं है।</div>'}
-function addItem(list,icon,title,tag,action){const row=document.createElement('div');row.className='item';const main=document.createElement('div');main.className='item-main';main.innerHTML=`<strong>${icon} ${escapeText(title)}</strong><small>${escapeText(tag)}</small>`;const btn=document.createElement('button');btn.className='btn secondary';btn.type='button';btn.textContent='Open';btn.addEventListener('click',action);row.append(main,btn);list.appendChild(row)}function renderList(data,error,type){const list=$('itemList');list.innerHTML='';if(error){showMessage(list,'Data load नहीं हुआ: '+error.message,'error');return}if(!data?.length){list.innerHTML='<div class="empty">अभी यहाँ कोई सामग्री नहीं है।</div>';return}data.forEach(row=>{const name=type==='book'?row.title:row.name;addItem(list,type==='subject'?'📘':type==='book'?'📚':'📁',name,'Open',()=>{if(type==='subject')showBooks(row);else if(type==='book')showFolders(row);else showSubfolders(row)})})}
-async function uploadMaterial(){const file=$('materialFile')?.files?.[0],title=$('materialTitle')?.value.trim();if(!file){alert('पहले PDF या image चुनें।');return}if(!title){alert('Material का title लिखें।');return}const btn=$('uploadBtn');btn.disabled=true;btn.textContent='Uploading…';try{const ext=(file.name.split('.').pop()||'file').toLowerCase();const safeName=crypto.randomUUID()+'.'+ext;const path=`class-${selectedClass.class_number}/book-${selectedBook.id}/folder-${selectedFolder.id}/${safeName}`;const{error:uploadError}=await supabase.storage.from(BUCKET).upload(path,file,{contentType:file.type||undefined,upsert:false});if(uploadError)throw uploadError;const fileType=file.type==='application/pdf'||ext==='pdf'?'pdf':'image';const{error:insertError}=await supabase.from('materials').insert({folder_id:selectedFolder.id,title,file_path:path,file_type:fileType,created_by:currentUser.id});if(insertError){await supabase.storage.from(BUCKET).remove([path]);throw insertError}alert('Material upload हो गया।');await showSubfolders(selectedFolder)}catch(e){alert('Upload error: '+friendlyError(e))}finally{btn.disabled=false;btn.textContent='Upload Material'}}async function openMaterial(item){const{data,error}=await supabase.storage.from(BUCKET).createSignedUrl(item.file_path,3600);if(error){alert('File open नहीं हुई: '+error.message);return}window.open(data.signedUrl,'_blank','noopener')}
-$('logoutBtn').addEventListener('click',async()=>{if(supabase)await supabase.auth.signOut();currentUser=null;isAdmin=false;appView.classList.add('hidden');authView.classList.remove('hidden');setMode('login')});$('backBtn').addEventListener('click',showSubjects);async function start(){if(!initSupabase())return;try{const{data:{session},error}=await supabase.auth.getSession();if(error)throw error;if(session?.user)await enterApp(session.user);supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){appView.classList.add('hidden');authView.classList.remove('hidden')}})}catch(err){showMessage($('authMessage'),friendlyError(err),'error')}}start();})();
+(() => {
+ 'use strict';
+ const SUPABASE_URL = "https://vzxpbgzgriyjpmmcaejs.supabase.co";
+ const SUPABASE_ANON_KEY = "sb_publishable_lvpy4LTNXzxZI-g4oTYicA_tWhbhhaz";
+ const BUCKET = "study-materials";
+ const $ = id => document.getElementById(id);
+ const authView = $('authView'), appView = $('appView');
+ let supabase = null, currentUser = null, isAdmin = false, authMode = 'login';
+ let selectedClass = null, selectedSubject = null, selectedBook = null, selectedFolder = null;
+ let stack = [];
+
+ function showMessage(target, text, type='info') {
+   target.innerHTML = '';
+   const div = document.createElement('div');
+   div.className = 'msg ' + type;
+   div.textContent = text;
+   target.appendChild(div);
+ }
+ function clearMessage(target){ target.innerHTML=''; }
+ function escapeText(value){ return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+ function configReady(){
+   return SUPABASE_URL.startsWith('https://') &&
+     !SUPABASE_URL.includes('PASTE_') &&
+     SUPABASE_ANON_KEY.length > 20 &&
+     !SUPABASE_ANON_KEY.includes('PASTE_');
+ }
+ function setMode(mode){
+   authMode=mode;
+   $('loginTab').classList.toggle('active',mode==='login');
+   $('signupTab').classList.toggle('active',mode==='signup');
+   $('signupNameWrap').classList.toggle('hidden',mode!=='signup');
+   $('authButton').textContent=mode==='login'?'Login':'Create account';
+   $('password').autocomplete=mode==='login'?'current-password':'new-password';
+   clearMessage($('authMessage'));
+ }
+ $('loginTab').addEventListener('click',()=>setMode('login'));
+ $('signupTab').addEventListener('click',()=>setMode('signup'));
+
+ function initSupabase(){
+   if(!window.supabase || !window.supabase.createClient){
+     showMessage($('authMessage'),'Supabase library load नहीं हुई। Internet चालू करके page refresh करें।','error'); return false;
+   }
+   if(!configReady()){
+     showMessage($('authMessage'),'Supabase URL या Publishable key अभी placeholder है। HTML में दोनों values सही डालकर दोबारा upload करें।','error'); return false;
+   }
+   try{
+     supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+     return true;
+   }catch(err){
+     showMessage($('authMessage'),'Supabase setup error: '+err.message,'error'); return false;
+   }
+ }
+ async function handleAuth(){
+   clearMessage($('authMessage'));
+   if(!supabase && !initSupabase()) return;
+   const email=$('email').value.trim(), password=$('password').value;
+   if(!email || !password){ showMessage($('authMessage'),'Email और password दोनों भरें।','error'); return; }
+   if(password.length<6){ showMessage($('authMessage'),'Password कम-से-कम 6 characters का होना चाहिए।','error'); return; }
+   const btn=$('authButton'); btn.disabled=true; btn.textContent='Please wait…';
+   try{
+     if(authMode==='login'){
+       const {data,error}=await supabase.auth.signInWithPassword({email,password});
+       if(error) throw error;
+       if(data.user) await enterApp(data.user);
+     }else{
+       const fullName=$('fullName').value.trim();
+       if(!fullName){ throw new Error('अपना पूरा नाम लिखें।'); }
+       const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});
+       if(error) throw error;
+       if(data.session && data.user){ await enterApp(data.user); }
+       else showMessage($('authMessage'),'Account request सफल हुई। Email confirmation की जरूरत हो सकती है; अपने email में Supabase का confirmation link देखें।','ok');
+     }
+   }catch(err){
+     showMessage($('authMessage'),friendlyError(err),'error');
+   }finally{
+     btn.disabled=false; btn.textContent=authMode==='login'?'Login':'Create account';
+   }
+ }
+ function friendlyError(err){
+   const m=String(err?.message||err||'Unknown error');
+   if(/invalid login credentials/i.test(m)) return 'Email या password सही नहीं है। Supabase में बनाया हुआ वही Admin email/password इस्तेमाल करें।';
+   if(/email not confirmed/i.test(m)) return 'Email अभी confirm नहीं हुआ है। अपने email में confirmation link खोलें।';
+   if(/failed to fetch|network/i.test(m)) return 'Internet या Supabase URL connection में समस्या है।';
+   return m;
+ }
+ $('authButton').addEventListener('click',handleAuth);
+ $('password').addEventListener('keydown',e=>{if(e.key==='Enter')handleAuth();});
+ $('email').addEventListener('keydown',e=>{if(e.key==='Enter')handleAuth();});
+
+ async function enterApp(user){
+   currentUser=user;
+   const {data:profile,error}=await supabase.from('profiles').select('full_name,role').eq('id',user.id).maybeSingle();
+   if(error) throw error;
+   if(!profile) throw new Error('Profile नहीं मिला। Supabase signup trigger और profiles table check करें।');
+   isAdmin=profile.role==='admin';
+   $('userLabel').textContent=profile.full_name || user.email || 'Student';
+   $('roleLabel').textContent=isAdmin?'Admin':'Student';
+   $('adminPanel').classList.toggle('hidden',!isAdmin);
+   authView.classList.add('hidden'); appView.classList.remove('hidden');
+   await loadClasses();
+ }
+ async function loadClasses(){
+   const grid=$('classGrid'); grid.innerHTML='<div class="empty">कक्षाएं लोड हो रही हैं…</div>';
+   const {data,error}=await supabase.from('classes').select('id,class_number').order('class_number');
+   if(error){grid.innerHTML='';showMessage(grid,'Classes load नहीं हुईं: '+error.message,'error');return;}
+   grid.innerHTML='';
+   (data||[]).forEach(row=>{
+     const b=document.createElement('button'); b.type='button'; b.className='class-card';
+     b.innerHTML='<strong>Class '+escapeText(row.class_number)+'</strong><span>Bihar Board</span>';
+     b.addEventListener('click',()=>openClass(row)); grid.appendChild(b);
+   });
+   if(!data?.length) grid.innerHTML='<div class="empty">अभी कोई class उपलब्ध नहीं है।</div>';
+ }
+ function resetSelection(){selectedSubject=null;selectedBook=null;selectedFolder=null;stack=[];}
+ async function openClass(row){
+   selectedClass=row; resetSelection(); $('libraryArea').classList.remove('hidden');
+   await showSubjects();
+   $('libraryArea').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function setBreadcrumb(){
+   const bits=[`Class ${selectedClass?.class_number||''}`];
+   if(selectedSubject) bits.push(selectedSubject.name);
+   if(selectedBook) bits.push(selectedBook.title);
+   if(selectedFolder) bits.push(selectedFolder.name);
+   $('breadcrumb').innerHTML=bits.map((x,i)=>`<span class="crumb">${escapeText(x)}</span>${i<bits.length-1?'<span>›</span>':''}`).join('');
+ }
+ function setAdminForm(html){
+   const box=$('adminActions');
+   box.classList.toggle('hidden',!isAdmin);
+   box.innerHTML=isAdmin?html:'';
+ }
+ function addForm(label,placeholder,buttonText,callback){
+   const wrap=document.createElement('div'); wrap.className='modalform';
+   const input=document.createElement('input'); input.placeholder=placeholder; input.setAttribute('aria-label',label);
+   const button=document.createElement('button'); button.className='btn primary'; button.type='button'; button.textContent=buttonText;
+   button.addEventListener('click',async()=>{
+     const value=input.value.trim(); if(!value){input.focus();return;}
+     button.disabled=true;
+     try{await callback(value);input.value='';}
+     catch(e){alert(friendlyError(e));}
+     finally{button.disabled=false;}
+   });
+   wrap.append(input,button); return wrap;
+ }
+ async function showSubjects(){
+   selectedBook=null;selectedFolder=null;setBreadcrumb();$('listHeading').textContent='Subjects';
+   $('backBtn').classList.add('hidden');
+   setAdminForm('');
+   if(isAdmin){
+     const f=addForm('Subject name','नया Subject नाम','Add Subject',async name=>{
+       const {error}=await supabase.from('subjects').insert({class_id:selectedClass.id,name});
+       if(error)throw error; await showSubjects();
+     });
+     $('adminActions').appendChild(f);
+   }
+   const {data,error}=await supabase.from('subjects').select('id,name').eq('class_id',selectedClass.id).order('name');
+   renderList(data,error,'subject');
+ }
+ async function showBooks(subject){
+   selectedSubject=subject;selectedBook=null;selectedFolder=null;setBreadcrumb();$('listHeading').textContent='Study Material';
+   $('backBtn').classList.remove('hidden');$('backBtn').onclick=showSubjects;
+   setAdminForm('');
+   if(isAdmin){
+     $('adminActions').appendChild(addForm('Study Material name','नया Study Material नाम','Add Study Material',async title=>{
+       const {error}=await supabase.from('books').insert({subject_id:subject.id,title});
+       if(error)throw error; await showBooks(subject);
+     }));
+   }
+   const {data,error}=await supabase.from('books').select('id,title').eq('subject_id',subject.id).order('title');
+   renderList(data,error,'book');
+ }
+ async function showFolders(book){
+   selectedBook=book;selectedFolder=null;setBreadcrumb();$('listHeading').textContent='Notes';
+   $('backBtn').classList.remove('hidden');$('backBtn').onclick=()=>showBooks(selectedSubject);
+   setAdminForm('');
+   if(isAdmin){
+     $('adminActions').appendChild(addForm('Notes name','नया Notes नाम','Add Notes',async name=>{
+       const {error}=await supabase.from('folders').insert({book_id:book.id,parent_id:null,name});
+       if(error)throw error; await showFolders(book);
+     }));
+   }
+   const {data,error}=await supabase.from('folders').select('id,name').eq('book_id',book.id).is('parent_id',null).order('name');
+   renderList(data,error,'folder');
+ }
+ async function showSubfolders(folder){
+   selectedFolder=folder;setBreadcrumb();$('listHeading').textContent='Chapters';
+   $('backBtn').classList.remove('hidden');$('backBtn').onclick=()=>showFolders(selectedBook);
+   setAdminForm('');
+   if(isAdmin){
+     $('adminActions').appendChild(addForm('Chapter name','नया Chapter नाम','Add Chapter',async name=>{
+       const {error}=await supabase.from('folders').insert({book_id:selectedBook.id,parent_id:folder.id,name});
+       if(error)throw error; await showSubfolders(folder);
+     }));
+     const upload=document.createElement('div');upload.style.marginTop='12px';
+     upload.innerHTML='<label class="field"><span>PDF / Image upload</span><input id="materialFile" type="file" accept=".pdf,image/*"></label><label class="field"><span>Material title</span><input id="materialTitle" placeholder="जैसे Chapter 1 Notes"></label><button id="uploadBtn" class="btn secondary" type="button">Upload Material</button>';
+     $('adminActions').appendChild(upload);
+     $('uploadBtn').addEventListener('click',uploadMaterial);
+   }
+   const list=$('itemList');list.innerHTML='<div class="empty">लोड हो रहा है…</div>';
+   const [foldersRes,materialsRes]=await Promise.all([
+     supabase.from('folders').select('id,name').eq('book_id',selectedBook.id).eq('parent_id',folder.id).order('name'),
+     supabase.from('materials').select('id,title,file_path,file_type,created_at').eq('folder_id',folder.id).order('created_at',{ascending:false})
+   ]);
+   list.innerHTML='';
+   if(foldersRes.error){showMessage(list,'Chapters load नहीं हुए: '+foldersRes.error.message,'error');return;}
+   if(materialsRes.error){showMessage(list,'Materials load नहीं हुए: '+materialsRes.error.message,'error');return;}
+   (foldersRes.data||[]).forEach(x=>addItem(list,'📖',x.name,'Open chapter',()=>showSubfolders(x)));
+   (materialsRes.data||[]).forEach(x=>addItem(list,x.file_type==='pdf'?'📕':'🖼️',x.title,(x.file_type||'file').toUpperCase(),()=>openMaterial(x)));
+   if(!foldersRes.data?.length&&!materialsRes.data?.length)list.innerHTML='<div class="empty">इस folder में अभी सामग्री नहीं है।</div>';
+ }
+ function addItem(list,icon,title,tag,action){
+   const row=document.createElement('div');row.className='item';
+   const main=document.createElement('div');main.className='item-main';
+   main.innerHTML=`<strong>${icon} ${escapeText(title)}</strong><small>${escapeText(tag)}</small>`;
+   const btn=document.createElement('button');btn.className='btn secondary';btn.type='button';btn.textContent='Open';btn.addEventListener('click',action);
+   row.append(main,btn);list.appendChild(row);
+ }
+ function renderList(data,error,type){
+   const list=$('itemList');list.innerHTML='';
+   if(error){showMessage(list,'Data load नहीं हुआ: '+error.message,'error');return;}
+   if(!data?.length){list.innerHTML='<div class="empty">अभी यहाँ कोई सामग्री नहीं है।</div>';return;}
+   data.forEach(row=>{
+     const name=type==='book'?row.title:row.name;
+     addItem(list,type==='subject'?'📘':type==='book'?'📚':'📝',name,'Open',()=>{
+       if(type==='subject')showBooks(row); else if(type==='book')showFolders(row); else showSubfolders(row);
+     });
+   });
+ }
+ async function uploadMaterial(){
+   const file=$('materialFile')?.files?.[0], title=$('materialTitle')?.value.trim();
+   if(!file){alert('पहले PDF या image चुनें।');return;}
+   if(!title){alert('Material का title लिखें।');return;}
+   const btn=$('uploadBtn');btn.disabled=true;btn.textContent='Uploading…';
+   try{
+     const ext=(file.name.split('.').pop()||'file').toLowerCase();
+     const safeName=crypto.randomUUID()+'.'+ext;
+     const path=`class-${selectedClass.class_number}/book-${selectedBook.id}/folder-${selectedFolder.id}/${safeName}`;
+     const {error:uploadError}=await supabase.storage.from(BUCKET).upload(path,file,{contentType:file.type||undefined,upsert:false});
+     if(uploadError)throw uploadError;
+     const fileType=file.type==='application/pdf'||ext==='pdf'?'pdf':'image';
+     const {error:insertError}=await supabase.from('materials').insert({folder_id:selectedFolder.id,title,file_path:path,file_type:fileType,created_by:currentUser.id});
+     if(insertError){
+       await supabase.storage.from(BUCKET).remove([path]);
+       throw insertError;
+     }
+     alert('Material upload हो गया।');await showSubfolders(selectedFolder);
+   }catch(e){alert('Upload error: '+friendlyError(e));}
+   finally{btn.disabled=false;btn.textContent='Upload Material';}
+ }
+ async function openMaterial(item){
+   const {data,error}=await supabase.storage.from(BUCKET).createSignedUrl(item.file_path,3600);
+   if(error){alert('File open नहीं हुई: '+error.message);return;}
+   window.open(data.signedUrl,'_blank','noopener');
+ }
+ $('logoutBtn').addEventListener('click',async()=>{
+   if(supabase) await supabase.auth.signOut();
+   currentUser=null;isAdmin=false;appView.classList.add('hidden');authView.classList.remove('hidden');setMode('login');
+ });
+ $('backBtn').addEventListener('click',showSubjects);
+
+ async function start(){
+   if(!initSupabase())return;
+   try{
+     const {data:{session},error}=await supabase.auth.getSession();
+     if(error)throw error;
+     if(session?.user) await enterApp(session.user);
+     supabase.auth.onAuthStateChange((event,session)=>{
+       if(event==='SIGNED_OUT'){appView.classList.add('hidden');authView.classList.remove('hidden');}
+     });
+   }catch(err){showMessage($('authMessage'),friendlyError(err),'error');}
+ }
+ start();
+})();
 </script>
 </body>
 </html>
