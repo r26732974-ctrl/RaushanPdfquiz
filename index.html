@@ -44,7 +44,7 @@ input:focus,select:focus{border-color:#6288f5;box-shadow:0 0 0 3px #2563eb18}
 .item-list{display:grid;gap:9px}
 .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .item-main{min-width:0}.item-main strong{display:block;overflow-wrap:anywhere}.item-main small{color:var(--muted)}
-.item button{flex-shrink:0}
+.item button{flex-shrink:0}.item-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.item-actions .btn{padding:8px 10px;font-size:12px}
 .admin-tag{font-size:11px;background:#fef3c7;color:#92400e;padding:5px 8px;border-radius:20px;font-weight:800}
 .empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:13px;background:#fafcff}
 .modalform{display:grid;grid-template-columns:1fr auto;gap:8px}
@@ -301,16 +301,67 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    list.innerHTML='';
    if(foldersRes.error){showMessage(list,'Chapters load नहीं हुए: '+foldersRes.error.message,'error');return;}
    if(materialsRes.error){showMessage(list,'Materials load नहीं हुए: '+materialsRes.error.message,'error');return;}
-   (foldersRes.data||[]).forEach(x=>addItem(list,'📖',x.name,'Open chapter',()=>showSubfolders(x)));
-   (materialsRes.data||[]).forEach(x=>addItem(list,x.file_type==='pdf'?'📕':'🖼️',x.title,(x.file_type||'file').toUpperCase(),()=>openMaterial(x)));
+   (foldersRes.data||[]).forEach(x=>addItem(list,'📖',x.name,'Open chapter',()=>showSubfolders(x), isAdmin?{edit:()=>editName('folders',x,'name',()=>showSubfolders(folder),'Chapter'),remove:()=>deleteRow('folders',x,()=>showSubfolders(folder),'Chapter')}:null));
+   (materialsRes.data||[]).forEach(x=>addItem(list,x.file_type==='pdf'?'📕':'🖼️',x.title,(x.file_type||'file').toUpperCase(),()=>openMaterial(x), isAdmin?{edit:()=>editMaterial(x),replace:()=>replaceMaterial(x),remove:()=>deleteMaterial(x)}:null));
    if(!foldersRes.data?.length&&!materialsRes.data?.length)list.innerHTML='<div class="empty">इस folder में अभी सामग्री नहीं है।</div>';
  }
- function addItem(list,icon,title,tag,action){
+ function addItem(list,icon,title,tag,action,adminActions=null){
    const row=document.createElement('div');row.className='item';
    const main=document.createElement('div');main.className='item-main';
    main.innerHTML=`<strong>${icon} ${escapeText(title)}</strong><small>${escapeText(tag)}</small>`;
-   const btn=document.createElement('button');btn.className='btn secondary';btn.type='button';btn.textContent='Open';btn.addEventListener('click',action);
-   row.append(main,btn);list.appendChild(row);
+   const actions=document.createElement('div');actions.className='item-actions';
+   const btn=document.createElement('button');btn.className='btn secondary';btn.type='button';btn.textContent='Open';btn.addEventListener('click',action);actions.appendChild(btn);
+   if(isAdmin&&adminActions){
+     const edit=document.createElement('button');edit.className='btn ghost';edit.type='button';edit.textContent='Edit';edit.addEventListener('click',adminActions.edit);actions.appendChild(edit);
+     if(adminActions.replace){const rep=document.createElement('button');rep.className='btn ghost';rep.type='button';rep.textContent='Replace file';rep.addEventListener('click',adminActions.replace);actions.appendChild(rep);}
+     const del=document.createElement('button');del.className='btn danger';del.type='button';del.textContent='Delete';del.addEventListener('click',adminActions.remove);actions.appendChild(del);
+   }
+   row.append(main,actions);list.appendChild(row);
+ }
+ async function editName(table,row,key,refresh,label){
+   const value=prompt(`${label} का नया नाम लिखें:`,row[key]||'');
+   if(value===null)return; const name=value.trim(); if(!name){alert('नाम खाली नहीं हो सकता।');return;}
+   const {error}=await supabase.from(table).update({[key]:name}).eq('id',row.id);
+   if(error){alert('Update error: '+friendlyError(error));return;} await refresh();
+ }
+ async function deleteRow(table,row,refresh,label){
+   if(!confirm(`क्या आप ${label} “${row.name||row.title}” को delete करना चाहते हैं?`))return;
+   const {error}=await supabase.from(table).delete().eq('id',row.id);
+   if(error){alert('Delete error: '+friendlyError(error));return;} await refresh();
+ }
+ async function editMaterial(item){
+   const title=prompt('Material का नया नाम लिखें:',item.title); if(title===null)return;
+   if(!title.trim()){alert('नाम खाली नहीं हो सकता।');return;}
+   const {error}=await supabase.from('materials').update({title:title.trim()}).eq('id',item.id);
+   if(error){alert('Update error: '+friendlyError(error));return;} await showSubfolders(selectedFolder);
+ }
+ async function replaceMaterial(item){
+   const picker=document.createElement('input');picker.type='file';picker.accept='.pdf,image/*';
+   picker.addEventListener('change',async()=>{
+     const file=picker.files?.[0];if(!file)return;
+     if(!confirm(`“${item.title}” की पुरानी file को चुनी गई नई file से replace करें?`))return;
+     try{
+       const ext=(file.name.split('.').pop()||'file').toLowerCase();
+       const path=`class-${selectedClass.class_number}/book-${selectedBook.id}/folder-${selectedFolder.id}/${crypto.randomUUID()}.${ext}`;
+       const {error:upErr}=await supabase.storage.from(BUCKET).upload(path,file,{contentType:file.type||undefined,upsert:false});
+       if(upErr)throw upErr;
+       const fileType=file.type==='application/pdf'||ext==='pdf'?'pdf':'image';
+       const {error:dbErr}=await supabase.from('materials').update({file_path:path,file_type:fileType}).eq('id',item.id);
+       if(dbErr){await supabase.storage.from(BUCKET).remove([path]);throw dbErr;}
+       const {error:oldErr}=await supabase.storage.from(BUCKET).remove([item.file_path]);
+       if(oldErr)alert('नई file replace हो गई, लेकिन पुरानी file storage से delete नहीं हुई: '+oldErr.message);
+       await showSubfolders(selectedFolder);
+     }catch(e){alert('Replace error: '+friendlyError(e));}
+   });
+   picker.click();
+ }
+ async function deleteMaterial(item){
+   if(!confirm(`क्या “${item.title}” file delete करनी है?`))return;
+   const {error}=await supabase.from('materials').delete().eq('id',item.id);
+   if(error){alert('Delete error: '+friendlyError(error));return;}
+   const {error:storageError}=await supabase.storage.from(BUCKET).remove([item.file_path]);
+   if(storageError)alert('Record delete हो गया, लेकिन storage file delete नहीं हुई: '+storageError.message);
+   await showSubfolders(selectedFolder);
  }
  function renderList(data,error,type){
    const list=$('itemList');list.innerHTML='';
@@ -318,9 +369,12 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    if(!data?.length){list.innerHTML='<div class="empty">अभी यहाँ कोई सामग्री नहीं है।</div>';return;}
    data.forEach(row=>{
      const name=type==='book'?row.title:row.name;
+     const table=type==='subject'?'subjects':type==='book'?'books':'folders';
+     const key=type==='book'?'title':'name';
+     const refresh=()=>type==='subject'?showSubjects():type==='book'?showBooks(selectedSubject):showFolders(selectedBook);
      addItem(list,type==='subject'?'📘':type==='book'?'📚':'📝',name,'Open',()=>{
        if(type==='subject')showBooks(row); else if(type==='book')showFolders(row); else showSubfolders(row);
-     });
+     },isAdmin?{edit:()=>editName(table,row,key,refresh,type==='subject'?'Subject':type==='book'?'Study Material':'Notes'),remove:()=>deleteRow(table,row,refresh,type==='subject'?'Subject':type==='book'?'Study Material':'Notes')}:null);
    });
  }
  async function uploadMaterial(){
