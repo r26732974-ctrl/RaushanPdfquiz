@@ -70,6 +70,33 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
 .back-wide{border:1.5px solid #8b5cf6;background:#fff;color:#4f20d8;border-radius:28px;padding:12px 20px;font-weight:800}
 @media(max-width:480px){.subject-hero{padding:17px;gap:12px}.subject-symbol{width:70px;height:76px;flex-basis:70px;font-size:44px}.subject-hero p{font-size:13px}}
 
+
+/* Approved Bihar Board Class Selection screen */
+.class-select-home{min-height:calc(100vh - 90px);margin:-18px;padding:18px 14px 26px;background:radial-gradient(ellipse at 50% 0%,#122e9b 0%,#061044 45%,#020824 100%);color:#fff;overflow:hidden}
+.class-select-brand{display:flex;align-items:center;gap:12px;padding:8px 4px 18px}
+.class-select-seal{width:70px;height:70px;flex:0 0 70px;border-radius:50%;display:grid;place-items:center;border:3px solid #facc15;background:radial-gradient(circle,#fef3c7 0 20%,#991b1b 21% 70%,#facc15 71%);color:#fff;font-weight:950;font-size:13px;text-shadow:0 1px 3px #000}
+.class-select-brand h2{font-size:clamp(21px,5vw,30px);line-height:1.05;margin:0;color:#fff}
+.class-select-brand h2 span{display:block;color:#facc15}
+.class-select-banner{position:relative;min-height:190px;margin:0 -14px 20px;padding:25px 22px;display:flex;align-items:center;border-radius:0 0 26px 26px;background:linear-gradient(115deg,#071b87,#0758d8 48%,#2412a0);border-top:2px solid #168cff;border-bottom:2px solid #8b5cf6;box-shadow:0 10px 30px #075bff55;overflow:hidden}
+.class-select-banner:after{content:'📚 🎓';position:absolute;right:5%;bottom:20px;font-size:clamp(55px,14vw,100px);filter:drop-shadow(0 0 16px #22d3ee);opacity:.95}
+.class-select-banner strong{position:relative;z-index:1;max-width:58%;font-size:clamp(25px,6vw,38px);line-height:1.25;color:#fff;text-shadow:0 3px 8px #0008}
+.class-select-banner strong span{display:block;color:#ffe500}
+.class-select-heading{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 24px;font-size:clamp(21px,5vw,30px);font-weight:900;color:#fff;text-align:center}
+.class-select-heading:before,.class-select-heading:after{content:'';height:3px;flex:1;max-width:85px;background:linear-gradient(90deg,#7c3aed,#d946ef);border-radius:5px}
+#classGrid.class-grid-approved{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+.class-grid-approved .class-card{position:relative;min-height:155px;padding:16px 12px 12px;border:2px solid transparent;border-radius:27px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;overflow:hidden;box-shadow:0 8px 22px #0005,inset 0 1px 0 #ffffff66}
+.class-grid-approved .class-card:before{content:'📖';font-size:55px;line-height:1.1;filter:drop-shadow(0 4px 2px #00134d);}
+.class-grid-approved .class-card strong{display:block;width:100%;padding:8px 10px;border-radius:30px;background:#06165fc9;color:#fff;font-size:clamp(19px,5vw,27px);line-height:1.1}
+.class-grid-approved .class-card span{display:none}
+.class-grid-approved .class-card:nth-child(1){background:linear-gradient(145deg,#00b8ff,#0641df);border-color:#22d3ee}
+.class-grid-approved .class-card:nth-child(2){background:linear-gradient(145deg,#e02cff,#4c00c8);border-color:#d946ef}
+.class-grid-approved .class-card:nth-child(3){background:linear-gradient(145deg,#22e52f,#008b19);border-color:#4ade80}
+.class-grid-approved .class-card:nth-child(4){background:linear-gradient(145deg,#ffc400,#f05b00);border-color:#fbbf24}
+.class-grid-approved .class-card:nth-child(5){background:linear-gradient(145deg,#e43bff,#2437ed);border-color:#c084fc;grid-column:1/-1;width:min(62%,280px);justify-self:center}
+.class-select-footer{text-align:center;margin:32px 0 0;padding:28px 8px 8px;color:#fff;font-size:clamp(19px,5vw,27px);font-style:italic;font-weight:800;text-shadow:0 0 12px #2563eb}
+.class-select-footer span{color:#ffe500}
+@media(max-width:380px){#classGrid.class-grid-approved{gap:11px 9px}.class-grid-approved .class-card{min-height:135px;padding:13px 8px 9px}.class-grid-approved .class-card:before{font-size:46px}.class-select-seal{width:58px;height:58px;flex-basis:58px}}
+
 </style>
 </head>
 <body>
@@ -94,15 +121,17 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
   <div class="userbar"><span id="userLabel"></span><span id="roleLabel"></span><button id="logoutBtn" class="btn ghost" type="button">Logout</button></div>
  </div></header>
  <main class="wrap">
-  <div id="homeView">
-  <div class="hero"><h2>पढ़ाई अब एक ही जगह 📚</h2><p>अपनी कक्षा चुनें और Study Material, Notes, Chapter तथा PYQ पढ़ें।</p></div>
+  <div id="homeView" class="class-select-home">
+  <div class="class-select-brand"><div class="class-select-seal">BSEB</div><h2>Bihar Board<span>Study Library</span></h2></div>
+  <div class="class-select-banner"><strong>पढ़ाई ही सफलता<span>की कुंजी है...</span></strong></div>
   <div id="adminPanel" class="panel hidden">
    <div class="section-title"><h2>Admin Dashboard</h2><span class="admin-tag">ADMIN ACCESS</span></div>
    <p class="sub">पहले कक्षा चुनें, फिर Subject → Study Material → Notes → Chapter बनाएं। सामग्री PDF या image के रूप में upload करें।</p>
    <div id="adminHint" class="msg info">Admin tools देखने के लिए कोई कक्षा चुनें।</div>
   </div>
-  <div class="section-title"><h2>अपनी कक्षा चुनें</h2></div>
-  <div id="classGrid" class="grid"><div class="empty">कक्षाएं लोड हो रही हैं…</div></div>
+  <div class="class-select-heading">🎓 Select Your Class</div>
+  <div id="classGrid" class="grid class-grid-approved"><div class="empty">कक्षाएं लोड हो रही हैं…</div></div>
+  <div class="class-select-footer">Bihar Padhega...<br><span>Tabhi Toh Badhega...</span></div>
   </div>
   <div id="libraryArea" class="hidden">
    <div class="breadcrumb" id="breadcrumb"></div>
@@ -226,7 +255,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
    grid.innerHTML='';
    (data||[]).forEach(row=>{
      const b=document.createElement('button'); b.type='button'; b.className='class-card';
-     b.innerHTML='<strong>Class '+escapeText(row.class_number)+'</strong><span>Bihar Board</span>';
+     b.innerHTML='<strong>Class '+escapeText(row.class_number)+'　›</strong><span>Bihar Board</span>';
      b.addEventListener('click',()=>openClass(row)); grid.appendChild(b);
    });
    if(!data?.length) grid.innerHTML='<div class="empty">अभी कोई class उपलब्ध नहीं है।</div>';
