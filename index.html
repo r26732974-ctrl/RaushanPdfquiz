@@ -104,7 +104,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
  const authView = $('authView'), appView = $('appView');
  let supabase = null, currentUser = null, isAdmin = false, authMode = 'login';
  let selectedClass = null, selectedSubject = null, selectedBook = null, selectedFolder = null;
- let stack = [];
+ let folderPath = [];
 
  function showMessage(target, text, type='info') {
    target.innerHTML = '';
