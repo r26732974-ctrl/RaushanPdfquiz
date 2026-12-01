@@ -75,6 +75,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
   <div class="userbar"><span id="userLabel"></span><span id="roleLabel"></span><button id="logoutBtn" class="btn ghost" type="button">Logout</button></div>
  </div></header>
  <main class="wrap">
+  <div id="homeView">
   <div class="hero"><h2>पढ़ाई अब एक ही जगह 📚</h2><p>अपनी कक्षा चुनें और Study Material, Notes, Chapter तथा PYQ पढ़ें।</p></div>
   <div id="adminPanel" class="panel hidden">
    <div class="section-title"><h2>Admin Dashboard</h2><span class="admin-tag">ADMIN ACCESS</span></div>
@@ -83,6 +84,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
   </div>
   <div class="section-title"><h2>अपनी कक्षा चुनें</h2></div>
   <div id="classGrid" class="grid"><div class="empty">कक्षाएं लोड हो रही हैं…</div></div>
+  </div>
   <div id="libraryArea" class="hidden">
    <div class="breadcrumb" id="breadcrumb"></div>
    <div class="section-title"><h2 id="listHeading">Subjects</h2><button id="backBtn" class="btn ghost hidden" type="button">← Back</button></div>
@@ -210,9 +212,17 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
  }
  function resetSelection(){selectedSubject=null;selectedBook=null;selectedFolder=null;folderPath=[];}
  async function openClass(row){
-   selectedClass=row; resetSelection(); $('libraryArea').classList.remove('hidden');
+   selectedClass=row; resetSelection();
+   $('homeView').classList.add('hidden');
+   $('libraryArea').classList.remove('hidden');
    await showSubjects();
    $('libraryArea').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function returnToClasses(){
+   selectedClass=null; resetSelection();
+   $('libraryArea').classList.add('hidden');
+   $('homeView').classList.remove('hidden');
+   window.scrollTo({top:0,behavior:'smooth'});
  }
  function setBreadcrumb(){
    const crumbs=[{label:`Class ${selectedClass?.class_number||''}`,go:()=>showSubjects()}];
@@ -253,7 +263,8 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:28px 10px}
  }
  async function showSubjects(){
    selectedSubject=null;selectedBook=null;selectedFolder=null;folderPath=[];setBreadcrumb();$('listHeading').textContent='Subjects';
-   $('backBtn').classList.add('hidden');
+   $('backBtn').classList.remove('hidden');
+   $('backBtn').onclick=returnToClasses;
    setAdminForm('');
    if(isAdmin){
      const f=addForm('Subject name','नया Subject नाम','Add Subject',async name=>{
