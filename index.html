@@ -54,6 +54,7 @@
 
     let timerIntervalId = null;
     let creatorDraft = null;
+    let mindMapZoom = 1;
 
     function uid(prefix = 'id') {
       return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -175,7 +176,7 @@
               },
               {
                 id: 'q_s2',
-                text: "How many true-breeding pea plant varieties were selected by Mendel?",
+                text: 'How many true-breeding pea plant varieties were selected by Mendel?',
                 options: ['10', '12', '14', '16'],
                 correctIndex: 2,
                 explanation: 'Mendel selected 14 true-breeding pea plant varieties (7 pairs of contrasting traits).',
@@ -875,6 +876,7 @@
       const blob = new Blob([rec.buffer], { type: rec.mimeType || (mm.fileType === 'pdf' ? 'application/pdf' : 'image/png') });
       state.viewerObjectUrl = URL.createObjectURL(blob);
       state.viewerMindMapId = mindMapId;
+      mindMapZoom = 1;
       render();
     }
 
@@ -1838,7 +1840,7 @@
     }
 
     /**
-     * Renders Mind Map section: P, C, B -> Folders -> PDF/Image Upload + Viewer
+     * Renders Mind Map section: P, C, B -> Folders -> PDF/Image Upload + Interactive Viewer
      */
     function renderMindMapSection() {
       const code = ['P', 'C', 'B'].includes(state.mindMapSubject) ? state.mindMapSubject : 'B';
@@ -2004,24 +2006,37 @@
                 viewingMap && state.viewerObjectUrl
                   ? `
                 <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
-                  <div class="flex items-center justify-between gap-3 mb-3">
+                  <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                     <div>
-                      <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Mind Map Viewer</div>
+                      <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Interactive Mind Map Viewer</div>
                       <h3 class="text-base font-extrabold">${escapeHtml(viewingMap.title)}</h3>
                     </div>
-                    <button
-                      type="button"
-                      onclick="if (state.viewerObjectUrl) URL.revokeObjectURL(state.viewerObjectUrl); state.viewerObjectUrl = null; state.viewerMindMapId = null; render();"
-                      class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200"
-                    >
-                      Close Viewer ✕
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                      ${
+                        viewingMap.fileType === 'image'
+                          ? `<button type="button" onclick="mindMapZoom = Math.max(0.5, +(mindMapZoom - 0.25).toFixed(2)); render();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">−</button>
+                             <span class="text-xs font-bold font-mono px-1">${Math.round(mindMapZoom * 100)}%</span>
+                             <button type="button" onclick="mindMapZoom = Math.min(3, +(mindMapZoom + 0.25).toFixed(2)); render();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">+</button>
+                             <button type="button" onclick="mindMapZoom = 1; render();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Reset</button>`
+                          : ''
+                      }
+                      <a href="${state.viewerObjectUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        Open Fullscreen
+                      </a>
+                      <button
+                        type="button"
+                        onclick="if (state.viewerObjectUrl) URL.revokeObjectURL(state.viewerObjectUrl); state.viewerObjectUrl = null; state.viewerMindMapId = null; mindMapZoom = 1; render();"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200"
+                      >
+                        Close Viewer ✕
+                      </button>
+                    </div>
                   </div>
                   ${
                     viewingMap.fileType === 'pdf'
-                      ? `<iframe src="${state.viewerObjectUrl}" class="w-full h-[520px] rounded-xl border border-slate-200 dark:border-slate-800 bg-white"></iframe>`
-                      : `<div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 flex justify-center p-2">
-                           <img src="${state.viewerObjectUrl}" alt="${escapeHtml(viewingMap.title)}" class="max-h-[540px] w-auto object-contain rounded-lg" />
+                      ? `<iframe src="${state.viewerObjectUrl}" class="w-full h-[540px] rounded-xl border border-slate-200 dark:border-slate-800 bg-white"></iframe>`
+                      : `<div class="rounded-xl overflow-auto max-h-[560px] border border-slate-200 dark:border-slate-800 bg-slate-950 flex justify-center p-3 custom-scrollbar">
+                           <img src="${state.viewerObjectUrl}" alt="${escapeHtml(viewingMap.title)}" style="transform: scale(${mindMapZoom}); transform-origin: center center;" class="max-h-[520px] w-auto object-contain rounded-lg transition-transform duration-150" />
                          </div>`
                   }
                 </div>
@@ -2498,5 +2513,515 @@
               ${escapeHtml(q.text)}
             </p>
 
-            <div class="mt
+            <div class="mt-5 grid grid-cols-1 ${isLandscape ? 'md:grid-cols-2' : ''} gap-3">
+              ${q.options
+                .map((opt, oIdx) => {
+                  const isSelected = chosen === oIdx;
+                  return `
+                    <button
+                      type="button"
+                      onclick="state.examSession.answers[${idx}] = ${oIdx}; render();"
+                      class="text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${
+                        isSelected
+                          ? 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-600 dark:border-indigo-500 ring-1 ring-indigo-600'
+                          : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+                      }"
+                    >
+                      <span class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 ${
+                        isSelected
+                          ? 'bg-indigo-600 text-white'
+                          : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300'
+                      }">
+                        ${oIdx + 1}
+                      </span>
+                      <span class="text-sm font-medium text-slate-800 dark:text-slate-100 leading-snug">${escapeHtml(opt)}</span>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="state.examSession.answers[${idx}] = null; render();"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+              >
+                Clear Response
+              </button>
+              <button
+                type="button"
+                onclick="
+                  state.examSession.reviewFlags[${idx}] = !state.examSession.reviewFlags[${idx}];
+                  if (state.examSession.currentIndex < state.examSession.questions.length - 1) {
+                    state.examSession.currentIndex += 1;
+                    state.examSession.visited[state.examSession.currentIndex] = true;
+                  }
+                  render();
+                "
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white hover:bg-purple-700"
+              >
+                ${isReviewed ? 'Unmark & Next' : 'Mark for Review & Next'}
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                ${idx === 0 ? 'disabled' : ''}
+                onclick="
+                  if (state.examSession.currentIndex > 0) {
+                    state.examSession.currentIndex -= 1;
+                    state.examSession.visited[state.examSession.currentIndex] = true;
+                    render();
+                  }
+                "
+                class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800"
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                onclick="
+                  if (state.examSession.currentIndex < state.examSession.questions.length - 1) {
+                    state.examSession.currentIndex += 1;
+                    state.examSession.visited[state.examSession.currentIndex] = true;
+                    render();
+                  } else {
+                    submitExam(false);
+                  }
+                "
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700"
+              >
+                ${idx < sess.questions.length - 1 ? 'Save & Next' : 'Save & Submit'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      return `
+        <main class="${isLandscape ? 'max-w-7xl' : 'max-w-3xl'} mx-auto w-full px-3 sm:px-6 py-5 flex-1">
+          <!-- Exam Top Bar -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 truncate">
+                ${escapeHtml(sess.locationLabel || 'CUET UG Exam')} • ${isLandscape ? 'Landscape Mode' : 'Portrait Mode'}
+              </div>
+              <h1 class="text-base sm:text-lg font-extrabold truncate">${escapeHtml(sess.title)}</h1>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-right">
+                <div class="text-[10px] font-bold uppercase text-slate-500">Time Left</div>
+                <div
+                  id="exam-timer-display"
+                  class="text-base font-extrabold font-mono ${
+                    sess.remainingSeconds <= 300 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white'
+                  }"
+                >
+                  ${formatDuration(sess.remainingSeconds)}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${
+            isLandscape
+              ? `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                   <div class="lg:col-span-8">${questionPanelHtml}</div>
+                   <div class="lg:col-span-4 lg:sticky lg:top-20">${paletteHtml}</div>
+                 </div>`
+              : `<div class="space-y-5">
+                   ${questionPanelHtml}
+                   ${paletteHtml}
+                 </div>`
+          }
+        </main>
+      `;
+    }
+
+    /**
+     * Renders exam result summary & question-by-question review
+     */
+    function renderResult() {
+      const res = state.lastResult;
+      if (!res) {
+        navigateTo('analytics');
+        return '';
+      }
+
+      return `
+        <main class="max-w-5xl mx-auto w-full px-3 sm:px-6 py-6 flex-1">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+              <div>
+                <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(res.locationLabel || 'CUET UG')}</div>
+                <h1 class="text-2xl font-extrabold mt-0.5">${escapeHtml(res.title)}</h1>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onclick="startExam('${res.testId}', state.testOrientation)"
+                  class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700"
+                >
+                  Re-Attempt Test
+                </button>
+                <button
+                  type="button"
+                  onclick="navigateTo('analytics')"
+                  class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  All Analytics
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div class="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800">
+                <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300">Score</div>
+                <div class="text-xl font-extrabold mt-0.5">${res.score} / ${res.maxScore}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800">
+                <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">Accuracy</div>
+                <div class="text-xl font-extrabold mt-0.5">${res.accuracy}%</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="text-xs font-bold text-slate-500">Correct / Wrong</div>
+                <div class="text-lg font-extrabold mt-0.5">${res.correct} ✓ / ${res.wrong} ✕</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="text-xs font-bold text-slate-500">Skipped</div>
+                <div class="text-xl font-extrabold mt-0.5">${res.skipped}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="text-xs font-bold text-slate-500">Time Taken</div>
+                <div class="text-xl font-extrabold font-mono mt-0.5">${formatDuration(res.timeTakenSec)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <h2 class="text-base font-bold">Question Review</h2>
+            ${res.questions
+              .map((item) => {
+                const badgeClass =
+                  item.status === 'correct'
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                    : item.status === 'wrong'
+                    ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+                    : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+                return `
+                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-extrabold text-slate-500">Q${item.index + 1}</span>
+                      <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${badgeClass}">
+                        ${item.status}
+                      </span>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold mb-3">${escapeHtml(item.text)}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                      ${item.options
+                        .map((opt, oIdx) => {
+                          const isRight = oIdx === item.correctIndex;
+                          const isChosen = oIdx === item.chosenIndex;
+                          let style = 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700';
+                          if (isRight) style = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 font-bold';
+                          else if (isChosen) style = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 font-bold';
+                          return `
+                            <div class="p-2.5 rounded-xl border ${style}">
+                              ${oIdx + 1}. ${escapeHtml(opt)}
+                              ${isRight ? ' <span class="text-emerald-600 dark:text-emerald-400">(Correct)</span>' : ''}
+                              ${isChosen && !isRight ? ' <span class="text-rose-600 dark:text-rose-400">(Your Choice)</span>' : ''}
+                            </div>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                    ${
+                      item.explanation
+                        ? `<p class="text-xs text-slate-600 dark:text-slate-400 mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+                             <span class="font-bold">Explanation:</span> ${escapeHtml(item.explanation)}
+                           </p>`
+                        : ''
+                    }
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        </main>
+      `;
+    }
+
+    /**
+     * Renders score & accuracy analytics persisted in localStorage
+     */
+    function renderAnalytics() {
+      const attempts = state.attempts || [];
+      const totalAttempts = attempts.length;
+      const avgAccuracy =
+        totalAttempts > 0
+          ? (attempts.reduce((sum, a) => sum + (a.accuracy || 0), 0) / totalAttempts).toFixed(1)
+          : '0.0';
+      const bestScore = totalAttempts > 0 ? Math.max(...attempts.map((a) => a.score ?? 0)) : 0;
+      const totalTime = attempts.reduce((sum, a) => sum + (a.timeTakenSec || 0), 0);
+
+      return `
+        <main class="max-w-6xl mx-auto w-full px-3 sm:px-6 py-6 flex-1">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+            <div>
+              <button type="button" onclick="navigateTo('home')" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                ← CUET UG Home
+              </button>
+              <h1 class="text-2xl font-extrabold mt-1">Score &amp; Accuracy Analytics</h1>
+            </div>
+            ${
+              totalAttempts > 0
+                ? `<button
+                    type="button"
+                    onclick="state.attempts = []; state.lastResult = null; saveState(); render(); showToast('Analytics history cleared.', 'info');"
+                    class="px-3.5 py-2 rounded-xl text-xs font-bold border border-rose-200 dark:border-rose-900/60 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 self-start sm:self-auto"
+                  >
+                    Clear History
+                  </button>`
+                : ''
+            }
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+              <div class="text-xs font-bold text-slate-500">Tests Attempted</div>
+              <div class="text-2xl font-extrabold mt-1">${totalAttempts}</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+              <div class="text-xs font-bold text-slate-500">Average Accuracy</div>
+              <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">${avgAccuracy}%</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+              <div class="text-xs font-bold text-slate-500">Highest Score</div>
+              <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">${bestScore}</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+              <div class="text-xs font-bold text-slate-500">Total Practice Time</div>
+              <div class="text-2xl font-extrabold font-mono mt-1">${formatDuration(totalTime)}</div>
+            </div>
+          </div>
+
+          ${
+            totalAttempts === 0
+              ? `
+            <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center">
+              <p class="text-sm font-bold">No mock test attempts recorded yet.</p>
+              <button
+                type="button"
+                onclick="navigateTo('mock')"
+                class="mt-3 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700"
+              >
+                Go to Mock Test
+              </button>
+            </div>
+          `
+              : `
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+                      <th class="py-3 px-4 font-bold">Test</th>
+                      <th class="py-3 px-4 font-bold">Score</th>
+                      <th class="py-3 px-4 font-bold">Accuracy</th>
+                      <th class="py-3 px-4 font-bold">Correct / Wrong</th>
+                      <th class="py-3 px-4 font-bold">Time</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${attempts
+                      .map(
+                        (a) => `
+                      <tr class="border-b border-slate-100 dark:border-slate-800/70">
+                        <td class="py-3 px-4">
+                          <div class="font-bold">${escapeHtml(a.title)}</div>
+                          <div class="text-[11px] text-slate-500">${escapeHtml(a.locationLabel || '')}</div>
+                        </td>
+                        <td class="py-3 px-4 font-extrabold">${a.score} / ${a.maxScore}</td>
+                        <td class="py-3 px-4 font-bold text-emerald-600 dark:text-emerald-400">${a.accuracy}%</td>
+                        <td class="py-3 px-4">${a.correct} ✓ / ${a.wrong} ✕</td>
+                        <td class="py-3 px-4 font-mono">${formatDuration(a.timeTakenSec)}</td>
+                      </tr>
+                    `
+                      )
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `
+          }
+        </main>
+      `;
+    }
+
+    /**
+     * Modal helpers for creating/renaming folders, subjects, chapters, and uploading mind maps
+     */
+    function promptNewFolder(category) {
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-3">New Folder</h3>
+        <input id="modal-folder-name" type="text" placeholder="Folder name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-4" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Cancel</button>
+          <button type="button" onclick="const v = document.getElementById('modal-folder-name')?.value || ''; closeModal(); addFolder('${category}', v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Create</button>
+        </div>
+      `);
+      setTimeout(() => document.getElementById('modal-folder-name')?.focus(), 40);
+    }
+
+    function promptRenameFolder(category, folderId) {
+      const f = state.folders[category].find((x) => x.id === folderId);
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-3">Rename Folder</h3>
+        <input id="modal-rename-folder" type="text" value="${escapeHtml(f?.name || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-4" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Cancel</button>
+          <button type="button" onclick="const v = document.getElementById('modal-rename-folder')?.value || ''; closeModal(); renameFolder('${category}', '${folderId}', v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Save</button>
+        </div>
+      `);
+    }
+
+    function promptNewImpSubject() {
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-3">Add Subject in Imp</h3>
+        <input id="modal-imp-sub" type="text" placeholder="e.g., Physics, Chemistry, Biology" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-4" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Cancel</button>
+          <button type="button" onclick="const v = document.getElementById('modal-imp-sub')?.value || ''; closeModal(); addImpSubject(v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Add Subject</button>
+        </div>
+      `);
+    }
+
+    function promptNewImpChapter(subjectId) {
+      if (!subjectId) return showToast('Select a subject first.', 'error');
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-3">Add Chapter</h3>
+        <input id="modal-imp-chp" type="text" placeholder="Chapter name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-4" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Cancel</button>
+          <button type="button" onclick="const v = document.getElementById('modal-imp-chp')?.value || ''; closeModal(); addImpChapter('${subjectId}', v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Add Chapter</button>
+        </div>
+      `);
+    }
+
+    function promptNewMindMapFolder(subjectCode) {
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-3">New Mind Map Folder (${subjectCode})</h3>
+        <input id="modal-mm-folder" type="text" placeholder="Folder name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-4" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Cancel</button>
+          <button type="button" onclick="const v = document.getElementById('modal-mm-folder')?.value || ''; closeModal(); addMindMapFolder('${subjectCode}', v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Create</button>
+        </div>
+      `);
+    }
+
+    function promptUploadMindMap(subjectCode, folderId) {
+      if (!folderId) return showToast('Select or create a folder first.', 'error');
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-3">Upload Mind Map (PDF or Image)</h3>
+        <div class="space-y-3 mb-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">Mind Map Title</label>
+            <input id="modal-mm-title" type="text" placeholder="e.g., Genetics Flowchart" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Choose PDF or Image File</label>
+            <input id="modal-mm-file" type="file" accept="application/pdf,.pdf,image/*" class="w-full text-xs file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Cancel</button>
+          <button
+            type="button"
+            onclick="
+              const titleVal = document.getElementById('modal-mm-title')?.value || '';
+              const fileObj = document.getElementById('modal-mm-file')?.files?.[0];
+              closeModal();
+              uploadMindMapFile('${subjectCode}', '${folderId}', titleVal, fileObj);
+            "
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white"
+          >
+            Upload
+          </button>
+        </div>
+      `);
+    }
+
+    /**
+     * Main render dispatcher for active view
+     */
+    function render() {
+      applyThemeClass();
+      const root = document.getElementById('app');
+      if (!root) return;
+
+      let bodyHtml = '';
+      switch (state.view) {
+        case 'mock':
+          bodyHtml = renderFolderMockSection('mock');
+          break;
+        case 'pyq':
+          bodyHtml = renderFolderMockSection('pyq');
+          break;
+        case 'imp':
+          bodyHtml = renderImpSection();
+          break;
+        case 'repeated':
+          bodyHtml = renderRepeatedSection();
+          break;
+        case 'mindmap':
+          bodyHtml = renderMindMapSection();
+          break;
+        case 'creator':
+          bodyHtml = renderCreator();
+          break;
+        case 'exam':
+          bodyHtml = renderExam();
+          break;
+        case 'result':
+          bodyHtml = renderResult();
+          break;
+        case 'analytics':
+          bodyHtml = renderAnalytics();
+          break;
+        case 'home':
+        default:
+          bodyHtml = renderHome();
+          break;
+      }
+
+      root.innerHTML = renderHeader() + bodyHtml;
+
+      if (state.view === 'creator') {
+        document.getElementById('import-txt-file')?.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          e.target.value = '';
+          if (file) await handleImportedQuizFile(file);
+        });
+        document.getElementById('import-pdf-file')?.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          e.target.value = '';
+          if (file) await handleImportedQuizFile(file);
+        });
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+      if (state.view === 'exam' && state.examSession) {
+        startExamTimer();
+      }
+    });
+  </script>
+</body>
+</html>
 ```
