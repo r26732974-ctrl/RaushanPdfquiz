@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,6 +52,7 @@
     let timerIntervalId = null;
     let creatorDraft = null;
     let mindMapZoom = 1;
+    let homeEditMode = false;
 
     function uid(prefix = 'id') {
       return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -142,6 +143,44 @@
         testOrientation: 'landscape',
         showDisclaimer: true,
         profileCompletion: 97,
+        profileBannerPrefix: 'Profile Completed :',
+        profileCtaLabel: 'Complete Profile >',
+        disclaimerText: 'Disclaimer: This app is not affiliated with or represents any government entity.',
+        brandAccentText: 'CUET',
+        brandMainText: 'UG',
+        bottomNavLabels: {
+          home: 'Home',
+          updates: 'Updates',
+          test: 'Test',
+          notification: 'Notification',
+          pyq: 'PYQ',
+        },
+        homeCards: [
+          { key: 'mock', label: 'Mock Test', badgeText: '✓', badgeBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' },
+          { key: 'pyq', label: 'Previous Year Paper', badgeText: '✎', badgeBg: 'bg-sky-500/20 text-sky-400 border-sky-500/40' },
+          { key: 'imp', label: 'Important Question', badgeText: '★', badgeBg: 'bg-orange-500/20 text-orange-400 border-orange-500/40' },
+          { key: 'mindmap', label: 'Mind Map', badgeText: '❖', badgeBg: 'bg-purple-500/20 text-purple-400 border-purple-500/40' },
+          { key: 'repeated', label: 'Most Repeated Question', badgeText: '↻', badgeBg: 'bg-teal-500/20 text-teal-400 border-teal-500/40' },
+          { key: 'quant', label: 'Quantitative Aptitude', badgeText: '∑', badgeBg: 'bg-amber-500/20 text-amber-400 border-amber-500/40' },
+          { key: 'num_di', label: 'Numerical Aptitude, Data Interpretation', badgeText: '▦', badgeBg: 'bg-violet-500/20 text-violet-400 border-violet-500/40' },
+          { key: 'reasoning', label: 'Reasoning', badgeText: '⚙', badgeBg: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40' },
+          { key: 'gk', label: 'General Knowledge', badgeText: '◎', badgeBg: 'bg-fuchsia-500/20 text-fuchsia-400 border-fuchsia-500/40' },
+          { key: 'english', label: 'English', badgeText: 'EN', badgeBg: 'bg-blue-500/20 text-blue-400 border-blue-500/40' },
+          { key: 'hindi', label: 'Hindi', badgeText: 'हि', badgeBg: 'bg-lime-500/20 text-lime-400 border-lime-500/40' },
+          { key: 'maths', label: 'Mathematics', badgeText: 'π', badgeBg: 'bg-indigo-500/20 text-indigo-400 border-indigo-500/40' },
+          { key: 'physics', label: 'Physics', badgeText: '⚛', badgeBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' },
+          { key: 'chemistry', label: 'Chemistry', badgeText: '⚗', badgeBg: 'bg-amber-500/20 text-amber-400 border-amber-500/40' },
+          { key: 'biology', label: 'Biology', badgeText: '🧬', badgeBg: 'bg-sky-500/20 text-sky-400 border-sky-500/40' },
+          { key: 'agriculture', label: 'Agriculture', badgeText: '🌱', badgeBg: 'bg-green-500/20 text-green-400 border-green-500/40' },
+          { key: 'accountancy', label: 'Accountancy', badgeText: '▤', badgeBg: 'bg-rose-500/20 text-rose-400 border-rose-500/40' },
+          { key: 'business', label: 'Business Studies', badgeText: '🤝', badgeBg: 'bg-purple-500/20 text-purple-400 border-purple-500/40' },
+          { key: 'economics', label: 'Economics', badgeText: '📈', badgeBg: 'bg-blue-500/20 text-blue-400 border-blue-500/40' },
+          { key: 'history', label: 'History', badgeText: '♜', badgeBg: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/40' },
+          { key: 'pol_sci', label: 'Political Science', badgeText: '🏛', badgeBg: 'bg-orange-500/20 text-orange-400 border-orange-500/40' },
+          { key: 'geography', label: 'Geography', badgeText: '🌍', badgeBg: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40' },
+          { key: 'evs', label: 'Environmental Studies', badgeText: '🌿', badgeBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' },
+          { key: 'mass_media', label: 'Mass Media & Communication', badgeText: '🎙', badgeBg: 'bg-violet-500/20 text-violet-400 border-violet-500/40' },
+        ],
         searchQuery: '',
         folders: {
           mock: [
@@ -343,6 +382,11 @@
         return {
           ...fallback,
           ...parsed,
+          bottomNavLabels: {
+            ...fallback.bottomNavLabels,
+            ...(parsed.bottomNavLabels || {}),
+          },
+          homeCards: Array.isArray(parsed.homeCards) && parsed.homeCards.length > 0 ? parsed.homeCards : fallback.homeCards,
           folders: {
             ...fallback.folders,
             ...(parsed.folders || {}),
@@ -1234,39 +1278,67 @@
 
     function renderHeader() {
       if (state.view === 'home') {
+        const accentText = state.brandAccentText || 'CUET';
+        const mainText = state.brandMainText || 'UG';
         return `
           <header class="sticky top-0 z-30 bg-[#09090b]/95 backdrop-blur-md border-b border-zinc-800/80">
-            <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-3">
+            <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
               <button
                 type="button"
                 onclick="openQuickMenuModal()"
                 aria-label="Menu"
-                class="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-200 hover:bg-zinc-800/80 transition"
+                class="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-200 hover:bg-zinc-800/80 transition shrink-0"
               >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </button>
 
-              <button
-                type="button"
-                onclick="navigateTo('home')"
-                class="flex items-center gap-1.5 text-base sm:text-lg font-extrabold tracking-tight"
-              >
-                <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">CUET</span>
-                <span class="text-white">UG</span>
-              </button>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <button
+                  type="button"
+                  onclick="navigateTo('home')"
+                  class="flex items-center gap-1.5 text-base sm:text-lg font-extrabold tracking-tight truncate"
+                >
+                  <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">${escapeHtml(accentText)}</span>
+                  <span class="text-white">${escapeHtml(mainText)}</span>
+                </button>
+                ${
+                  homeEditMode
+                    ? `<button
+                        type="button"
+                        onclick="openEditBrandAndNavModal()"
+                        class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-zinc-800 hover:bg-zinc-700 text-amber-300 border border-zinc-700 shrink-0"
+                      >
+                        Edit Title &amp; Nav
+                      </button>`
+                    : ''
+                }
+              </div>
 
-              <button
-                type="button"
-                onclick="openHomeSearchModal()"
-                aria-label="Search"
-                class="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-200 hover:bg-zinc-800/80 transition"
-              >
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onclick="homeEditMode = !homeEditMode; render();"
+                  class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold border transition ${
+                    homeEditMode
+                      ? 'bg-amber-400 text-zinc-950 border-amber-300'
+                      : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border-zinc-700'
+                  }"
+                >
+                  ${homeEditMode ? 'Done' : 'Edit Home'}
+                </button>
+                <button
+                  type="button"
+                  onclick="openHomeSearchModal()"
+                  aria-label="Search"
+                  class="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-200 hover:bg-zinc-800/80 transition"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </button>
+              </div>
             </div>
           </header>
         `;
@@ -1348,12 +1420,19 @@
     }
 
     function renderBottomNav(activeTab = 'home') {
+      const labels = state.bottomNavLabels || {
+        home: 'Home',
+        updates: 'Updates',
+        test: 'Test',
+        notification: 'Notification',
+        pyq: 'PYQ',
+      };
       const items = [
-        { key: 'home', label: 'Home', badge: 0, action: "navigateTo('home')" },
-        { key: 'updates', label: 'Updates', badge: 0, action: "openUpdatesModal()" },
-        { key: 'test', label: 'Test', badge: 0, action: "navigateTo('mock')" },
-        { key: 'notification', label: 'Notification', badge: 1, action: "openNotificationsModal()" },
-        { key: 'pyq', label: 'PYQ', badge: 0, action: "navigateTo('pyq')" },
+        { key: 'home', label: labels.home || 'Home', badge: 0, action: "navigateTo('home')" },
+        { key: 'updates', label: labels.updates || 'Updates', badge: 0, action: "openUpdatesModal()" },
+        { key: 'test', label: labels.test || 'Test', badge: 0, action: "navigateTo('mock')" },
+        { key: 'notification', label: labels.notification || 'Notification', badge: 1, action: "openNotificationsModal()" },
+        { key: 'pyq', label: labels.pyq || 'PYQ', badge: 0, action: "navigateTo('pyq')" },
       ];
 
       return `
@@ -1474,79 +1553,290 @@
     }
 
     function openProfileModal() {
+      const pct = state.profileCompletion ?? 97;
+      const prefix = state.profileBannerPrefix || 'Profile Completed :';
+      const ctaLabel = state.profileCtaLabel || 'Complete Profile >';
       openModal(`
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-extrabold">Candidate Profile (${state.profileCompletion ?? 97}%)</h3>
+          <h3 class="text-lg font-extrabold">Candidate Profile Banner (${pct}%)</h3>
           <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
         </div>
-        <p class="text-xs text-zinc-300 mb-4 leading-relaxed">
-          Your CUET UG Studio workspace saves mocks, folders, mind maps, and attempt analytics locally in your browser.
-        </p>
+        <div class="space-y-3 mb-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">Banner Label Text</label>
+            <input id="modal-prof-prefix" type="text" value="${escapeHtml(prefix)}" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Completion % (0-100)</label>
+              <input id="modal-prof-pct" type="number" min="0" max="100" value="${pct}" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Button Label</label>
+              <input id="modal-prof-cta" type="text" value="${escapeHtml(ctaLabel)}" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm" />
+            </div>
+          </div>
+        </div>
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="state.profileCompletion = 100; saveState(); closeModal(); render(); showToast('Profile marked 100% complete!', 'success');" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950">Mark 100% Complete</button>
+          <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200">Cancel</button>
+          <button
+            type="button"
+            onclick="
+              const nextPrefix = (document.getElementById('modal-prof-prefix')?.value || '').trim() || 'Profile Completed :';
+              const nextPct = Math.min(100, Math.max(0, parseInt(document.getElementById('modal-prof-pct')?.value, 10) || 0));
+              const nextCta = (document.getElementById('modal-prof-cta')?.value || '').trim() || 'Complete Profile >';
+              state.profileBannerPrefix = nextPrefix;
+              state.profileCompletion = nextPct;
+              state.profileCtaLabel = nextCta;
+              saveState();
+              closeModal();
+              render();
+              showToast('Profile banner updated!', 'success');
+            "
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950"
+          >
+            Save Banner
+          </button>
         </div>
       `);
     }
 
-    function openUpdatesModal() {
+    function openEditBrandAndNavModal() {
+      const labels = state.bottomNavLabels || {};
       openModal(`
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-extrabold">CUET UG Updates</h3>
+          <h3 class="text-lg font-extrabold">Edit CUET UG Title &amp; Bottom Nav</h3>
           <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
         </div>
-        <p class="text-xs text-zinc-300 leading-relaxed mb-4">
-          • Landscape test mode is prioritized for Mock Tests.<br/>
-          • Direct .TXT and .PDF upload cleans NTA/CBT scan artifacts automatically.<br/>
-          • Mind Maps support PDF &amp; Image files stored in IndexedDB.
-        </p>
-        <div class="flex justify-end">
-          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-700 text-white">Close</button>
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Accent Title</label>
+            <input id="modal-brand-accent" type="text" value="${escapeHtml(state.brandAccentText || 'CUET')}" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Main Title</label>
+            <input id="modal-brand-main" type="text" value="${escapeHtml(state.brandMainText || 'UG')}" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-4">
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Tab 1 (Home)</label>
+            <input id="modal-nav-home" type="text" value="${escapeHtml(labels.home || 'Home')}" class="w-full px-2.5 py-1.5 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Tab 2 (Updates)</label>
+            <input id="modal-nav-updates" type="text" value="${escapeHtml(labels.updates || 'Updates')}" class="w-full px-2.5 py-1.5 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Tab 3 (Test)</label>
+            <input id="modal-nav-test" type="text" value="${escapeHtml(labels.test || 'Test')}" class="w-full px-2.5 py-1.5 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Tab 4 (Notification)</label>
+            <input id="modal-nav-notification" type="text" value="${escapeHtml(labels.notification || 'Notification')}" class="w-full px-2.5 py-1.5 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Tab 5 (PYQ)</label>
+            <input id="modal-nav-pyq" type="text" value="${escapeHtml(labels.pyq || 'PYQ')}" class="w-full px-2.5 py-1.5 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200">Cancel</button>
+          <button
+            type="button"
+            onclick="
+              state.brandAccentText = (document.getElementById('modal-brand-accent')?.value || '').trim() || 'CUET';
+              state.brandMainText = (document.getElementById('modal-brand-main')?.value || '').trim() || 'UG';
+              state.bottomNavLabels = {
+                home: (document.getElementById('modal-nav-home')?.value || '').trim() || 'Home',
+                updates: (document.getElementById('modal-nav-updates')?.value || '').trim() || 'Updates',
+                test: (document.getElementById('modal-nav-test')?.value || '').trim() || 'Test',
+                notification: (document.getElementById('modal-nav-notification')?.value || '').trim() || 'Notification',
+                pyq: (document.getElementById('modal-nav-pyq')?.value || '').trim() || 'PYQ',
+              };
+              saveState();
+              closeModal();
+              render();
+              showToast('Title & bottom navigation updated!', 'success');
+            "
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950"
+          >
+            Save
+          </button>
         </div>
       `);
     }
 
-    function openNotificationsModal() {
+    function openEditDisclaimerModal() {
+      const currentText = state.disclaimerText || 'Disclaimer: This app is not affiliated with or represents any government entity.';
       openModal(`
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-extrabold">Notifications (1)</h3>
+          <h3 class="text-lg font-extrabold">Edit Disclaimer Banner</h3>
           <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
         </div>
-        <div class="p-3 rounded-xl bg-zinc-800/80 border border-zinc-700 text-xs text-zinc-200 mb-4">
-          Ready for practice: Upload your question .TXT / .PDF files or open Mock Test in Landscape mode.
-        </div>
-        <div class="flex justify-end">
-          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Got it</button>
+        <textarea id="modal-disclaimer-text" rows="3" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs sm:text-sm mb-4">${escapeHtml(currentText)}</textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200">Cancel</button>
+          <button
+            type="button"
+            onclick="
+              const val = (document.getElementById('modal-disclaimer-text')?.value || '').trim();
+              if (!val) return showToast('Disclaimer text cannot be empty.', 'error');
+              state.disclaimerText = val;
+              state.showDisclaimer = true;
+              saveState();
+              closeModal();
+              render();
+              showToast('Disclaimer banner saved!', 'success');
+            "
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 text-zinc-950"
+          >
+            Save Disclaimer
+          </button>
         </div>
       `);
+    }
+
+    function openAddHomeCardModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-extrabold">Add New Home Card / Subject</h3>
+          <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+        </div>
+        <div class="space-y-3 mb-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">Card / Subject Name</label>
+            <input id="modal-new-card-label" type="text" placeholder="e.g., General Test or Biotechnology" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Icon / Badge Text</label>
+              <input id="modal-new-card-badge" type="text" value="★" maxlength="4" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Target Action</label>
+              <select id="modal-new-card-target" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm">
+                <option value="subject">Subject (Opens in Imp)</option>
+                <option value="mock">Mock Test</option>
+                <option value="pyq">Previous Year Paper</option>
+                <option value="imp">Important Question</option>
+                <option value="repeated">Most Repeated (P/C/B/M)</option>
+                <option value="mindmap">Mind Map (P/C/B)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200">Cancel</button>
+          <button
+            type="button"
+            onclick="
+              const label = (document.getElementById('modal-new-card-label')?.value || '').trim();
+              if (!label) return showToast('Please enter a card name.', 'error');
+              const badge = (document.getElementById('modal-new-card-badge')?.value || '').trim() || '★';
+              const target = document.getElementById('modal-new-card-target')?.value || 'subject';
+              state.homeCards.push({
+                key: target === 'subject' ? uid('subj_card') : target,
+                label,
+                badgeText: badge,
+                badgeBg: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
+              });
+              saveState();
+              closeModal();
+              render();
+              showToast('Added card "' + label + '"!', 'success');
+            "
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950"
+          >
+            Add Card
+          </button>
+        </div>
+      `);
+      setTimeout(() => document.getElementById('modal-new-card-label')?.focus(), 40);
+    }
+
+    function openRenameHomeCardModal(cardIdx) {
+      const card = state.homeCards[cardIdx];
+      if (!card) return;
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-extrabold">Rename Card / Subject</h3>
+          <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+        </div>
+        <div class="space-y-3 mb-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">Card Title</label>
+            <input id="modal-rename-card-label" type="text" value="${escapeHtml(card.label)}" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Badge Icon / Text</label>
+            <input id="modal-rename-card-badge" type="text" value="${escapeHtml(card.badgeText || '★')}" maxlength="4" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200">Cancel</button>
+          <button
+            type="button"
+            onclick="
+              const nextLabel = (document.getElementById('modal-rename-card-label')?.value || '').trim();
+              if (!nextLabel) return showToast('Card title cannot be empty.', 'error');
+              const nextBadge = (document.getElementById('modal-rename-card-badge')?.value || '').trim() || card.badgeText || '★';
+              state.homeCards[${cardIdx}].label = nextLabel;
+              state.homeCards[${cardIdx}].badgeText = nextBadge;
+              saveState();
+              closeModal();
+              render();
+              showToast('Card updated!', 'success');
+            "
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white"
+          >
+            Save Changes
+          </button>
+        </div>
+      `);
+      setTimeout(() => document.getElementById('modal-rename-card-label')?.focus(), 40);
+    }
+
+    function moveHomeCard(fromIdx, delta) {
+      const toIdx = fromIdx + delta;
+      if (fromIdx < 0 || toIdx < 0 || fromIdx >= state.homeCards.length || toIdx >= state.homeCards.length) return;
+      const [moved] = state.homeCards.splice(fromIdx, 1);
+      state.homeCards.splice(toIdx, 0, moved);
+      saveState();
+      render();
+    }
+
+    function deleteHomeCard(cardIdx) {
+      if (state.homeCards.length <= 1) {
+        return showToast('At least one home card must remain.', 'error');
+      }
+      const removed = state.homeCards[cardIdx];
+      state.homeCards.splice(cardIdx, 1);
+      saveState();
+      render();
+      showToast(`Removed "${removed?.label || 'card'}".`, 'info');
+    }
+
+    function resetHomeToDefault() {
+      const defaults = createDefaultState();
+      state.homeCards = defaults.homeCards;
+      state.brandAccentText = defaults.brandAccentText;
+      state.brandMainText = defaults.brandMainText;
+      state.profileBannerPrefix = defaults.profileBannerPrefix;
+      state.profileCompletion = defaults.profileCompletion;
+      state.profileCtaLabel = defaults.profileCtaLabel;
+      state.disclaimerText = defaults.disclaimerText;
+      state.showDisclaimer = defaults.showDisclaimer;
+      state.bottomNavLabels = defaults.bottomNavLabels;
+      saveState();
+      render();
+      showToast('Home screen reset to default CUET UG layout.', 'success');
     }
 
     function renderHome() {
-      const homeCards = [
-        { key: 'mock', label: 'Mock Test', badgeText: '✓', badgeBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' },
-        { key: 'pyq', label: 'Previous Year Paper', badgeText: '✎', badgeBg: 'bg-sky-500/20 text-sky-400 border-sky-500/40' },
-        { key: 'imp', label: 'Important Question', badgeText: '★', badgeBg: 'bg-orange-500/20 text-orange-400 border-orange-500/40' },
-        { key: 'mindmap', label: 'Mind Map', badgeText: '❖', badgeBg: 'bg-purple-500/20 text-purple-400 border-purple-500/40' },
-        { key: 'repeated', label: 'Most Repeated Question', badgeText: '↻', badgeBg: 'bg-teal-500/20 text-teal-400 border-teal-500/40' },
-        { key: 'quant', label: 'Quantitative Aptitude', badgeText: '∑', badgeBg: 'bg-amber-500/20 text-amber-400 border-amber-500/40' },
-        { key: 'num_di', label: 'Numerical Aptitude, Data Interpretation', badgeText: '▦', badgeBg: 'bg-violet-500/20 text-violet-400 border-violet-500/40' },
-        { key: 'reasoning', label: 'Reasoning', badgeText: '⚙', badgeBg: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40' },
-        { key: 'gk', label: 'General Knowledge', badgeText: '◎', badgeBg: 'bg-fuchsia-500/20 text-fuchsia-400 border-fuchsia-500/40' },
-        { key: 'english', label: 'English', badgeText: 'EN', badgeBg: 'bg-blue-500/20 text-blue-400 border-blue-500/40' },
-        { key: 'hindi', label: 'Hindi', badgeText: 'हि', badgeBg: 'bg-lime-500/20 text-lime-400 border-lime-500/40' },
-        { key: 'maths', label: 'Mathematics', badgeText: 'π', badgeBg: 'bg-indigo-500/20 text-indigo-400 border-indigo-500/40' },
-        { key: 'physics', label: 'Physics', badgeText: '⚛', badgeBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' },
-        { key: 'chemistry', label: 'Chemistry', badgeText: '⚗', badgeBg: 'bg-amber-500/20 text-amber-400 border-amber-500/40' },
-        { key: 'biology', label: 'Biology', badgeText: '🧬', badgeBg: 'bg-sky-500/20 text-sky-400 border-sky-500/40' },
-        { key: 'agriculture', label: 'Agriculture', badgeText: '🌱', badgeBg: 'bg-green-500/20 text-green-400 border-green-500/40' },
-        { key: 'accountancy', label: 'Accountancy', badgeText: '▤', badgeBg: 'bg-rose-500/20 text-rose-400 border-rose-500/40' },
-        { key: 'business', label: 'Business Studies', badgeText: '🤝', badgeBg: 'bg-purple-500/20 text-purple-400 border-purple-500/40' },
-        { key: 'economics', label: 'Economics', badgeText: '📈', badgeBg: 'bg-blue-500/20 text-blue-400 border-blue-500/40' },
-        { key: 'history', label: 'History', badgeText: '♜', badgeBg: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/40' },
-        { key: 'pol_sci', label: 'Political Science', badgeText: '🏛', badgeBg: 'bg-orange-500/20 text-orange-400 border-orange-500/40' },
-        { key: 'geography', label: 'Geography', badgeText: '🌍', badgeBg: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40' },
-        { key: 'evs', label: 'Environmental Studies', badgeText: '🌿', badgeBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' },
-        { key: 'mass_media', label: 'Mass Media & Communication', badgeText: '🎙', badgeBg: 'bg-violet-500/20 text-violet-400 border-violet-500/40' },
-      ];
+      const homeCards = Array.isArray(state.homeCards) && state.homeCards.length > 0
+        ? state.homeCards
+        : createDefaultState().homeCards;
 
       const q = (state.searchQuery || '').trim().toLowerCase();
       const filteredCards = q
@@ -1554,36 +1844,101 @@
         : homeCards;
 
       const pct = state.profileCompletion ?? 97;
+      const prefix = state.profileBannerPrefix || 'Profile Completed :';
+      const ctaLabel = state.profileCtaLabel || 'Complete Profile >';
+      const disclaimerMsg =
+        state.disclaimerText || 'Disclaimer: This app is not affiliated with or represents any government entity.';
 
       return `
         <main class="max-w-6xl mx-auto w-full bg-[#09090b] text-white flex-1">
           <div class="bg-[#059669] text-white px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-bold tracking-tight">Profile Completed : ${pct}%</span>
-            <button
-              type="button"
-              onclick="openProfileModal()"
-              class="px-3 py-1 rounded-full bg-[#facc15] hover:bg-[#eab308] text-zinc-950 text-xs font-extrabold transition shrink-0"
-            >
-              Complete Profile &gt;
-            </button>
+            <span class="text-xs sm:text-sm font-bold tracking-tight truncate">${escapeHtml(prefix)} ${pct}%</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${
+                homeEditMode
+                  ? `<button
+                      type="button"
+                      onclick="openProfileModal()"
+                      class="px-2.5 py-1 rounded-full bg-zinc-950/70 hover:bg-zinc-950 text-white text-[11px] font-extrabold transition"
+                    >
+                      Edit Banner
+                    </button>`
+                  : ''
+              }
+              <button
+                type="button"
+                onclick="openProfileModal()"
+                class="px-3 py-1 rounded-full bg-[#facc15] hover:bg-[#eab308] text-zinc-950 text-xs font-extrabold transition shrink-0"
+              >
+                ${escapeHtml(ctaLabel)}
+              </button>
+            </div>
           </div>
 
           ${
-            state.showDisclaimer !== false
+            state.showDisclaimer !== false || homeEditMode
               ? `
             <div class="bg-[#fef9c3] text-zinc-900 px-3 sm:px-6 py-2 flex items-center justify-between gap-2 border-b border-amber-200/70">
               <div class="flex items-center gap-2 text-[11px] sm:text-xs font-medium min-w-0">
                 <span class="w-4 h-4 rounded-full bg-sky-600 text-white text-[10px] font-extrabold inline-flex items-center justify-center shrink-0">i</span>
-                <span class="truncate sm:whitespace-normal">Disclaimer: This app is not affiliated with or represents any government entity.</span>
+                <span class="truncate sm:whitespace-normal">${escapeHtml(disclaimerMsg)}</span>
               </div>
-              <button
-                type="button"
-                onclick="state.showDisclaimer = false; saveState(); render();"
-                aria-label="Dismiss disclaimer"
-                class="text-zinc-700 hover:text-zinc-950 font-extrabold text-xs px-1.5 py-0.5 rounded shrink-0"
-              >
-                ✕
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${
+                  homeEditMode
+                    ? `<button
+                        type="button"
+                        onclick="openEditDisclaimerModal()"
+                        class="px-2 py-0.5 rounded-lg bg-amber-300 hover:bg-amber-400 text-zinc-950 text-[10px] font-extrabold"
+                      >
+                        Edit
+                      </button>`
+                    : ''
+                }
+                <button
+                  type="button"
+                  onclick="state.showDisclaimer = false; saveState(); render();"
+                  aria-label="Dismiss disclaimer"
+                  class="text-zinc-700 hover:text-zinc-950 font-extrabold text-xs px-1.5 py-0.5 rounded shrink-0"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          `
+              : ''
+          }
+
+          ${
+            homeEditMode
+              ? `
+            <div class="px-3 sm:px-6 pt-3 flex flex-wrap items-center justify-between gap-2 bg-zinc-900/70 border-b border-zinc-800 pb-3">
+              <div class="text-xs text-amber-300 font-bold">
+                Home Edit Mode Active — Rename, add, move, or delete cards. Changes save automatically.
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onclick="openAddHomeCardModal()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-zinc-950"
+                >
+                  + Add Card
+                </button>
+                <button
+                  type="button"
+                  onclick="openEditBrandAndNavModal()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700"
+                >
+                  Edit Title &amp; Nav
+                </button>
+                <button
+                  type="button"
+                  onclick="resetHomeToDefault()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40"
+                >
+                  Reset Default
+                </button>
+              </div>
             </div>
           `
               : ''
@@ -1602,22 +1957,72 @@
 
           <div class="px-2.5 sm:px-6 py-3.5 grid grid-cols-3 gap-2 sm:gap-3.5">
             ${filteredCards
-              .map(
-                (card) => `
-              <button
-                type="button"
-                onclick="openSubjectOrSection('${card.key}', '${escapeHtml(card.label)}')"
-                class="text-left bg-[#18181b] hover:bg-[#222227] active:scale-[0.99] border border-zinc-800/90 hover:border-zinc-700 rounded-xl p-2.5 sm:p-4 flex items-center gap-2 sm:gap-3 transition min-h-[70px] sm:min-h-[82px]"
-              >
-                <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full border flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0 ${card.badgeBg}">
-                  ${card.badgeText}
-                </span>
-                <span class="text-[11px] sm:text-sm font-bold text-zinc-100 leading-snug line-clamp-2 break-words">
-                  ${escapeHtml(card.label)}
-                </span>
-              </button>
-            `
-              )
+              .map((card) => {
+                const realIdx = homeCards.findIndex((c) => c === card);
+                return `
+              <div class="relative bg-[#18181b] border ${
+                homeEditMode ? 'border-amber-500/50' : 'border-zinc-800/90 hover:border-zinc-700'
+              } rounded-xl p-2.5 sm:p-4 flex flex-col justify-between gap-2 min-h-[70px] sm:min-h-[82px] transition">
+                <button
+                  type="button"
+                  onclick="openSubjectOrSection('${escapeHtml(card.key)}', '${escapeHtml(card.label)}')"
+                  class="text-left hover:bg-[#222227]/60 active:scale-[0.99] rounded-lg flex items-center gap-2 sm:gap-3 w-full transition"
+                >
+                  <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full border flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0 ${escapeHtml(
+                    card.badgeBg || 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
+                  )}">
+                    ${escapeHtml(card.badgeText || '★')}
+                  </span>
+                  <span class="text-[11px] sm:text-sm font-bold text-zinc-100 leading-snug line-clamp-2 break-words">
+                    ${escapeHtml(card.label)}
+                  </span>
+                </button>
+
+                ${
+                  homeEditMode && realIdx !== -1
+                    ? `<div class="pt-1.5 border-t border-zinc-800 flex items-center justify-between gap-1 text-[10px] font-extrabold">
+                        <div class="flex items-center gap-1">
+                          <button
+                            type="button"
+                            ${realIdx === 0 ? 'disabled' : ''}
+                            onclick="moveHomeCard(${realIdx}, -1)"
+                            title="Move earlier"
+                            class="px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 disabled:opacity-35"
+                          >
+                            ←
+                          </button>
+                          <button
+                            type="button"
+                            ${realIdx === homeCards.length - 1 ? 'disabled' : ''}
+                            onclick="moveHomeCard(${realIdx}, 1)"
+                            title="Move later"
+                            class="px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 disabled:opacity-35"
+                          >
+                            →
+                          </button>
+                        </div>
+                        <div class="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onclick="openRenameHomeCardModal(${realIdx})"
+                            class="px-1.5 py-0.5 rounded bg-amber-400/20 hover:bg-amber-400/30 text-amber-300"
+                          >
+                            Rename
+                          </button>
+                          <button
+                            type="button"
+                            onclick="deleteHomeCard(${realIdx})"
+                            class="px-1.5 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-300"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      </div>`
+                    : ''
+                }
+              </div>
+            `;
+              })
               .join('')}
           </div>
         </main>
