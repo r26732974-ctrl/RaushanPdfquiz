@@ -830,27 +830,92 @@ input:focus, select:focus, textarea:focus {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(7, 7, 11, 0.94);
+  background: #0c0d12;
   display: flex;
   flex-direction: column;
 }
 .modal-top {
-  height: 56px;
-  background: var(--surface);
+  height: 54px;
+  background: #14151c;
   border-bottom: 1px solid var(--border);
   padding: 0 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex-shrink: 0;
 }
 .modal-body {
   flex: 1;
   overflow-y: auto;
-  padding: 16px;
+  padding: 12px 14px 28px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.exam-top-bar,
+.exam-sub-bar,
+.exam-sheet,
+.pre-test-card,
+.quiz-box {
+  width: 100% !important;
+  max-width: 960px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.q-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.q-dot {
+  width: 100%;
+  height: 34px;
+}
+.analysis-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.analysis-kpi {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.analysis-kpi strong {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 3px;
+}
+.analysis-kpi span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.filter-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.filter-pill-btn {
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: #d1d5db;
+  font-size: 12px;
+  font-weight: 700;
+}
+.filter-pill-btn.active {
+  background: rgba(59, 130, 246, 0.25);
+  border-color: #60a5fa;
+  color: #fff;
 }
 .reader-frame {
   width: 100%;
@@ -2669,7 +2734,13 @@ input:focus, select:focus, textarea:focus {
 
       function finishTest() {
         clearInterval(timerInterval);
-        $('testTimerBadge').textContent = 'Completed';
+        $('testTimerBadge').textContent = 'Test Analysis';
+        const totalAllocatedSec = durationMins * 60;
+        const elapsedSec = Math.max(1, Math.min(totalAllocatedSec, totalAllocatedSec - Math.max(0, seconds)));
+        const elapsedMin = Math.floor(elapsedSec / 60);
+        const elapsedRemSec = elapsedSec % 60;
+        const timeSpentLabel = `${String(elapsedMin).padStart(2, '0')}m ${String(elapsedRemSec).padStart(2, '0')}s`;
+
         let correct = 0, wrong = 0, skipped = 0;
         const reviewItems = qs.map((item, i) => {
           const picked = answers[i];
@@ -2687,48 +2758,91 @@ input:focus, select:focus, textarea:focus {
           wrong++;
           return { idx: i, q: qRev, opts: optsRev, picked, rightIdx, status: 'wrong' };
         });
+
+        const attempted = correct + wrong;
         const pct = Math.round((correct / qs.length) * 100);
+        const accuracyPct = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        const netMarks = (correct * 5) - (wrong * 1);
+        const maxMarks = qs.length * 5;
         recordMockResult(titleText, correct, qs.length, pct);
 
-        const reviewHtml = reviewItems.map(r => {
-          const bClass = r.status === 'correct' ? 'ok-border' : (r.status === 'wrong' ? 'bad-border' : 'skip-border');
-          const tag = r.status === 'correct'
-            ? '<span style="color:#6ee7b7;font-weight:800">✓ Correct</span>'
-            : (r.status === 'wrong'
-              ? '<span style="color:#fca5a5;font-weight:800">✕ Wrong</span>'
-              : '<span style="color:#fde047;font-weight:800">− Skipped</span>');
-          const userAnsText = r.picked !== null ? `${String.fromCharCode(65 + r.picked)}) ${escapeText(r.opts[r.picked] || '')}` : 'Not Attempted';
-          const correctAnsText = `${String.fromCharCode(65 + r.rightIdx)}) ${escapeText(r.opts[r.rightIdx] || '')}`;
-          return `
-            <div class="review-card ${bClass}">
-              <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px">
-                <strong>Q${r.idx + 1}. ${escapeText(r.q)}</strong>
-                ${tag}
+        let activeFilter = 'all';
+
+        function renderAnalysisScreen() {
+          const filtered = reviewItems.filter(r => activeFilter === 'all' || r.status === activeFilter);
+          const reviewHtml = filtered.length ? filtered.map(r => {
+            const bClass = r.status === 'correct' ? 'ok-border' : (r.status === 'wrong' ? 'bad-border' : 'skip-border');
+            const tag = r.status === 'correct'
+              ? '<span style="color:#6ee7b7;font-weight:800">✓ Correct (+5)</span>'
+              : (r.status === 'wrong'
+                ? '<span style="color:#fca5a5;font-weight:800">✕ Wrong (-1)</span>'
+                : '<span style="color:#fde047;font-weight:800">− Skipped (0)</span>');
+            const userAnsText = r.picked !== null ? `${String.fromCharCode(65 + r.picked)}) ${escapeText(r.opts[r.picked] || '')}` : 'Not Attempted';
+            const correctAnsText = `${String.fromCharCode(65 + r.rightIdx)}) ${escapeText(r.opts[r.rightIdx] || '')}`;
+            return `
+              <div class="review-card ${bClass}">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px">
+                  <strong>Q${r.idx + 1}. ${escapeText(r.q)}</strong>
+                  ${tag}
+                </div>
+                <div style="font-size:12px;color:var(--muted)">आपका उत्तर: ${userAnsText}</div>
+                <div style="font-size:12px;color:#6ee7b7;margin-top:2px">सही उत्तर: ${correctAnsText}</div>
               </div>
-              <div style="font-size:12px;color:var(--muted)">आपका उत्तर: ${userAnsText}</div>
-              <div style="font-size:12px;color:#6ee7b7;margin-top:2px">सही उत्तर: ${correctAnsText}</div>
+            `;
+          }).join('') : '<div class="empty">इस filter में कोई प्रश्न नहीं है।</div>';
+
+          $('testModalBody').innerHTML = `
+            <div class="quiz-box">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px">
+                <div>
+                  <div style="font-size:12px;color:#93c5fd;font-weight:800;text-transform:uppercase">📊 Test Analysis</div>
+                  <h2 style="margin:2px 0 2px">${escapeText(titleText)}</h2>
+                  <p class="sub" style="margin:0">Time Taken: <strong>${timeSpentLabel}</strong> / ${durationMins}m · Attempted: <strong>${attempted}/${qs.length}</strong></p>
+                </div>
+                <div style="text-align:right">
+                  <div style="font-size:22px;font-weight:900;color:#6ee7b7">${netMarks} / ${maxMarks} Marks</div>
+                  <div style="font-size:12px;color:var(--muted)">Score: ${correct}/${qs.length} (${pct}%)</div>
+                </div>
+              </div>
+
+              <div class="analysis-kpi-grid">
+                <div class="analysis-kpi"><strong style="color:#6ee7b7">${correct}</strong><span>Correct</span></div>
+                <div class="analysis-kpi"><strong style="color:#fca5a5">${wrong}</strong><span>Wrong</span></div>
+                <div class="analysis-kpi"><strong style="color:#fde047">${skipped}</strong><span>Skipped</span></div>
+                <div class="analysis-kpi"><strong style="color:#93c5fd">${accuracyPct}%</strong><span>Accuracy</span></div>
+                <div class="analysis-kpi"><strong style="color:#c4b5fd">${timeSpentLabel}</strong><span>Time Spent</span></div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                <h3 style="font-size:14px;margin:0;color:#e0e7ff">📋 Question-by-Question Analysis</h3>
+                <div class="filter-pill-row" style="margin:0">
+                  <button type="button" class="filter-pill-btn ${activeFilter === 'all' ? 'active' : ''}" data-f="all">All (${qs.length})</button>
+                  <button type="button" class="filter-pill-btn ${activeFilter === 'correct' ? 'active' : ''}" data-f="correct">Correct (${correct})</button>
+                  <button type="button" class="filter-pill-btn ${activeFilter === 'wrong' ? 'active' : ''}" data-f="wrong">Wrong (${wrong})</button>
+                  <button type="button" class="filter-pill-btn ${activeFilter === 'skipped' ? 'active' : ''}" data-f="skipped">Skipped (${skipped})</button>
+                </div>
+              </div>
+
+              <div style="margin-top:10px">${reviewHtml}</div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+                <button id="reattemptTestBtn" class="btn ghost" type="button">↻ Re-attempt Test</button>
+                <button id="doneResultBtn" class="btn primary" type="button">Back to Mock Tests</button>
+              </div>
             </div>
           `;
-        }).join('');
 
-        $('testModalBody').innerHTML = `
-          <div class="quiz-box">
-            <div style="text-align:center">
-              <div style="font-size:44px;margin-bottom:8px">${pct >= 60 ? '🏆' : '📘'}</div>
-              <h2 style="margin-bottom:4px">Score: ${correct} / ${qs.length} (${pct}%)</h2>
-              <p class="sub" style="margin-bottom:8px">${escapeText(titleText)}</p>
-            </div>
-            <div class="res-summary-grid">
-              <div class="res-box"><strong style="color:#6ee7b7">${correct}</strong><span>Correct</span></div>
-              <div class="res-box"><strong style="color:#fca5a5">${wrong}</strong><span>Wrong</span></div>
-              <div class="res-box"><strong style="color:#fde047">${skipped}</strong><span>Skipped</span></div>
-            </div>
-            <h3 style="font-size:14px;margin:14px 0 6px;color:#e0e7ff">📋 Question-by-Question Review</h3>
-            ${reviewHtml}
-            <button id="doneResultBtn" class="btn primary full" type="button" style="margin-top:16px">Back to Mock Tests</button>
-          </div>
-        `;
-        $('doneResultBtn').addEventListener('click', () => $('testModal').classList.add('hidden'));
+          $('testModalBody').querySelectorAll('.filter-pill-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              activeFilter = btn.dataset.f;
+              renderAnalysisScreen();
+            });
+          });
+          $('reattemptTestBtn').addEventListener('click', () => renderPreTestSetup());
+          $('doneResultBtn').addEventListener('click', () => $('testModal').classList.add('hidden'));
+        }
+
+        renderAnalysisScreen();
       }
 
       renderQuestion();
