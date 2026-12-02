@@ -141,10 +141,21 @@
         theme: 'dark',
         view: 'home',
         testOrientation: 'landscape',
+        defaultMarksCorrect: 5,
+        defaultMarksWrong: -1,
         showDisclaimer: true,
         profileCompletion: 97,
         profileBannerPrefix: 'Profile Completed :',
         profileCtaLabel: 'Complete Profile >',
+        studentProfile: {
+          name: 'CUET UG Aspirant',
+          contact: '',
+          targetCourse: 'B.Sc. (Hons) / B.A. / B.Com via CUET UG',
+          streamClass: 'Class 12 (Science / Domain)',
+          institutionBoard: 'CBSE / State Board',
+          location: 'Varanasi, Uttar Pradesh',
+          targetSubjects: 'Physics, Chemistry, Biology, General Test, English',
+        },
         disclaimerText: 'Disclaimer: This app is not affiliated with or represents any government entity.',
         brandAccentText: 'CUET',
         brandMainText: 'UG',
@@ -203,7 +214,7 @@
             folderId: mockGeneralId,
             title: 'CUET UG Domain Mock — Genetics & Ecology',
             durationMinutes: 30,
-            marksCorrect: 4,
+            marksCorrect: 5,
             marksWrong: -1,
             questions: [
               {
@@ -235,7 +246,7 @@
             folderId: pyq2025Id,
             title: 'CUET UG PYQ 2025 — Shift 1 Domain Set',
             durationMinutes: 45,
-            marksCorrect: 4,
+            marksCorrect: 5,
             marksWrong: -1,
             questions: [
               {
@@ -271,7 +282,7 @@
                     chapterId: chpGeneticsId,
                     title: 'Imp Mock 1 — DNA & Replication',
                     durationMinutes: 20,
-                    marksCorrect: 4,
+                    marksCorrect: 5,
                     marksWrong: -1,
                     questions: [
                       {
@@ -312,14 +323,14 @@
         repeatedTests: {
           P: [
             {
-              id: 'tst_rep_p_1',
-              category: 'repeated',
-              subjectCode: 'P',
-              title: 'Physics Repeated Qs — Set 1',
-              durationMinutes: 25,
-              marksCorrect: 4,
-              marksWrong: -1,
-              questions: [
+            id: 'tst_rep_p_1',
+            category: 'repeated',
+            subjectCode: 'P',
+            title: 'Physics Repeated Qs — Set 1',
+            durationMinutes: 25,
+            marksCorrect: 5,
+            marksWrong: -1,
+            questions: [
                 {
                   id: 'q_rp1',
                   text: 'SI unit of magnetic flux is:',
@@ -333,14 +344,14 @@
           C: [],
           B: [
             {
-              id: 'tst_rep_b_1',
-              category: 'repeated',
-              subjectCode: 'B',
-              title: 'Biology Repeated Qs — Set 1',
-              durationMinutes: 25,
-              marksCorrect: 4,
-              marksWrong: -1,
-              questions: [
+            id: 'tst_rep_b_1',
+            category: 'repeated',
+            subjectCode: 'B',
+            title: 'Biology Repeated Qs — Set 1',
+            durationMinutes: 25,
+            marksCorrect: 5,
+            marksWrong: -1,
+            questions: [
                 {
                   id: 'q_rb1',
                   text: 'First restriction endonuclease discovered was:',
@@ -379,12 +390,20 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
+        const defCorrect = Number.isFinite(Number(parsed.defaultMarksCorrect)) ? Number(parsed.defaultMarksCorrect) : 5;
+        const defWrong = Number.isFinite(Number(parsed.defaultMarksWrong)) ? Number(parsed.defaultMarksWrong) : -1;
         return {
           ...fallback,
           ...parsed,
+          defaultMarksCorrect: defCorrect,
+          defaultMarksWrong: defWrong,
           bottomNavLabels: {
             ...fallback.bottomNavLabels,
             ...(parsed.bottomNavLabels || {}),
+          },
+          studentProfile: {
+            ...fallback.studentProfile,
+            ...(parsed.studentProfile || {}),
           },
           homeCards: Array.isArray(parsed.homeCards) && parsed.homeCards.length > 0 ? parsed.homeCards : fallback.homeCards,
           folders: {
@@ -812,6 +831,9 @@
     }
 
     function startCreator(opts = {}) {
+      const globalCorrect = state.defaultMarksCorrect ?? 5;
+      const globalWrong = state.defaultMarksWrong ?? -1;
+
       if (opts.testId) {
         const found = findTestContainer(opts.testId);
         if (found && found.test) {
@@ -825,8 +847,8 @@
             chapterId: t.chapterId || found.chapter?.id || state.impSubjects[0]?.chapters?.[0]?.id || '',
             subjectCode: t.subjectCode || found.subjectCode || 'B',
             durationMinutes: t.durationMinutes || 30,
-            marksCorrect: t.marksCorrect ?? 4,
-            marksWrong: t.marksWrong ?? -1,
+            marksCorrect: t.marksCorrect ?? globalCorrect,
+            marksWrong: t.marksWrong ?? globalWrong,
             rawText: (t.questions || [])
               .map((q, i) => `Q${i + 1}. ${q.text}\n${q.options.map((o, oi) => `${oi + 1}. ${o}`).join('\n')}\nAns: ${(q.correctIndex ?? 0) + 1}`)
               .join('\n\n'),
@@ -867,8 +889,8 @@
         chapterId: defaultChp?.id || '',
         subjectCode: opts.subjectCode || state.repeatedSubject || 'B',
         durationMinutes: 30,
-        marksCorrect: 4,
-        marksWrong: -1,
+        marksCorrect: globalCorrect,
+        marksWrong: globalWrong,
         rawText: '',
         questions: [
           {
@@ -909,9 +931,17 @@
       if (repEl) creatorDraft.subjectCode = repEl.value;
       if (durEl) creatorDraft.durationMinutes = Math.max(1, parseInt(durEl.value, 10) || 30);
       if (markEl) {
-        const [mc, mw] = markEl.value.split('_').map(Number);
-        if (!Number.isNaN(mc)) creatorDraft.marksCorrect = mc;
-        if (!Number.isNaN(mw)) creatorDraft.marksWrong = mw;
+        const val = markEl.value;
+        if (val === 'custom') {
+          const mcCustom = parseFloat(document.getElementById('creator-marks-correct-custom')?.value);
+          const mwCustom = parseFloat(document.getElementById('creator-marks-wrong-custom')?.value);
+          creatorDraft.marksCorrect = Number.isFinite(mcCustom) ? mcCustom : (state.defaultMarksCorrect ?? 5);
+          creatorDraft.marksWrong = Number.isFinite(mwCustom) ? mwCustom : (state.defaultMarksWrong ?? -1);
+        } else {
+          const [mc, mw] = val.split('_').map(Number);
+          if (!Number.isNaN(mc)) creatorDraft.marksCorrect = mc;
+          if (!Number.isNaN(mw)) creatorDraft.marksWrong = mw;
+        }
       }
       if (rawEl) creatorDraft.rawText = rawEl.value;
 
@@ -961,8 +991,8 @@
         category: creatorDraft.category,
         title,
         durationMinutes: creatorDraft.durationMinutes || 30,
-        marksCorrect: creatorDraft.marksCorrect ?? 4,
-        marksWrong: creatorDraft.marksWrong ?? -1,
+        marksCorrect: Number.isFinite(Number(creatorDraft.marksCorrect)) ? Number(creatorDraft.marksCorrect) : (state.defaultMarksCorrect ?? 5),
+        marksWrong: Number.isFinite(Number(creatorDraft.marksWrong)) ? Number(creatorDraft.marksWrong) : (state.defaultMarksWrong ?? -1),
         questions: validQuestions,
       };
 
@@ -996,6 +1026,124 @@
       saveState();
       showToast(`Saved "${title}" (${validQuestions.length} Qs).`, 'success');
       navigateTo(returnView);
+    }
+
+    function calculateStudentProfileCompletion(profile = {}) {
+      const fields = [
+        profile.name,
+        profile.contact,
+        profile.targetCourse,
+        profile.streamClass,
+        profile.institutionBoard,
+        profile.location,
+        profile.targetSubjects,
+      ];
+      const total = fields.length;
+      if (!total) return 97;
+      const filled = fields.filter((v) => String(v || '').trim().length > 0).length;
+      if (filled === 0) return 25;
+      return Math.min(100, Math.max(25, Math.round((filled / total) * 100)));
+    }
+
+    function saveStudentProfileFromDrawer() {
+      const sp = state.studentProfile || {};
+      const updated = {
+        name: (document.getElementById('drawer-sp-name')?.value ?? sp.name ?? '').trim(),
+        contact: (document.getElementById('drawer-sp-contact')?.value ?? sp.contact ?? '').trim(),
+        targetCourse: (document.getElementById('drawer-sp-course')?.value ?? sp.targetCourse ?? '').trim(),
+        streamClass: (document.getElementById('drawer-sp-stream')?.value ?? sp.streamClass ?? '').trim(),
+        institutionBoard: (document.getElementById('drawer-sp-board')?.value ?? sp.institutionBoard ?? '').trim(),
+        location: (document.getElementById('drawer-sp-location')?.value ?? sp.location ?? '').trim(),
+        targetSubjects: (document.getElementById('drawer-sp-subjects')?.value ?? sp.targetSubjects ?? '').trim(),
+      };
+      state.studentProfile = updated;
+      state.profileCompletion = calculateStudentProfileCompletion(updated);
+      saveState();
+      render();
+      showToast(`Student profile saved (${state.profileCompletion}% complete).`, 'success');
+    }
+
+    function openStudentProfileDrawer() {
+      const sp = state.studentProfile || createDefaultState().studentProfile;
+      const pct = calculateStudentProfileCompletion(sp);
+      state.profileCompletion = pct;
+      saveState();
+
+      openModal(`
+        <div class="flex items-start justify-between gap-3 pb-3 mb-4 border-b border-zinc-800">
+          <div>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mb-1">
+              Student Profile &amp; Education
+            </span>
+            <h3 class="text-lg font-extrabold text-white">${escapeHtml(sp.name || 'CUET UG Aspirant')}</h3>
+            <p class="text-xs text-zinc-400 mt-0.5">Profile Completion: <span class="font-bold text-emerald-400">${pct}%</span> • Saved in browser</p>
+          </div>
+          <button type="button" onclick="closeModal()" aria-label="Close profile drawer" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-extrabold">
+            ✕
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1">Student Name</label>
+            <input id="drawer-sp-name" type="text" value="${escapeHtml(sp.name || '')}" placeholder="Enter full name" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs sm:text-sm" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 mb-1">Email / Mobile</label>
+              <input id="drawer-sp-contact" type="text" value="${escapeHtml(sp.contact || '')}" placeholder="student@example.com / +91..." class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 mb-1">State / City</label>
+              <input id="drawer-sp-location" type="text" value="${escapeHtml(sp.location || '')}" placeholder="e.g., Varanasi, UP" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs sm:text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1">Target Exam / Course</label>
+            <input id="drawer-sp-course" type="text" value="${escapeHtml(sp.targetCourse || '')}" placeholder="e.g., B.Sc. (Hons) Biology / B.Com (Hons)" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs sm:text-sm" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 mb-1">Current Class / Stream</label>
+              <input id="drawer-sp-stream" type="text" value="${escapeHtml(sp.streamClass || '')}" placeholder="e.g., Class 12 PCB / Dropper" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 mb-1">School / College / Board</label>
+              <input id="drawer-sp-board" type="text" value="${escapeHtml(sp.institutionBoard || '')}" placeholder="e.g., CBSE / UP Board / College" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs sm:text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1">Target CUET UG Subjects</label>
+            <input id="drawer-sp-subjects" type="text" value="${escapeHtml(sp.targetSubjects || '')}" placeholder="e.g., Physics, Chemistry, Biology, General Test, English" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-xs sm:text-sm" />
+          </div>
+        </div>
+
+        <div class="mt-5 pt-3 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="closeModal(); openQuickMenuModal();"
+            class="px-3 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200 hover:bg-zinc-800"
+          >
+            More Menu Options
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-300 hover:bg-zinc-800">
+              Cancel
+            </button>
+            <button
+              type="button"
+              onclick="saveStudentProfileFromDrawer(); closeModal();"
+              class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-zinc-950"
+            >
+              Save Profile
+            </button>
+          </div>
+        </div>
+      `);
     }
 
     function deleteTestById(testId) {
@@ -1187,6 +1335,8 @@
       const totalQ = t.questions.length;
       const visited = new Array(totalQ).fill(false);
       visited[0] = true;
+      const marksCorrect = Number.isFinite(Number(t.marksCorrect)) ? Number(t.marksCorrect) : (state.defaultMarksCorrect ?? 5);
+      const marksWrong = Number.isFinite(Number(t.marksWrong)) ? Number(t.marksWrong) : (state.defaultMarksWrong ?? -1);
 
       state.examSession = {
         testId: t.id,
@@ -1206,18 +1356,100 @@
         currentIndex: 0,
         totalSeconds: durationSec,
         remainingSeconds: durationSec,
-        marksCorrect: t.marksCorrect ?? 4,
-        marksWrong: t.marksWrong ?? -1,
+        marksCorrect,
+        marksWrong,
       };
 
       saveState();
       navigateTo('exam');
     }
 
+    function updateActiveExamMarkingScheme(correctVal, wrongVal) {
+      if (!state.examSession) return;
+      const mc = parseFloat(correctVal);
+      const mw = parseFloat(wrongVal);
+      if (!Number.isFinite(mc) || !Number.isFinite(mw)) {
+        return showToast('Enter valid numbers for +Correct and Wrong marks.', 'error');
+      }
+      state.examSession.marksCorrect = mc;
+      state.examSession.marksWrong = mw;
+      const found = findTestContainer(state.examSession.testId);
+      if (found && found.test) {
+        found.test.marksCorrect = mc;
+        found.test.marksWrong = mw;
+      }
+      saveState();
+      render();
+      showToast(`Exam scheme updated to ${mc >= 0 ? '+' : ''}${mc} / ${mw}.`, 'success');
+    }
+
+    function openGlobalMarkingModal() {
+      const curCorrect = state.defaultMarksCorrect ?? 5;
+      const curWrong = state.defaultMarksWrong ?? -1;
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-extrabold">Default CUET UG Marking Scheme</h3>
+          <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+        </div>
+        <p class="text-xs text-zinc-400 mb-3">
+          Standard CUET UG marking is <strong>+5</strong> for each correct answer and <strong>-1</strong> for each wrong answer (<strong>0</strong> for skipped).
+        </p>
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">Correct Answer Marks</label>
+            <input id="modal-def-marks-correct" type="number" step="any" value="${curCorrect}" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Wrong Answer Marks</label>
+            <input id="modal-def-marks-wrong" type="number" step="any" value="${curWrong}" class="w-full px-3 py-2 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm font-mono" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="
+              state.defaultMarksCorrect = 5;
+              state.defaultMarksWrong = -1;
+              saveState();
+              closeModal();
+              render();
+              showToast('Reset default marking to +5 / -1.', 'success');
+            "
+            class="px-3 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200 hover:bg-zinc-800"
+          >
+            Reset +5 / -1
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200">Cancel</button>
+            <button
+              type="button"
+              onclick="
+                const mc = parseFloat(document.getElementById('modal-def-marks-correct')?.value);
+                const mw = parseFloat(document.getElementById('modal-def-marks-wrong')?.value);
+                if (!Number.isFinite(mc) || !Number.isFinite(mw)) return showToast('Enter valid numbers.', 'error');
+                state.defaultMarksCorrect = mc;
+                state.defaultMarksWrong = mw;
+                saveState();
+                closeModal();
+                render();
+                showToast('Default marking scheme saved.', 'success');
+              "
+              class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950"
+            >
+              Save Default
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
     function submitExam(autoSubmitted = false) {
       stopExamTimer();
       const sess = state.examSession;
       if (!sess) return;
+
+      const marksCorrect = Number.isFinite(Number(sess.marksCorrect)) ? Number(sess.marksCorrect) : (state.defaultMarksCorrect ?? 5);
+      const marksWrong = Number.isFinite(Number(sess.marksWrong)) ? Number(sess.marksWrong) : (state.defaultMarksWrong ?? -1);
 
       let correct = 0;
       let wrong = 0;
@@ -1247,8 +1479,8 @@
       });
 
       const attempted = correct + wrong;
-      const score = correct * (sess.marksCorrect ?? 4) + wrong * (sess.marksWrong ?? -1);
-      const maxScore = sess.questions.length * (sess.marksCorrect ?? 4);
+      const score = correct * marksCorrect + wrong * marksWrong;
+      const maxScore = sess.questions.length * marksCorrect;
       const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
       const timeTakenSec = Math.max(0, (sess.totalSeconds || 0) - (sess.remainingSeconds || 0));
 
@@ -1257,6 +1489,8 @@
         testId: sess.testId,
         title: sess.title,
         locationLabel: sess.locationLabel,
+        marksCorrect,
+        marksWrong,
         score,
         maxScore,
         accuracy,
@@ -1285,8 +1519,8 @@
             <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
               <button
                 type="button"
-                onclick="openQuickMenuModal()"
-                aria-label="Menu"
+                onclick="openStudentProfileDrawer()"
+                aria-label="Open Student Profile & Menu"
                 class="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-200 hover:bg-zinc-800/80 transition shrink-0"
               >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1513,11 +1747,24 @@
     }
 
     function openQuickMenuModal() {
+      const sp = state.studentProfile || {};
       openModal(`
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center justify-between mb-3">
           <h3 class="text-lg font-extrabold">CUET UG Studio Menu</h3>
           <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
         </div>
+        <button
+          type="button"
+          onclick="closeModal(); openStudentProfileDrawer();"
+          class="w-full mb-3 p-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-left flex items-center justify-between gap-2"
+        >
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-emerald-300">Student Profile &amp; Education Details</div>
+            <div class="text-xs text-zinc-200 font-bold truncate">${escapeHtml(sp.name || 'CUET UG Aspirant')} • ${escapeHtml(sp.streamClass || 'Class 12')}</div>
+            <div class="text-[11px] text-zinc-400 truncate">${escapeHtml(sp.institutionBoard || 'CBSE / Board')} • ${escapeHtml(sp.targetCourse || 'CUET UG')}</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-zinc-950 text-[11px] font-extrabold shrink-0">Edit</span>
+        </button>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button type="button" onclick="closeModal(); navigateTo('home');" class="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-left text-sm font-bold text-white">Home Grid</button>
           <button type="button" onclick="closeModal(); navigateTo('mock');" class="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-left text-sm font-bold text-white">Mock Test (Landscape)</button>
@@ -1527,6 +1774,7 @@
           <button type="button" onclick="closeModal(); navigateTo('mindmap');" class="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-left text-sm font-bold text-white">Mind Map (P/C/B)</button>
           <button type="button" onclick="closeModal(); startCreator({ category: 'mock' });" class="p-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-left text-sm font-bold text-white">Import .TXT / .PDF Mock</button>
           <button type="button" onclick="closeModal(); navigateTo('analytics');" class="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-left text-sm font-bold text-white">Score &amp; Accuracy</button>
+          <button type="button" onclick="closeModal(); openGlobalMarkingModal();" class="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-left text-sm font-bold text-amber-300">Marking Scheme (${state.defaultMarksCorrect >= 0 ? '+' : ''}${state.defaultMarksCorrect ?? 5} / ${state.defaultMarksWrong ?? -1})</button>
         </div>
       `);
     }
@@ -1846,13 +2094,21 @@
       const pct = state.profileCompletion ?? 97;
       const prefix = state.profileBannerPrefix || 'Profile Completed :';
       const ctaLabel = state.profileCtaLabel || 'Complete Profile >';
+      const sp = state.studentProfile || {};
       const disclaimerMsg =
         state.disclaimerText || 'Disclaimer: This app is not affiliated with or represents any government entity.';
 
       return `
         <main class="max-w-6xl mx-auto w-full bg-[#09090b] text-white flex-1">
           <div class="bg-[#059669] text-white px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-bold tracking-tight truncate">${escapeHtml(prefix)} ${pct}%</span>
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs sm:text-sm font-bold tracking-tight truncate">${escapeHtml(prefix)} ${pct}%</span>
+              ${
+                sp.name
+                  ? `<span class="hidden md:inline-block text-[11px] font-semibold bg-black/20 px-2 py-0.5 rounded-full truncate">${escapeHtml(sp.name)}${sp.streamClass ? ` • ${escapeHtml(sp.streamClass)}` : ''}</span>`
+                  : ''
+              }
+            </div>
             <div class="flex items-center gap-1.5 shrink-0">
               ${
                 homeEditMode
@@ -1867,7 +2123,7 @@
               }
               <button
                 type="button"
-                onclick="openProfileModal()"
+                onclick="openStudentProfileDrawer()"
                 class="px-3 py-1 rounded-full bg-[#facc15] hover:bg-[#eab308] text-zinc-950 text-xs font-extrabold transition shrink-0"
               >
                 ${escapeHtml(ctaLabel)}
@@ -2572,6 +2828,9 @@
 
     function renderTestCard(t, prioritizeLandscape = false) {
       const qCount = t.questions?.length || 0;
+      const mc = t.marksCorrect ?? (state.defaultMarksCorrect ?? 5);
+      const mw = t.marksWrong ?? (state.defaultMarksWrong ?? -1);
+      const mcLabel = mc >= 0 ? `+${mc}` : `${mc}`;
       return `
         <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-2xs">
           <div class="min-w-0">
@@ -2580,7 +2839,7 @@
                 ${qCount} Questions
               </span>
               <span class="text-xs font-medium text-slate-500">
-                ${t.durationMinutes || 30} Mins • +${t.marksCorrect ?? 4} / ${t.marksWrong ?? -1}
+                ${t.durationMinutes || 30} Mins • ${mcLabel} / ${mw}
               </span>
               ${
                 prioritizeLandscape
@@ -2778,156 +3037,43 @@
                 <label class="block text-xs font-bold mb-1">Marking Scheme</label>
                 <select
                   id="creator-marking"
+                  onchange="syncCreatorFormToDraft(); render();"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                 >
+                  <option value="5_-1" ${d.marksCorrect === 5 && d.marksWrong === -1 ? 'selected' : ''}>+5 Correct / -1 Wrong (CUET UG)</option>
                   <option value="4_-1" ${d.marksCorrect === 4 && d.marksWrong === -1 ? 'selected' : ''}>+4 Correct / -1 Wrong</option>
                   <option value="1_0" ${d.marksCorrect === 1 && d.marksWrong === 0 ? 'selected' : ''}>+1 Correct / 0 Wrong</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 mb-6">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-              <div>
-                <h2 class="text-base font-bold">2. TXT / PDF Import, Export &amp; Bilingual Parser (English / हिंदी)</h2>
-                <p id="file-import-status" class="text-xs text-slate-500 mt-0.5">
-                  Upload .TXT or .PDF files to auto-parse questions, or export clean .TXT / .PDF files.
-                </p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="cursor-pointer px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">
-                  <span>Upload .TXT</span>
-                  <input id="import-txt-file" type="file" accept=".txt,text/plain" class="hidden" />
-                </label>
-                <label class="cursor-pointer px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800">
-                  <span>Upload .PDF</span>
-                  <input id="import-pdf-file" type="file" accept="application/pdf,.pdf" class="hidden" />
-                </label>
-                <button
-                  type="button"
-                  onclick="exportGeneratedQuizTxt()"
-                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800"
-                >
-                  Export .TXT
-                </button>
-                <button
-                  type="button"
-                  onclick="exportGeneratedQuizPdf()"
-                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800"
-                >
-                  Export .PDF
-                </button>
-              </div>
-            </div>
-
-            <textarea
-              id="creator-raw-text"
-              rows="7"
-              placeholder="Q1. Which of the following is a Mendelian disorder?&#10;1. Haemophilia&#10;2. Down's syndrome&#10;3. Cystic fibrosis&#10;4. Phenylketonuria&#10;Ans: 2"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs sm:text-sm font-mono custom-scrollbar"
-            >${escapeHtml(d.rawText || '')}</textarea>
-
-            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-slate-500">Supports Q1. / 1. / प्रश्न 1, options A–D / 1–4 / क–घ, and Ans: / उत्तर:</span>
-              <button
-                type="button"
-                onclick="
-                  syncCreatorFormToDraft();
-                  const parsed = parseExamText(creatorDraft.rawText);
-                  if (!parsed.length) return showToast('No valid questions detected in text.', 'error');
-                  creatorDraft.questions = parsed;
-                  render();
-                  showToast('Parsed ' + parsed.length + ' question(s).', 'success');
-                "
-                class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 dark:bg-indigo-600 text-white hover:opacity-90"
-              >
-                Parse &amp; Replace Questions
-              </button>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold">3. Questions (${d.questions.length})</h2>
-              <button
-                type="button"
-                onclick="
-                  syncCreatorFormToDraft();
-                  creatorDraft.questions.push({ id: uid('q'), text: '', options: ['', '', '', ''], correctIndex: 0, explanation: '' });
-                  render();
-                "
-                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700"
-              >
-                + Add Question
-              </button>
-            </div>
-
-            ${d.questions
-              .map(
-                (q, idx) => `
-              <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">Question ${idx + 1}</span>
-                  ${
-                    d.questions.length > 1
-                      ? `<button
-                          type="button"
-                          onclick="syncCreatorFormToDraft(); creatorDraft.questions.splice(${idx}, 1); render();"
-                          class="text-xs font-bold text-rose-600 hover:underline"
-                        >
-                          Remove
-                        </button>`
-                      : ''
-                  }
-                </div>
-
-                <textarea
-                  id="q-text-${idx}"
-                  rows="2"
-                  placeholder="Enter question text..."
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
-                >${escapeHtml(q.text)}</textarea>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  ${[0, 1, 2, 3]
-                    .map(
-                      (oIdx) => `
-                    <input
-                      id="q-opt-${idx}-${oIdx}"
-                      type="text"
-                      value="${escapeHtml(q.options[oIdx] || '')}"
-                      placeholder="Option ${oIdx + 1}"
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
-                    />
-                  `
+                  <option value="custom" ${
+                    !(
+                      (d.marksCorrect === 5 && d.marksWrong === -1) ||
+                      (d.marksCorrect === 4 && d.marksWrong === -1) ||
+                      (d.marksCorrect === 1 && d.marksWrong === 0)
                     )
-                    .join('')}
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      ? 'selected'
+                      : ''
+                  }>Custom (+Correct / Wrong)</option>
+                </select>
+                <div class="grid grid-cols-2 gap-2 mt-2">
                   <div>
-                    <label class="block text-xs font-bold mb-1">Correct Option</label>
-                    <select
-                      id="q-correct-${idx}"
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
-                    >
-                      ${[0, 1, 2, 3]
-                        .map(
-                          (oIdx) =>
-                            `<option value="${oIdx}" ${(q.correctIndex ?? 0) === oIdx ? 'selected' : ''}>Option ${oIdx + 1}</option>`
-                        )
-                        .join('')}
-                    </select>
+                    <span class="block text-[10px] font-bold text-slate-500">+Correct</span>
+                    <input
+                      id="creator-marks-correct-custom"
+                      type="number"
+                      step="any"
+                      value="${d.marksCorrect ?? 5}"
+                      onchange="document.getElementById('creator-marking').value = 'custom'; syncCreatorFormToDraft();"
+                      class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs font-mono"
+                    />
                   </div>
                   <div>
-                    <label class="block text-xs font-bold mb-1">Explanation (Optional)</label>
+                    <span class="block text-[10px] font-bold text-slate-500">Wrong (0 skipped)</span>
                     <input
-                      id="q-exp-${idx}"
-                      type="text"
-                      value="${escapeHtml(q.explanation || '')}"
-                      placeholder="Short note or solution..."
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
+                      id="creator-marks-wrong-custom"
+                      type="number"
+                      step="any"
+                      value="${d.marksWrong ?? -1}"
+                      onchange="document.getElementById('creator-marking').value = 'custom'; syncCreatorFormToDraft();"
+                      class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs font-mono"
                     />
                   </div>
                 </div>
@@ -3116,21 +3262,70 @@
           <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="min-w-0">
               <div class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 truncate">
-                ${escapeHtml(sess.locationLabel || 'CUET UG Exam')} • ${isLandscape ? 'Landscape Mode' : 'Portrait Mode'}
+                ${escapeHtml(sess.locationLabel || 'CUET UG Exam')} • ${isLandscape ? 'Landscape Mode' : 'Portrait Mode'} • ${
+                  (sess.marksCorrect ?? 5) >= 0 ? `+${sess.marksCorrect ?? 5}` : (sess.marksCorrect ?? 5)
+                } / ${sess.marksWrong ?? -1} (0 skip)
               </div>
               <h1 class="text-base sm:text-lg font-extrabold truncate">${escapeHtml(sess.title)}</h1>
             </div>
-            <div class="flex items-center gap-3 shrink-0">
-              <div class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-right">
-                <div class="text-[10px] font-bold uppercase text-slate-500">Time Left</div>
-                <div
-                  id="exam-timer-display"
-                  class="text-base font-extrabold font-mono ${
-                    sess.remainingSeconds <= 300 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white'
-                  }"
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 px-2.5 py-1.5 rounded-xl">
+                <span class="text-[10px] font-bold uppercase text-slate-500">Scheme</span>
+                <input
+                  id="exam-scheme-correct"
+                  type="number"
+                  step="any"
+                  value="${sess.marksCorrect ?? 5}"
+                  title="Marks for correct answer"
+                  class="w-12 px-1.5 py-0.5 rounded bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 text-xs font-mono font-bold text-center"
+                />
+                <span class="text-xs font-bold text-slate-400">/</span>
+                <input
+                  id="exam-scheme-wrong"
+                  type="number"
+                  step="any"
+                  value="${sess.marksWrong ?? -1}"
+                  title="Marks for wrong answer"
+                  class="w-12 px-1.5 py-0.5 rounded bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 text-xs font-mono font-bold text-center"
+                />
+                <button
+                  type="button"
+                  onclick="updateActiveExamMarkingScheme(document.getElementById('exam-scheme-correct')?.value, document.getElementById('exam-scheme-wrong')?.value)"
+                  class="px-2 py-0.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold"
                 >
-                  ${formatDuration(sess.remainingSeconds)}
-                </div>
+                  Apply
+                </button>
+              </div>
+              <div class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-right">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+              <div>
+                <button type="button" onclick="navigateTo('home')" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                  ← CUET UG Home
+                </button>
+                <h1 class="text-2xl font-extrabold mt-1">Score &amp; Accuracy Analytics</h1>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Default CUET UG Scheme: <span class="font-bold font-mono">${(state.defaultMarksCorrect ?? 5) >= 0 ? `+${state.defaultMarksCorrect ?? 5}` : (state.defaultMarksCorrect ?? 5)}</span> Correct / <span class="font-bold font-mono">${state.defaultMarksWrong ?? -1}</span> Wrong / <span class="font-bold font-mono">0</span> Skipped
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                <button
+                  type="button"
+                  onclick="openGlobalMarkingModal()"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800"
+                >
+                  Configure Default Scheme
+                </button>
+                ${
+                  totalAttempts > 0
+                    ? `<button
+                        type="button"
+                        onclick="state.attempts = []; state.lastResult = null; saveState(); render(); showToast('Analytics history cleared.', 'info');"
+                        class="px-3.5 py-2 rounded-xl text-xs font-bold border border-rose-200 dark:border-rose-900/60 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                      >
+                        Clear History
+                      </button>`
+                    : ''
+                }
               </div>
             </div>
           </div>
@@ -3345,7 +3540,7 @@
                       <tr class="border-b border-slate-100 dark:border-zinc-800/70">
                         <td class="py-3 px-4">
                           <div class="font-bold">${escapeHtml(a.title)}</div>
-                          <div class="text-[11px] text-slate-500">${escapeHtml(a.locationLabel || '')}</div>
+                          <div class="text-[11px] text-slate-500">${escapeHtml(a.locationLabel || '')} • Scheme: ${(a.marksCorrect ?? 5) >= 0 ? `+${a.marksCorrect ?? 5}` : (a.marksCorrect ?? 5)} / ${a.marksWrong ?? -1}</div>
                         </td>
                         <td class="py-3 px-4 font-extrabold">${a.score} / ${a.maxScore}</td>
                         <td class="py-3 px-4 font-bold text-emerald-600 dark:text-emerald-400">${a.accuracy}%</td>
