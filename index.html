@@ -673,6 +673,75 @@ input:focus, select:focus, textarea:focus {
 .bulk-preview-item strong { display: block; color: #f9fafb; margin-bottom: 4px; }
 .bulk-opt-ans { color: #6ee7b7; font-weight: 700; font-size: 12px; margin-top: 4px; }
 
+
+/* V5 ENHANCEMENTS: PALETTE, REVIEW, BOOKMARKS, FEEDBACK */
+.q-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.q-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.q-dot.answered {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: #60a5fa;
+  color: #fff;
+}
+.q-dot.current {
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25);
+}
+.res-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.res-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.res-box strong { display: block; font-size: 18px; }
+.res-box span { font-size: 11px; color: var(--muted); }
+.review-card {
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.review-card.ok-border { border-color: rgba(16, 185, 129, 0.45); }
+.review-card.bad-border { border-color: rgba(239, 68, 68, 0.45); }
+.review-card.skip-border { border-color: rgba(250, 204, 21, 0.4); }
+.bookmark-strip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.feedback-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
 /* BOTTOM NAVIGATION (5 TABS MATCHING SCREENSHOT) */
 .bottom-nav {
   position: fixed;
@@ -929,6 +998,16 @@ input:focus, select:focus, textarea:focus {
 
         <div id="subjectsGrid" class="tile-grid">
           <div class="empty" style="grid-column:1/-1">Subjects लोड हो रहे हैं…</div>
+        </div>
+
+        <!-- SAVED BOOKMARKS SECTION -->
+        <section id="bookmarksSection" class="bookmark-strip hidden" aria-label="Saved Bookmarks">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <h3 style="margin:0;font-size:14.5px;color:#e0e7ff">🔖 Saved / Bookmarked Notes</h3>
+            <span id="bookmarkCountTag" style="font-size:11.5px;color:var(--muted)">0 Saved</span>
+          </div>
+          <div id="bookmarksList" class="list-stack"></div>
+        </section>
   
         <!-- CONTACT US SECTION -->
         <section class="contact-card" aria-label="Contact Us">
@@ -953,6 +1032,15 @@ input:focus, select:focus, textarea:focus {
               <span class="contact-badge" style="background:#3b82f6">✉️</span>
               <span>Email / Help</span>
             </a>
+          </div>
+          <div class="feedback-box">
+            <strong style="display:block;font-size:13px;color:#e0e7ff;margin-bottom:8px">💬 Doubt / Suggestion भेजें</strong>
+            <div style="display:grid;gap:8px">
+              <input id="fbTopicInput" placeholder="Subject या Topic (जैसे Class 12 Physics, Mock Test)">
+              <textarea id="fbMsgInput" rows="2" placeholder="अपना सवाल या सुझाव लिखें..."></textarea>
+              <button id="sendFeedbackBtn" class="btn secondary" type="button">Send Message</button>
+            </div>
+            <div id="feedbackStatusMsg"></div>
           </div>
           <p class="contact-note">Bihar Board Study Library · अध्ययन सहायता व सुझाव के लिए संपर्क करें</p>
         </section>
@@ -981,6 +1069,15 @@ input:focus, select:focus, textarea:focus {
               <span class="contact-badge" style="background:#3b82f6">✉️</span>
               <span>Email / Help</span>
             </a>
+          </div>
+          <div class="feedback-box">
+            <strong style="display:block;font-size:13px;color:#e0e7ff;margin-bottom:8px">💬 Doubt / Suggestion भेजें</strong>
+            <div style="display:grid;gap:8px">
+              <input id="fbTopicInput" placeholder="Subject या Topic (जैसे Class 12 Physics, Mock Test)">
+              <textarea id="fbMsgInput" rows="2" placeholder="अपना सवाल या सुझाव लिखें..."></textarea>
+              <button id="sendFeedbackBtn" class="btn secondary" type="button">Send Message</button>
+            </div>
+            <div id="feedbackStatusMsg"></div>
           </div>
           <p class="contact-note">Bihar Board Study Library · अध्ययन सहायता व सुझाव के लिए संपर्क करें</p>
         </section>
@@ -1629,7 +1726,7 @@ input:focus, select:focus, textarea:focus {
     (mRes.data || []).forEach(m => {
       const isPdf = m.file_type === 'pdf';
       appendDrillRow(list, isPdf ? '📕' : '🖼️', isPdf ? '#ef4444' : '#3b82f6', m.title, `${(m.file_type || 'FILE').toUpperCase()} · Tap to Read`, () => openMaterialInApp(m),
-        isAdmin ? { edit: () => editMaterialTitle(m), del: () => deleteMaterialItem(m) } : null);
+        isAdmin ? { edit: () => editMaterialTitle(m), del: () => deleteMaterialItem(m) } : null, m);
     });
 
     if (!fRes.data?.length && !mRes.data?.length) {
@@ -1662,9 +1759,10 @@ input:focus, select:focus, textarea:focus {
     });
   }
 
-  function appendDrillRow(container, icon, color, title, sub, onOpen, adminCfg) {
+  function appendDrillRow(container, icon, color, title, sub, onOpen, adminCfg, materialObj = null) {
     const row = document.createElement('div');
     row.className = 'list-row';
+    const saved = materialObj ? isBookmarked(materialObj.id) : false;
     row.innerHTML = `
       <div class="list-row-left">
         <div class="row-badge" style="background:${color}">${icon}</div>
@@ -1675,11 +1773,15 @@ input:focus, select:focus, textarea:focus {
       </div>
       <div class="row-actions">
         <button type="button" class="btn secondary open-btn">Open</button>
+        ${materialObj ? `<button type="button" class="btn ghost bm-btn">${saved ? '🔖 Saved' : '🤍 Save'}</button>` : ''}
         ${adminCfg ? `<button type="button" class="btn ghost edit-btn">Edit</button><button type="button" class="btn danger del-btn">Delete</button>` : ''}
       </div>
     `;
     row.querySelector('.list-row-left').addEventListener('click', onOpen);
     row.querySelector('.open-btn').addEventListener('click', onOpen);
+    if (materialObj) {
+      row.querySelector('.bm-btn').addEventListener('click', () => toggleBookmark(materialObj, () => openFolder(selectedFolder)));
+    }
     if (adminCfg) {
       row.querySelector('.edit-btn').addEventListener('click', adminCfg.edit);
       row.querySelector('.del-btn').addEventListener('click', adminCfg.del);
@@ -1951,6 +2053,7 @@ input:focus, select:focus, textarea:focus {
       const item = qs[qIdx];
       $('testModalBody').innerHTML = `
         <div class="quiz-box">
+          <div id="qPaletteBox" class="q-palette"></div>
           <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:10px">
             <span>Question ${qIdx + 1} of ${qs.length}</span>
             <span>Bihar Board Practice</span>
@@ -1977,21 +2080,80 @@ input:focus, select:focus, textarea:focus {
       if ($('prevQBtn')) $('prevQBtn').addEventListener('click', () => { qIdx--; renderQuestion(); });
       if ($('nextQBtn')) $('nextQBtn').addEventListener('click', () => { qIdx++; renderQuestion(); });
       if ($('submitTestBtn')) $('submitTestBtn').addEventListener('click', finishTest);
+      renderPalette();
+    }
+
+    function renderPalette() {
+      const pal = $('qPaletteBox');
+      if (!pal) return;
+      pal.innerHTML = qs.map((_, i) => {
+        const cls = ['q-dot'];
+        if (answers[i] !== null) cls.push('answered');
+        if (i === qIdx) cls.push('current');
+        return `<button type="button" class="${cls.join(' ')}" data-qi="${i}">${i + 1}</button>`;
+      }).join('');
+      pal.querySelectorAll('.q-dot').forEach(btn => {
+        btn.addEventListener('click', () => { qIdx = Number(btn.dataset.qi); renderQuestion(); });
+      });
     }
 
     function finishTest() {
       clearInterval(timerInterval);
       $('testTimerBadge').textContent = 'Completed';
-      let correct = 0;
-      qs.forEach((item, i) => { if (answers[i] === item.ans) correct++; });
+      let correct = 0, wrong = 0, skipped = 0;
+      const reviewItems = qs.map((item, i) => {
+        const picked = answers[i];
+        const rightIdx = Number(item.ans || 0);
+        if (picked === null || picked === undefined) {
+          skipped++;
+          return { idx: i, q: item.q, opts: item.opts, picked: null, rightIdx, status: 'skipped' };
+        }
+        if (picked === rightIdx) {
+          correct++;
+          return { idx: i, q: item.q, opts: item.opts, picked, rightIdx, status: 'correct' };
+        }
+        wrong++;
+        return { idx: i, q: item.q, opts: item.opts, picked, rightIdx, status: 'wrong' };
+      });
       const pct = Math.round((correct / qs.length) * 100);
       recordMockResult(test.title, correct, qs.length, pct);
+
+      const reviewHtml = reviewItems.map(r => {
+        const bClass = r.status === 'correct' ? 'ok-border' : (r.status === 'wrong' ? 'bad-border' : 'skip-border');
+        const tag = r.status === 'correct'
+          ? '<span style="color:#6ee7b7;font-weight:800">✓ Correct</span>'
+          : (r.status === 'wrong'
+            ? '<span style="color:#fca5a5;font-weight:800">✕ Wrong</span>'
+            : '<span style="color:#fde047;font-weight:800">− Skipped</span>');
+        const userAnsText = r.picked !== null ? `${String.fromCharCode(65 + r.picked)}) ${escapeText(r.opts[r.picked] || '')}` : 'Not Attempted';
+        const correctAnsText = `${String.fromCharCode(65 + r.rightIdx)}) ${escapeText(r.opts[r.rightIdx] || '')}`;
+        return `
+          <div class="review-card ${bClass}">
+            <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px">
+              <strong>Q${r.idx + 1}. ${escapeText(r.q)}</strong>
+              ${tag}
+            </div>
+            <div style="font-size:12px;color:var(--muted)">आपका उत्तर: ${userAnsText}</div>
+            <div style="font-size:12px;color:#6ee7b7;margin-top:2px">सही उत्तर: ${correctAnsText}</div>
+          </div>
+        `;
+      }).join('');
+
       $('testModalBody').innerHTML = `
-        <div class="quiz-box" style="text-align:center">
-          <div style="font-size:44px;margin-bottom:8px">${pct >= 60 ? '🏆' : '📘'}</div>
-          <h2 style="margin-bottom:6px">Score: ${correct} / ${qs.length} (${pct}%)</h2>
-          <p class="sub">सही उत्तर: ${correct} · गलत/छोड़े गए: ${qs.length - correct}</p>
-          <button id="doneResultBtn" class="btn primary" type="button">Back to Mock Tests</button>
+        <div class="quiz-box">
+          <div style="text-align:center">
+            <div style="font-size:44px;margin-bottom:8px">${pct >= 60 ? '🏆' : '📘'}</div>
+            <h2 style="margin-bottom:4px">Score: ${correct} / ${qs.length} (${pct}%)</h2>
+            <p class="sub" style="margin-bottom:8px">${escapeText(test.title)}</p>
+          </div>
+          <div class="res-summary-grid">
+            <div class="res-box"><strong style="color:#6ee7b7">${correct}</strong><span>Correct</span></div>
+            <div class="res-box"><strong style="color:#fca5a5">${wrong}</strong><span>Wrong</span></div>
+            <div class="res-box"><strong style="color:#fde047">${skipped}</strong><span>Skipped</span></div>
+          </div>
+          <h3 style="font-size:14px;margin:14px 0 6px;color:#e0e7ff">📋 Question-by-Question Review</h3>
+          ${reviewHtml}
+          <button id="doneResultBtn" class="btn primary full" type="button" style="margin-top:16px">Back to Mock Tests</button>
         </div>
       `;
       $('doneResultBtn').addEventListener('click', () => $('testModal').classList.add('hidden'));
@@ -2463,6 +2625,106 @@ input:focus, select:focus, textarea:focus {
   }
 
   $('openBulkImportBtn')?.addEventListener('click', openBulkImportModal);
+
+
+  // V5: BOOKMARKS, CLOUD SYNC & FEEDBACK
+  let bookmarksList = [];
+  function bmStorageKey() {
+    return 'bsl_bookmarks_' + (currentUser?.id || 'guest');
+  }
+  function isBookmarked(id) {
+    return bookmarksList.some(b => String(b.id) === String(id));
+  }
+  function loadBookmarks() {
+    bookmarksList = JSON.parse(localStorage.getItem(bmStorageKey()) || '[]');
+    renderBookmarks();
+  }
+  function toggleBookmark(item, refreshCb) {
+    const idx = bookmarksList.findIndex(b => String(b.id) === String(item.id));
+    if (idx >= 0) bookmarksList.splice(idx, 1);
+    else bookmarksList.unshift({ id: item.id, title: item.title, file_path: item.file_path, file_type: item.file_type });
+    localStorage.setItem(bmStorageKey(), JSON.stringify(bookmarksList));
+    renderBookmarks();
+    if (typeof refreshCb === 'function') refreshCb();
+  }
+  function renderBookmarks() {
+    const sec = $('bookmarksSection');
+    const list = $('bookmarksList');
+    if (!sec || !list) return;
+    $('bookmarkCountTag').textContent = `${bookmarksList.length} Saved`;
+    if (!bookmarksList.length) {
+      sec.classList.add('hidden');
+      return;
+    }
+    sec.classList.remove('hidden');
+    list.innerHTML = bookmarksList.map((m, i) => `
+      <div class="list-row">
+        <div class="list-row-left bm-open" data-i="${i}">
+          <div class="row-badge" style="background:${m.file_type === 'pdf' ? '#ef4444' : '#3b82f6'}">${m.file_type === 'pdf' ? '📕' : '🖼️'}</div>
+          <div class="list-row-info">
+            <strong>${escapeText(m.title)}</strong>
+            <small>${(m.file_type || 'FILE').toUpperCase()} · Bookmarked</small>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn ghost bm-rem" data-i="${i}">✕</button>
+        </div>
+      </div>
+    `).join('');
+    list.querySelectorAll('.bm-open').forEach(el => {
+      el.addEventListener('click', () => openMaterialInApp(bookmarksList[Number(el.dataset.i)]));
+    });
+    list.querySelectorAll('.bm-rem').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.i);
+        bookmarksList.splice(idx, 1);
+        localStorage.setItem(bmStorageKey(), JSON.stringify(bookmarksList));
+        renderBookmarks();
+      });
+    });
+  }
+
+  // Sync mock test attempts & profile marks to Supabase when table exists (best-effort)
+  const origRecordMockResult = recordMockResult;
+  recordMockResult = function(title, correct, total, pct) {
+    origRecordMockResult(title, correct, total, pct);
+    if (supabase && currentUser) {
+      supabase.from('mock_attempts').insert({
+        user_id: currentUser.id,
+        test_title: title,
+        correct_count: correct,
+        total_count: total,
+        score_pct: pct
+      }).then(() => {}).catch(() => {});
+    }
+  };
+
+  $('sendFeedbackBtn')?.addEventListener('click', async () => {
+    const topic = ($('fbTopicInput')?.value || '').trim();
+    const message = ($('fbMsgInput')?.value || '').trim();
+    const statusEl = $('feedbackStatusMsg');
+    if (!message) {
+      showMessage(statusEl, 'कृपया अपना doubt या सुझाव लिखें।', 'error');
+      return;
+    }
+    const entry = { topic: topic || 'General', message, user: currentUser?.email || 'student', time: new Date().toISOString() };
+    const existing = JSON.parse(localStorage.getItem('bsl_feedback_queue') || '[]');
+    existing.unshift(entry);
+    localStorage.setItem('bsl_feedback_queue', JSON.stringify(existing));
+    try {
+      if (supabase) await supabase.from('feedback_messages').insert({ user_id: currentUser?.id || null, topic: entry.topic, message });
+    } catch (_) {}
+    $('fbTopicInput').value = '';
+    $('fbMsgInput').value = '';
+    showMessage(statusEl, 'आपका संदेश दर्ज कर लिया गया है। धन्यवाद!', 'ok');
+  });
+
+  // Hook bookmarks into enterApp via loadClasses post-step
+  const origLoadClasses = loadClasses;
+  loadClasses = async function() {
+    loadBookmarks();
+    return origLoadClasses();
+  };
 
   // INIT SESSION
   async function start() {
