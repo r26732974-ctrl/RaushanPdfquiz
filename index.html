@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -153,6 +152,158 @@
       if (e.target === backdrop) closeModal();
     });
 
+    /* ================= ROLE-BASED ACCESS & USER LOGIN ================= */
+    function isAdmin(user = state.currentUser) {
+      return Boolean(user && typeof user.role === 'string' && user.role.toLowerCase() === 'admin');
+    }
+
+    function requireAdmin(actionLabel = 'perform this edit action') {
+      if (isAdmin()) return true;
+      homeEditMode = false;
+      showToast(`Sirf Admin ${actionLabel} kar sakta hai. Student ko sirf view/test access hai.`, 'error');
+      return false;
+    }
+
+    function getActiveUserName() {
+      const u = state.currentUser;
+      if (u && (u.name || '').trim()) return u.name.trim();
+      const spName = (state.studentProfile?.name || '').trim();
+      return spName || 'Student User';
+    }
+
+    function getActiveUserRoleLabel() {
+      return isAdmin() ? 'Admin' : 'Student';
+    }
+
+    function loginUserAccount(rawName, rawRole, rawEmail = '') {
+      const cleanName = String(rawName || '').trim();
+      if (!cleanName) {
+        showToast('Kripya login karne ke liye apna naam likho.', 'error');
+        return false;
+      }
+      const normalizedRole = String(rawRole || 'student').toLowerCase() === 'admin' ? 'admin' : 'student';
+      const cleanEmail = String(rawEmail || '').trim();
+
+      state.currentUser = {
+        name: cleanName,
+        role: normalizedRole,
+        email: cleanEmail,
+        loggedInAt: new Date().toISOString(),
+      };
+
+      // Keep studentProfile synced with whoever is currently logged in
+      state.studentProfile = {
+        ...(state.studentProfile || {}),
+        name: cleanName,
+        email: cleanEmail || state.studentProfile?.email || '',
+      };
+
+      if (normalizedRole !== 'admin') {
+        homeEditMode = false;
+        if (state.view === 'creator') {
+          creatorDraft = null;
+          state.view = 'mock';
+        }
+      }
+
+      saveState();
+      render();
+      showToast(`Logged in as ${cleanName} (${normalizedRole === 'admin' ? 'Admin' : 'Student'}).`, 'success');
+      return true;
+    }
+
+    function logoutUserAccount() {
+      state.currentUser = null;
+      homeEditMode = false;
+      if (state.view === 'creator') {
+        creatorDraft = null;
+        state.view = 'mock';
+      }
+      saveState();
+      render();
+      showToast('Logged out. Ab kisi student ya admin ke naam se login karo.', 'info');
+    }
+
+    function openLoginModal() {
+      const cur = state.currentUser || {};
+      const defaultName = (cur.name || state.studentProfile?.name || '').trim();
+      const defaultRole = cur.role === 'admin' ? 'admin' : 'student';
+      const defaultEmail = (cur.email || state.studentProfile?.email || '').trim();
+
+      openModal(`
+        <div class="flex items-start justify-between gap-3 pb-3 mb-4 border-b border-zinc-800">
+          <div>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 mb-1">
+              User Login &amp; Role Access
+            </span>
+            <h3 class="text-lg font-extrabold text-white">Student / Admin Login</h3>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              Edit/Add/Delete sirf <strong>Admin</strong> karega; <strong>Student</strong> ko sirf view/test access milega.
+            </p>
+          </div>
+          <button type="button" onclick="closeModal()" aria-label="Close login modal" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-extrabold">
+            ✕
+          </button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-zinc-300 mb-1">User / Student Name (Profile mein yahi naam dikhega)</label>
+            <input
+              id="auth-login-name"
+              type="text"
+              value="${escapeHtml(defaultName)}"
+              placeholder="Apna naam likho (e.g., Priya Sharma ya Rohit Kumar)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm"
+            />
+          </div>
+
+          <div>
+            <label class="block font-bold text-zinc-300 mb-1">Role</label>
+            <select id="auth-login-role" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm">
+              <option value="student" ${defaultRole === 'student' ? 'selected' : ''}>Student (View &amp; Test Only — No Edit)</option>
+              <option value="admin" ${defaultRole === 'admin' ? 'selected' : ''}>Admin (Full Edit, Add &amp; Delete Access)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-bold text-zinc-300 mb-1">Email (Optional)</label>
+            <input
+              id="auth-login-email"
+              type="email"
+              value="${escapeHtml(defaultEmail)}"
+              placeholder="user@example.com"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm"
+            />
+          </div>
+        </div>
+
+        <div class="mt-5 pt-3 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+          ${
+            state.currentUser
+              ? `<button type="button" onclick="logoutUserAccount(); closeModal();" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-rose-500/40 text-rose-300 hover:bg-rose-500/10">Logout</button>`
+              : `<span></span>`
+          }
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-300 hover:bg-zinc-800">Cancel</button>
+            <button
+              type="button"
+              onclick="
+                const n = document.getElementById('auth-login-name')?.value || '';
+                const r = document.getElementById('auth-login-role')?.value || 'student';
+                const em = document.getElementById('auth-login-email')?.value || '';
+                if (loginUserAccount(n, r, em)) closeModal();
+              "
+              class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-zinc-950"
+            >
+              Login &amp; Save
+            </button>
+          </div>
+        </div>
+      `);
+      setTimeout(() => document.getElementById('auth-login-name')?.focus(), 40);
+    }
+
     function createDefaultState() {
       const fGen = 'fld_mock_general';
       const fLang = 'fld_mock_lang';
@@ -193,8 +344,13 @@
           notification: 'Notification',
           pyq: 'PYQ',
         },
+        currentUser: {
+          name: 'Student User',
+          role: 'student',
+          email: '',
+        },
         studentProfile: {
-          name: 'Raushan Kumar',
+          name: 'Student User',
           targetExam: 'CUET 2027 Exam Preparation',
           email: '',
           phone: '',
@@ -490,19 +646,36 @@
         const parsed = JSON.parse(raw);
         const defCorrect = Number.isFinite(Number(parsed.defaultMarksCorrect)) ? Number(parsed.defaultMarksCorrect) : 5;
         const defWrong = Number.isFinite(Number(parsed.defaultMarksWrong)) ? Number(parsed.defaultMarksWrong) : -1;
+
+        const mergedProfile = {
+          ...fallback.studentProfile,
+          ...(parsed.studentProfile || {}),
+        };
+        const mergedUser = parsed.currentUser
+          ? {
+              name: (parsed.currentUser.name || mergedProfile.name || 'Student User').trim(),
+              role: parsed.currentUser.role === 'admin' ? 'admin' : 'student',
+              email: parsed.currentUser.email || '',
+              loggedInAt: parsed.currentUser.loggedInAt || '',
+            }
+          : {
+              name: mergedProfile.name || 'Student User',
+              role: 'student',
+              email: mergedProfile.email || '',
+            };
+        mergedProfile.name = mergedUser.name;
+
         return {
           ...fallback,
           ...parsed,
           defaultMarksCorrect: defCorrect,
           defaultMarksWrong: defWrong,
+          currentUser: mergedUser,
           bottomNavLabels: {
             ...fallback.bottomNavLabels,
             ...(parsed.bottomNavLabels || {}),
           },
-          studentProfile: {
-            ...fallback.studentProfile,
-            ...(parsed.studentProfile || {}),
-          },
+          studentProfile: mergedProfile,
           bookmarks: {
             ...fallback.bookmarks,
             ...(parsed.bookmarks || {}),
@@ -617,6 +790,7 @@
     }
 
     function addMindMapFolder(subjectCode, rawName) {
+      if (!requireAdmin('mind map folder create karna')) return;
       const name = (rawName || '').trim();
       if (!name) return showToast('Enter a folder name.', 'error');
       const code = ['P', 'C', 'B'].includes(subjectCode) ? subjectCode : 'B';
@@ -630,6 +804,7 @@
     }
 
     async function uploadMindMapFile(subjectCode, folderId, rawTitle, fileObj) {
+      if (!requireAdmin('mind map upload karna')) return;
       if (!fileObj) return showToast('Please choose a PDF or Image file.', 'error');
       const code = ['P', 'C', 'B'].includes(subjectCode) ? subjectCode : 'B';
       const isPdf = fileObj.type === 'application/pdf' || /\.pdf$/i.test(fileObj.name);
@@ -681,6 +856,7 @@
     }
 
     async function deleteMindMap(mmId) {
+      if (!requireAdmin('mind map delete karna')) return;
       try {
         if (state.viewerMindMapId === mmId && state.viewerObjectUrl) {
           URL.revokeObjectURL(state.viewerObjectUrl);
@@ -834,6 +1010,7 @@
     }
 
     async function handleImportedQuizFile(file) {
+      if (!requireAdmin('question paper import karna')) return;
       if (!file) return;
       const statusEl = document.getElementById('file-import-status');
       const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
@@ -992,6 +1169,7 @@
     }
 
     function deleteTestById(testId) {
+      if (!requireAdmin('test delete karna')) return;
       const found = findTestContainer(testId);
       if (!found) return;
       const removedTitle = found.test.title;
@@ -1002,6 +1180,7 @@
     }
 
     function startCreator(opts = {}) {
+      if (!requireAdmin(opts.testId ? 'test edit karna' : 'naya mock create/import karna')) return;
       const defC = state.defaultMarksCorrect ?? 5;
       const defW = state.defaultMarksWrong ?? -1;
 
@@ -1126,6 +1305,7 @@
     }
 
     function saveCreatorDraft() {
+      if (!requireAdmin('mock test save/update karna')) return;
       if (!creatorDraft) return;
       syncCreatorFormToDraft();
       const title = (creatorDraft.title || '').trim() || 'Untitled CUET UG Mock';
@@ -1221,6 +1401,7 @@
     }
 
     function updateActiveExamMarkingScheme(mcVal, mwVal) {
+      if (!requireAdmin('exam marking scheme badalna')) return;
       if (!state.examSession) return;
       const mc = parseFloat(mcVal);
       const mw = parseFloat(mwVal);
@@ -1368,6 +1549,10 @@
 
     function navigateTo(viewName) {
       if (viewName !== 'exam') stopExamTimer();
+      if (viewName === 'creator' && !isAdmin()) {
+        requireAdmin('creator kholna');
+        return;
+      }
       if (state.viewerObjectUrl) {
         URL.revokeObjectURL(state.viewerObjectUrl);
         state.viewerObjectUrl = null;
@@ -1399,6 +1584,7 @@
 
     /* ================= FOLDER / SUBJECT / CHAPTER HELPERS ================= */
     function addFolder(category, rawName) {
+      if (!requireAdmin('folder banana')) return;
       const name = (rawName || '').trim();
       if (!name) return showToast('Enter a folder name.', 'error');
       const newF = { id: uid('fld'), name };
@@ -1411,6 +1597,7 @@
     }
 
     function renameFolder(category, folderId, rawName) {
+      if (!requireAdmin('folder rename karna')) return;
       const name = (rawName || '').trim();
       if (!name) return showToast('Folder name cannot be empty.', 'error');
       const f = (state.folders[category] || []).find((x) => x.id === folderId);
@@ -1423,6 +1610,7 @@
     }
 
     function deleteFolder(category, folderId) {
+      if (!requireAdmin('folder delete karna')) return;
       const list = state.folders[category] || [];
       if (list.length <= 1) return showToast('At least one folder must remain.', 'error');
       const idx = list.findIndex((x) => x.id === folderId);
@@ -1439,6 +1627,7 @@
     }
 
     function addImpSubject(rawName) {
+      if (!requireAdmin('subject add karna')) return;
       const name = (rawName || '').trim();
       if (!name) return showToast('Enter a subject name.', 'error');
       const chpId = uid('chp');
@@ -1455,6 +1644,7 @@
     }
 
     function addImpChapter(subjectId, rawName) {
+      if (!requireAdmin('chapter add karna')) return;
       const name = (rawName || '').trim();
       if (!name) return showToast('Enter a chapter name.', 'error');
       const subj = state.impSubjects.find((s) => s.id === subjectId);
@@ -1490,8 +1680,9 @@
 
     function saveStudentProfileFromForm() {
       const sp = state.studentProfile || {};
+      const activeName = (document.getElementById('sp-name')?.value ?? getActiveUserName()).trim() || 'Student User';
       const updated = {
-        name: (document.getElementById('sp-name')?.value ?? sp.name ?? '').trim() || 'Raushan Kumar',
+        name: activeName,
         targetExam: (document.getElementById('sp-target-exam')?.value ?? sp.targetExam ?? '').trim() || 'CUET 2027 Exam Preparation',
         email: (document.getElementById('sp-email')?.value ?? sp.email ?? '').trim(),
         phone: (document.getElementById('sp-phone')?.value ?? sp.phone ?? '').trim(),
@@ -1505,14 +1696,23 @@
         domainSubjects: (document.getElementById('sp-domains')?.value ?? sp.domainSubjects ?? '').trim(),
       };
       state.studentProfile = updated;
+      if (state.currentUser) {
+        state.currentUser.name = activeName;
+        if (updated.email) state.currentUser.email = updated.email;
+      } else {
+        state.currentUser = { name: activeName, role: 'student', email: updated.email };
+      }
       state.profileCompletion = computeProfileCompletion(updated);
       saveState();
       render();
-      showToast(`Saved Student Profile & Education Details (${state.profileCompletion}%).`, 'success');
+      showToast(`Saved Profile for ${activeName} (${state.profileCompletion}%).`, 'success');
     }
 
     function openProfileModal() {
       const sp = state.studentProfile || createDefaultState().studentProfile;
+      const loggedName = getActiveUserName();
+      const roleLabel = getActiveUserRoleLabel();
+      sp.name = loggedName;
       const pct = computeProfileCompletion(sp);
       state.profileCompletion = pct;
       saveState();
@@ -1520,24 +1720,33 @@
       openModal(`
         <div class="flex items-start justify-between gap-3 pb-3 mb-4 border-b border-zinc-800">
           <div>
-            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mb-1">
-              Student Profile &amp; Education Details
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+              isAdmin()
+                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+            } mb-1">
+              ${escapeHtml(roleLabel)} Profile &amp; Education Details
             </span>
-            <h3 class="text-lg font-extrabold text-white">${escapeHtml(sp.name)}</h3>
+            <h3 class="text-lg font-extrabold text-white">${escapeHtml(loggedName)}</h3>
             <p class="text-xs text-zinc-400 mt-0.5">
-              ${escapeHtml(sp.targetExam)} • Completion: <span class="font-bold text-emerald-400">${pct}%</span>
+              Role: <span class="font-bold text-indigo-300">${escapeHtml(roleLabel)}</span> • ${escapeHtml(sp.targetExam)} • Completion: <span class="font-bold text-emerald-400">${pct}%</span>
             </p>
           </div>
-          <button type="button" onclick="closeModal()" aria-label="Close modal" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-extrabold">
-            ✕
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="closeModal(); openLoginModal();" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">
+              Switch User
+            </button>
+            <button type="button" onclick="closeModal()" aria-label="Close modal" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-extrabold">
+              ✕
+            </button>
+          </div>
         </div>
 
         <div class="space-y-3 text-xs">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block font-bold text-zinc-300 mb-1">Student Name</label>
-              <input id="sp-name" type="text" value="${escapeHtml(sp.name || '')}" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white" />
+              <label class="block font-bold text-zinc-300 mb-1">Logged-In User / Student Name</label>
+              <input id="sp-name" type="text" value="${escapeHtml(loggedName)}" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white" />
             </div>
             <div>
               <label class="block font-bold text-zinc-300 mb-1">Target Exam</label>
@@ -1712,11 +1921,12 @@
         (a, b) => (b.score ?? 0) - (a.score ?? 0) || (b.accuracy ?? 0) - (a.accuracy ?? 0)
       );
       const sp = state.studentProfile || {};
+      const activeName = getActiveUserName();
       openModal(`
         <div class="flex items-center justify-between mb-3">
           <div>
             <h3 class="text-lg font-extrabold text-white">LeaderBoard</h3>
-            <p class="text-xs text-zinc-400">${escapeHtml(sp.name || 'Raushan Kumar')} • ${escapeHtml(sp.targetExam || 'CUET 2027 Exam Preparation')}</p>
+            <p class="text-xs text-zinc-400">${escapeHtml(activeName)} (${escapeHtml(getActiveUserRoleLabel())}) • ${escapeHtml(sp.targetExam || 'CUET 2027 Exam Preparation')}</p>
           </div>
           <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
         </div>
@@ -1764,27 +1974,31 @@
           <h3 class="text-lg font-extrabold text-white">Downloaded Books &amp; Saved Files</h3>
           <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
         </div>
-        <div class="flex flex-col sm:flex-row gap-2 mb-3">
-          <input id="dl-book-title" type="text" placeholder="Add book / NCERT / PDF note title..." class="flex-1 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white" />
-          <select id="dl-book-type" class="px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white">
-            <option value="PDF">PDF</option>
-            <option value="TXT">TXT</option>
-          </select>
-          <button
-            type="button"
-            onclick="
-              const t = document.getElementById('dl-book-title')?.value || '';
-              const ft = document.getElementById('dl-book-type')?.value || 'PDF';
-              if (!t.trim()) return showToast('Enter a title.', 'error');
-              addDownloadedBookRecord(t, ft, 'Saved Book');
-              openDownloadedBooksModal();
-              showToast('Added to Downloaded Books.', 'success');
-            "
-            class="px-3.5 py-2 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-extrabold shrink-0"
-          >
-            + Add
-          </button>
-        </div>
+        ${
+          isAdmin()
+            ? `<div class="flex flex-col sm:flex-row gap-2 mb-3">
+                 <input id="dl-book-title" type="text" placeholder="Add book / NCERT / PDF note title..." class="flex-1 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white" />
+                 <select id="dl-book-type" class="px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white">
+                   <option value="PDF">PDF</option>
+                   <option value="TXT">TXT</option>
+                 </select>
+                 <button
+                   type="button"
+                   onclick="
+                     const t = document.getElementById('dl-book-title')?.value || '';
+                     const ft = document.getElementById('dl-book-type')?.value || 'PDF';
+                     if (!t.trim()) return showToast('Enter a title.', 'error');
+                     addDownloadedBookRecord(t, ft, 'Saved Book');
+                     openDownloadedBooksModal();
+                     showToast('Added to Downloaded Books.', 'success');
+                   "
+                   class="px-3.5 py-2 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-extrabold shrink-0"
+                 >
+                   + Add
+                 </button>
+               </div>`
+            : ''
+        }
         <div class="space-y-2 max-h-64 overflow-y-auto custom-scrollbar pr-1">
           ${books
             .map(
@@ -1794,7 +2008,11 @@
                 <div class="text-xs font-bold text-white truncate">${escapeHtml(b.title)}</div>
                 <div class="text-[11px] text-zinc-400">${escapeHtml(b.fileType)} • ${escapeHtml(b.source)} • ${escapeHtml(b.date)}</div>
               </div>
-              <button type="button" onclick="state.downloadedBooks = state.downloadedBooks.filter(x => x.id !== '${b.id}'); saveState(); openDownloadedBooksModal();" class="text-[11px] font-bold text-rose-400 hover:underline">Remove</button>
+              ${
+                isAdmin()
+                  ? `<button type="button" onclick="state.downloadedBooks = state.downloadedBooks.filter(x => x.id !== '${b.id}'); saveState(); openDownloadedBooksModal();" class="text-[11px] font-bold text-rose-400 hover:underline">Remove</button>`
+                  : ''
+              }
             </div>
           `
             )
@@ -2060,7 +2278,11 @@
               <div class="font-bold text-white">Default Marking Scheme</div>
               <div class="text-zinc-400">${(state.defaultMarksCorrect ?? 5) >= 0 ? `+${state.defaultMarksCorrect ?? 5}` : state.defaultMarksCorrect} Correct / ${state.defaultMarksWrong ?? -1} Wrong / 0 Unanswered</div>
             </div>
-            <button type="button" onclick="closeModal(); openGlobalMarkingModal();" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">Edit</button>
+            ${
+              isAdmin()
+                ? `<button type="button" onclick="closeModal(); openGlobalMarkingModal();" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">Edit</button>`
+                : `<span class="text-[11px] text-zinc-500 font-bold">Admin Only</span>`
+            }
           </div>
           <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between gap-2">
             <div>
@@ -2081,6 +2303,7 @@
     }
 
     function openGlobalMarkingModal() {
+      if (!requireAdmin('default marking scheme badalna')) return;
       openModal(`
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-lg font-extrabold text-white">Default CUET UG Marking Scheme</h3>
@@ -2134,6 +2357,8 @@
       }
 
       const sp = state.studentProfile || createDefaultState().studentProfile;
+      const activeName = getActiveUserName();
+      const roleLabel = getActiveUserRoleLabel();
       const isNight = state.theme === 'dark';
       const pdfCount = (state.bookmarks?.pdfs || []).length + (state.mindMaps || []).filter((m) => m.fileType === 'pdf').length;
       const qCount = (state.bookmarks?.questions || []).length;
@@ -2154,11 +2379,26 @@
                 </svg>
               </div>
               <div class="min-w-0">
-                <div class="text-base font-extrabold text-white leading-snug truncate">${escapeHtml(sp.name || 'Raushan Kumar')}</div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-base font-extrabold text-white leading-snug truncate">${escapeHtml(activeName)}</span>
+                  <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full ${
+                    isAdmin() ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'
+                  }">${escapeHtml(roleLabel)}</span>
+                </div>
                 <div class="text-xs text-zinc-400 leading-snug mt-0.5 line-clamp-2">${escapeHtml(sp.targetExam || 'CUET 2027 Exam Preparation')}</div>
               </div>
             </button>
             <button type="button" onclick="closeNavDrawer()" aria-label="Close navigation drawer" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 text-xs font-bold shrink-0">✕</button>
+          </div>
+          <div class="mt-3 flex items-center gap-2">
+            <button type="button" onclick="closeNavDrawer(); openLoginModal();" class="flex-1 py-1.5 px-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">
+              Login / Switch User
+            </button>
+            ${
+              state.currentUser
+                ? `<button type="button" onclick="closeNavDrawer(); logoutUserAccount();" class="py-1.5 px-2.5 rounded-xl text-xs font-bold border border-zinc-700 hover:bg-zinc-800 text-zinc-300 transition">Logout</button>`
+                : ''
+            }
           </div>
         </div>
 
@@ -2284,8 +2524,9 @@
       if (e.target === backdrop) closeNavDrawer();
     });
 
-    /* ================= EDITABLE HOME SCREEN CONTROLS ================= */
+    /* ================= EDITABLE HOME SCREEN CONTROLS (ADMIN ONLY) ================= */
     function openEditBrandAndNavModal() {
+      if (!requireAdmin('title ya bottom nav edit karna')) return;
       const nav = state.bottomNavLabels || {};
       openModal(`
         <div class="flex items-center justify-between mb-3">
@@ -2364,6 +2605,7 @@
     }
 
     function openEditDisclaimerModal() {
+      if (!requireAdmin('disclaimer edit karna')) return;
       openModal(`
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-lg font-extrabold text-white">Edit Disclaimer Banner</h3>
@@ -2393,6 +2635,7 @@
     }
 
     function openAddHomeCardModal() {
+      if (!requireAdmin('home card add karna')) return;
       openModal(`
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-lg font-extrabold text-white">Add Home Card</h3>
@@ -2450,6 +2693,7 @@
     }
 
     function openRenameHomeCardModal(idx) {
+      if (!requireAdmin('home card rename karna')) return;
       const card = state.homeCards[idx];
       if (!card) return;
       openModal(`
@@ -2491,6 +2735,7 @@
     }
 
     function moveHomeCard(idx, delta) {
+      if (!requireAdmin('home card reorder karna')) return;
       const target = idx + delta;
       if (idx < 0 || target < 0 || idx >= state.homeCards.length || target >= state.homeCards.length) return;
       const [item] = state.homeCards.splice(idx, 1);
@@ -2500,6 +2745,7 @@
     }
 
     function deleteHomeCard(idx) {
+      if (!requireAdmin('home card delete karna')) return;
       if (state.homeCards.length <= 1) return showToast('At least one card must remain on Home.', 'error');
       const [removed] = state.homeCards.splice(idx, 1);
       saveState();
@@ -2508,6 +2754,7 @@
     }
 
     function resetHomeToDefault() {
+      if (!requireAdmin('home screen reset karna')) return;
       const def = createDefaultState();
       state.homeCards = def.homeCards;
       state.brandAccentText = def.brandAccentText;
@@ -2524,7 +2771,7 @@
     }
 
     function openSubjectOrSection(key, label) {
-      if (homeEditMode) return;
+      if (homeEditMode && isAdmin()) return;
       if (['mock', 'pyq', 'imp', 'mindmap', 'repeated'].includes(key)) {
         navigateTo(key);
         return;
@@ -2550,7 +2797,9 @@
           name: label || 'CUET Domain Subject',
           chapters: [{ id: chpId, name: `${label || 'Subject'} — Chapter 1`, tests: [] }],
         };
-        state.impSubjects.push(matchedSubj);
+        if (isAdmin()) {
+          state.impSubjects.push(matchedSubj);
+        }
       }
       state.impSelection = {
         subjectId: matchedSubj.id,
@@ -2562,6 +2811,10 @@
 
     /* ================= HEADER & BOTTOM NAVIGATION ================= */
     function renderHeader() {
+      const admin = isAdmin();
+      const activeName = getActiveUserName();
+      const roleLabel = getActiveUserRoleLabel();
+
       if (state.view === 'home') {
         const acc = state.brandAccentText || 'CUET';
         const main = state.brandMainText || 'UG';
@@ -2591,6 +2844,16 @@
               </div>
 
               <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="openLoginModal()"
+                  title="Login as Student or Admin"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-[#262b36] bg-[#15171c] text-zinc-200 hover:border-emerald-500/60 transition flex items-center gap-1.5"
+                >
+                  <span class="w-2 h-2 rounded-full ${admin ? 'bg-amber-400' : 'bg-emerald-400'}"></span>
+                  <span class="max-w-[85px] sm:max-w-[130px] truncate">${escapeHtml(activeName)}</span>
+                  <span class="hidden md:inline text-zinc-400">(${escapeHtml(roleLabel)})</span>
+                </button>
                 <button
                   type="button"
                   onclick="setTestOrientation(state.testOrientation === 'landscape' ? 'portrait' : 'landscape')"
@@ -2648,6 +2911,14 @@
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
+                onclick="openLoginModal()"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-[#262b36] bg-[#15171c] text-zinc-200 hover:border-emerald-500/60 truncate max-w-[130px]"
+              >
+                ${escapeHtml(activeName)} (${escapeHtml(roleLabel)})
+              </button>
+
+              <button
+                type="button"
                 onclick="openGlobalMarkingModal()"
                 title="Default CUET Marking Scheme"
                 class="hidden md:inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-[#15171c] border border-[#262b36] text-emerald-300 hover:border-emerald-500/50"
@@ -2676,13 +2947,17 @@
                 </button>
               </div>
 
-              <button
-                type="button"
-                onclick="startCreator({ category: ['mock', 'pyq', 'imp', 'repeated'].includes(state.view) ? state.view : 'mock' })"
-                class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition"
-              >
-                + Import / Create
-              </button>
+              ${
+                admin
+                  ? `<button
+                       type="button"
+                       onclick="startCreator({ category: ['mock', 'pyq', 'imp', 'repeated'].includes(state.view) ? state.view : 'mock' })"
+                       class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition"
+                     >
+                       + Import / Create
+                     </button>`
+                  : ''
+              }
 
               <button
                 type="button"
@@ -2801,10 +3076,15 @@
       const q = (state.searchQuery || '').trim().toLowerCase();
       const visibleCards = q ? cards.filter((c) => c.label.toLowerCase().includes(q)) : cards;
 
+      const admin = isAdmin();
+      if (!admin) homeEditMode = false;
+
       const pct = state.profileCompletion ?? 97;
       const prefix = state.profileBannerPrefix || 'Profile Completed :';
       const ctaLabel = state.profileCtaLabel || 'Complete Profile >';
       const sp = state.studentProfile || {};
+      const activeName = getActiveUserName();
+      const roleLabel = getActiveUserRoleLabel();
       const disclaimer = state.disclaimerText || 'Disclaimer: This app is not affiliated with or represents any government entity.';
 
       return `
@@ -2813,24 +3093,26 @@
           <div class="bg-[#059669] text-white px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
               <span class="text-xs sm:text-sm font-bold tracking-tight truncate">${escapeHtml(prefix)} ${pct}%</span>
-              ${
-                sp.name
-                  ? `<span class="hidden md:inline-block text-[11px] font-semibold bg-black/20 px-2.5 py-0.5 rounded-full truncate">${escapeHtml(sp.name)} • ${escapeHtml(sp.targetExam || 'CUET 2027')}</span>`
-                  : ''
-              }
+              <span class="hidden md:inline-block text-[11px] font-semibold bg-black/20 px-2.5 py-0.5 rounded-full truncate">
+                ${escapeHtml(activeName)} (${escapeHtml(roleLabel)}) • ${escapeHtml(sp.targetExam || 'CUET 2027')}
+              </span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onclick="homeEditMode = !homeEditMode; render();"
-                class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border transition ${
-                  homeEditMode
-                    ? 'bg-amber-300 text-zinc-950 border-amber-200'
-                    : 'bg-black/25 hover:bg-black/35 text-white border-white/25'
-                }"
-              >
-                ${homeEditMode ? 'Done Editing' : 'Edit Home'}
-              </button>
+              ${
+                admin
+                  ? `<button
+                       type="button"
+                       onclick="homeEditMode = !homeEditMode; render();"
+                       class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border transition ${
+                         homeEditMode
+                           ? 'bg-amber-300 text-zinc-950 border-amber-200'
+                           : 'bg-black/25 hover:bg-black/35 text-white border-white/25'
+                       }"
+                     >
+                       ${homeEditMode ? 'Done Editing' : 'Edit Home'}
+                     </button>`
+                  : ''
+              }
               <button
                 type="button"
                 onclick="openProfileModal()"
@@ -2843,7 +3125,7 @@
 
           <!-- Dismissible Info Disclaimer Banner -->
           ${
-            state.showDisclaimer !== false || homeEditMode
+            state.showDisclaimer !== false || (homeEditMode && admin)
               ? `
             <div class="bg-[#fef9c3] text-zinc-900 px-3 sm:px-6 py-2 flex items-center justify-between gap-2 border-b border-amber-200">
               <div class="flex items-center gap-2 text-[11px] sm:text-xs font-medium min-w-0">
@@ -2852,7 +3134,7 @@
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 ${
-                  homeEditMode
+                  homeEditMode && admin
                     ? `<button type="button" onclick="openEditDisclaimerModal()" class="px-2 py-0.5 rounded-lg bg-amber-300 hover:bg-amber-400 text-zinc-950 text-[10px] font-extrabold">Edit</button>`
                     : ''
                 }
@@ -2870,13 +3152,13 @@
               : ''
           }
 
-          <!-- Home Editor Toolbar -->
+          <!-- Home Editor Toolbar (Admin Only) -->
           ${
-            homeEditMode
+            homeEditMode && admin
               ? `
             <div class="px-3 sm:px-6 py-3 bg-[#15171c] border-b border-[#1f232c] flex flex-wrap items-center justify-between gap-2">
               <div class="text-xs font-bold text-amber-300">
-                Home Edit Mode — Rename, add, reorder, delete cards, or edit CUET UG title &amp; bottom nav.
+                Admin Home Edit Mode — Rename, add, reorder, delete cards, or edit CUET UG title &amp; bottom nav.
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button type="button" onclick="openAddHomeCardModal()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-zinc-950">+ Add Card</button>
@@ -2906,7 +3188,7 @@
                 const realIdx = cards.findIndex((c) => c === card);
                 return `
                   <div class="relative bg-[#15171c] border ${
-                    homeEditMode ? 'border-amber-500/50' : 'border-[#1f232c] hover:border-zinc-700'
+                    homeEditMode && admin ? 'border-amber-500/50' : 'border-[#1f232c] hover:border-zinc-700'
                   } rounded-xl p-2.5 sm:p-4 flex flex-col justify-between gap-2 min-h-[72px] sm:min-h-[84px] transition">
                     <button
                       type="button"
@@ -2924,7 +3206,7 @@
                     </button>
 
                     ${
-                      homeEditMode && realIdx !== -1
+                      homeEditMode && admin && realIdx !== -1
                         ? `<div class="pt-1.5 border-t border-zinc-800 flex items-center justify-between gap-1 text-[10px] font-extrabold">
                             <div class="flex items-center gap-1">
                               <button type="button" ${realIdx === 0 ? 'disabled' : ''} onclick="moveHomeCard(${realIdx}, -1)" class="px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 disabled:opacity-35">←</button>
@@ -2952,6 +3234,7 @@
       const qCount = t.questions?.length || 0;
       const mc = t.marksCorrect ?? (state.defaultMarksCorrect ?? 5);
       const mw = t.marksWrong ?? (state.defaultMarksWrong ?? -1);
+      const admin = isAdmin();
       return `
         <div class="bg-[#15171c] border border-[#1f232c] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div class="min-w-0">
@@ -2987,20 +3270,24 @@
             >
               Portrait
             </button>
-            <button
-              type="button"
-              onclick="startCreator({ testId: '${t.id}' })"
-              class="px-3 py-2 rounded-xl text-xs font-bold border border-zinc-700 hover:bg-zinc-800 text-zinc-200"
-            >
-              Edit
-            </button>
-            <button
-              type="button"
-              onclick="deleteTestById('${t.id}')"
-              class="px-3 py-2 rounded-xl text-xs font-bold border border-rose-500/40 text-rose-400 hover:bg-rose-500/10"
-            >
-              Delete
-            </button>
+            ${
+              admin
+                ? `<button
+                     type="button"
+                     onclick="startCreator({ testId: '${t.id}' })"
+                     class="px-3 py-2 rounded-xl text-xs font-bold border border-zinc-700 hover:bg-zinc-800 text-zinc-200"
+                   >
+                     Edit
+                   </button>
+                   <button
+                     type="button"
+                     onclick="deleteTestById('${t.id}')"
+                     class="px-3 py-2 rounded-xl text-xs font-bold border border-rose-500/40 text-rose-400 hover:bg-rose-500/10"
+                   >
+                     Delete
+                   </button>`
+                : ''
+            }
           </div>
         </div>
       `;
@@ -3013,6 +3300,7 @@
       const activeId = state.activeFolderId[category] || folders[0]?.id;
       const activeFolder = folders.find((f) => f.id === activeId) || folders[0];
       const mocks = state.tests.filter((t) => t.category === category && t.folderId === activeFolder?.id);
+      const admin = isAdmin();
 
       return `
         <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-6 flex-1">
@@ -3021,17 +3309,25 @@
               <button type="button" onclick="navigateTo('home')" class="text-xs font-bold text-indigo-400 hover:underline">← CUET UG Home</button>
               <h1 class="text-2xl font-extrabold text-white mt-1">${title}</h1>
               <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">
-                Create or select folders and add multiple mocks inside any folder.
+                ${
+                  admin
+                    ? 'Create or select folders and add multiple mocks inside any folder.'
+                    : 'Select a folder and attempt available mock tests (Edit/Add/Delete sirf Admin ke liye).'
+                }
               </p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="promptNewFolder('${category}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-zinc-700 bg-[#15171c] hover:bg-zinc-800 text-zinc-100">
-                + Add Folder
-              </button>
-              <button type="button" onclick="startCreator({ category: '${category}', folderId: '${activeFolder?.id || ''}' })" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white">
-                + Add Mock in Folder
-              </button>
-            </div>
+            ${
+              admin
+                ? `<div class="flex flex-wrap gap-2">
+                     <button type="button" onclick="promptNewFolder('${category}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-zinc-700 bg-[#15171c] hover:bg-zinc-800 text-zinc-100">
+                       + Add Folder
+                     </button>
+                     <button type="button" onclick="startCreator({ category: '${category}', folderId: '${activeFolder?.id || ''}' })" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white">
+                       + Add Mock in Folder
+                     </button>
+                   </div>`
+                : ''
+            }
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -3052,10 +3348,14 @@
                           <span class="font-bold text-sm text-white truncate">${escapeHtml(f.name)}</span>
                           <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 shrink-0">${count}</span>
                         </button>
-                        <div class="flex items-center gap-1 shrink-0">
-                          <button type="button" onclick="promptRenameFolder('${category}', '${f.id}')" title="Rename folder" class="p-1.5 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800">✎</button>
-                          <button type="button" onclick="deleteFolder('${category}', '${f.id}')" title="Delete folder" class="p-1.5 rounded-lg text-xs text-rose-400 hover:bg-rose-500/15">✕</button>
-                        </div>
+                        ${
+                          admin
+                            ? `<div class="flex items-center gap-1 shrink-0">
+                                 <button type="button" onclick="promptRenameFolder('${category}', '${f.id}')" title="Rename folder" class="p-1.5 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800">✎</button>
+                                 <button type="button" onclick="deleteFolder('${category}', '${f.id}')" title="Delete folder" class="p-1.5 rounded-lg text-xs text-rose-400 hover:bg-rose-500/15">✕</button>
+                               </div>`
+                            : ''
+                        }
                       </div>
                     `;
                   })
@@ -3069,16 +3369,24 @@
                   <div class="text-xs font-bold text-indigo-400">${title} Folder</div>
                   <h2 class="text-lg font-extrabold text-white">${escapeHtml(activeFolder?.name || 'Folder')}</h2>
                 </div>
-                <button type="button" onclick="startCreator({ category: '${category}', folderId: '${activeFolder?.id || ''}' })" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white self-start sm:self-auto">
-                  + Add Mock Here
-                </button>
+                ${
+                  admin
+                    ? `<button type="button" onclick="startCreator({ category: '${category}', folderId: '${activeFolder?.id || ''}' })" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white self-start sm:self-auto">
+                         + Add Mock Here
+                       </button>`
+                    : ''
+                }
               </div>
 
               ${
                 mocks.length === 0
                   ? `<div class="bg-[#15171c] border border-dashed border-zinc-700 rounded-2xl p-8 text-center">
                        <p class="text-sm font-bold text-zinc-200">No mocks in "${escapeHtml(activeFolder?.name || '')}" yet.</p>
-                       <p class="text-xs text-zinc-400 mt-1">Click "+ Add Mock Here" to add multiple mocks inside this folder.</p>
+                       <p class="text-xs text-zinc-400 mt-1">${
+                         admin
+                           ? 'Click "+ Add Mock Here" to add multiple mocks inside this folder.'
+                           : 'Admin dwara mock add karne par yahan dikhega.'
+                       }</p>
                      </div>`
                   : mocks.map((m) => renderTestCard(m, isMock)).join('')
               }
@@ -3094,6 +3402,7 @@
       const chapters = activeSubj?.chapters || [];
       const activeChp = chapters.find((c) => c.id === state.impSelection.chapterId) || chapters[0];
       const tests = activeChp?.tests || [];
+      const admin = isAdmin();
 
       return `
         <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-6 flex-1">
@@ -3101,13 +3410,17 @@
             <div>
               <button type="button" onclick="navigateTo('home')" class="text-xs font-bold text-indigo-400 hover:underline">← CUET UG Home</button>
               <h1 class="text-2xl font-extrabold text-white mt-1">Important Question (Subject → Chapter → Mock)</h1>
-              <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Choose a Subject, select a Chapter, and add multiple important mocks.</p>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Choose a Subject, select a Chapter, and practice important mocks.</p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="promptNewImpSubject()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-zinc-700 bg-[#15171c] hover:bg-zinc-800 text-white">+ Add Subject</button>
-              <button type="button" onclick="promptNewImpChapter('${activeSubj?.id || ''}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-zinc-700 bg-[#15171c] hover:bg-zinc-800 text-white">+ Add Chapter</button>
-              <button type="button" onclick="startCreator({ category: 'imp', subjectId: '${activeSubj?.id || ''}', chapterId: '${activeChp?.id || ''}' })" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white">+ Add Mock in Chapter</button>
-            </div>
+            ${
+              admin
+                ? `<div class="flex flex-wrap gap-2">
+                     <button type="button" onclick="promptNewImpSubject()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-zinc-700 bg-[#15171c] hover:bg-zinc-800 text-white">+ Add Subject</button>
+                     <button type="button" onclick="promptNewImpChapter('${activeSubj?.id || ''}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-zinc-700 bg-[#15171c] hover:bg-zinc-800 text-white">+ Add Chapter</button>
+                     <button type="button" onclick="startCreator({ category: 'imp', subjectId: '${activeSubj?.id || ''}', chapterId: '${activeChp?.id || ''}' })" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white">+ Add Mock in Chapter</button>
+                   </div>`
+                : ''
+            }
           </div>
 
           <div class="flex flex-wrap gap-2 mb-5">
@@ -3159,16 +3472,24 @@
                   <div class="text-xs font-bold text-indigo-400">${escapeHtml(activeSubj?.name || '')} → Chapter</div>
                   <h2 class="text-lg font-extrabold text-white">${escapeHtml(activeChp?.name || 'Chapter')}</h2>
                 </div>
-                <button type="button" onclick="startCreator({ category: 'imp', subjectId: '${activeSubj?.id || ''}', chapterId: '${activeChp?.id || ''}' })" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white self-start sm:self-auto">
-                  + Add Mock Here
-                </button>
+                ${
+                  admin
+                    ? `<button type="button" onclick="startCreator({ category: 'imp', subjectId: '${activeSubj?.id || ''}', chapterId: '${activeChp?.id || ''}' })" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white self-start sm:self-auto">
+                         + Add Mock Here
+                       </button>`
+                    : ''
+                }
               </div>
 
               ${
                 tests.length === 0
                   ? `<div class="bg-[#15171c] border border-dashed border-zinc-700 rounded-2xl p-8 text-center">
                        <p class="text-sm font-bold text-zinc-200">No mocks added in this chapter yet.</p>
-                       <p class="text-xs text-zinc-400 mt-1">Click "+ Add Mock Here" to add multiple mocks under "${escapeHtml(activeChp?.name || '')}".</p>
+                       <p class="text-xs text-zinc-400 mt-1">${
+                         admin
+                           ? `Click "+ Add Mock Here" to add multiple mocks under "${escapeHtml(activeChp?.name || '')}".`
+                           : 'Is chapter mein abhi koi mock test available nahi hai.'
+                       }</p>
                      </div>`
                   : tests.map((t) => renderTestCard(t, false)).join('')
               }
@@ -3182,6 +3503,7 @@
       const code = ['P', 'C', 'B', 'M'].includes(state.repeatedSubject) ? state.repeatedSubject : 'B';
       const labels = { P: 'P — Physics', C: 'C — Chemistry', B: 'B — Biology', M: 'M — Mathematics' };
       const tests = state.repeatedTests[code] || [];
+      const admin = isAdmin();
 
       return `
         <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-6 flex-1">
@@ -3189,11 +3511,15 @@
             <div>
               <button type="button" onclick="navigateTo('home')" class="text-xs font-bold text-indigo-400 hover:underline">← CUET UG Home</button>
               <h1 class="text-2xl font-extrabold text-white mt-1">Most Repeated Question (P, C, B, M)</h1>
-              <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Practice and add multiple repeated-question mocks under P, C, B, or M.</p>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Practice repeated-question mocks under P, C, B, or M.</p>
             </div>
-            <button type="button" onclick="startCreator({ category: 'repeated', subjectCode: '${code}' })" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white self-start md:self-auto">
-              + Add Mock in ${code}
-            </button>
+            ${
+              admin
+                ? `<button type="button" onclick="startCreator({ category: 'repeated', subjectCode: '${code}' })" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white self-start md:self-auto">
+                     + Add Mock in ${code}
+                   </button>`
+                : ''
+            }
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
@@ -3222,7 +3548,11 @@
               tests.length === 0
                 ? `<div class="bg-[#15171c] border border-dashed border-zinc-700 rounded-2xl p-8 text-center">
                      <p class="text-sm font-bold text-zinc-200">No mocks in ${labels[code]} yet.</p>
-                     <button type="button" onclick="startCreator({ category: 'repeated', subjectCode: '${code}' })" class="mt-3 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white">+ Add First Mock for ${code}</button>
+                     ${
+                       admin
+                         ? `<button type="button" onclick="startCreator({ category: 'repeated', subjectCode: '${code}' })" class="mt-3 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white">+ Add First Mock for ${code}</button>`
+                         : ''
+                     }
                    </div>`
                 : tests.map((t) => renderTestCard(t, false)).join('')
             }
@@ -3239,6 +3569,7 @@
       const activeFolder = folders.find((f) => f.id === activeId) || folders[0];
       const items = state.mindMaps.filter((m) => m.subjectCode === code && m.folderId === activeFolder?.id);
       const viewing = state.viewerMindMapId ? state.mindMaps.find((m) => m.id === state.viewerMindMapId) : null;
+      const admin = isAdmin();
 
       return `
         <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-6 flex-1">
@@ -3246,12 +3577,16 @@
             <div>
               <button type="button" onclick="navigateTo('home')" class="text-xs font-bold text-indigo-400 hover:underline">← CUET UG Home</button>
               <h1 class="text-2xl font-extrabold text-white mt-1">Mind Map (P, C, B)</h1>
-              <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Create folders inside P, C, or B and upload PDF or Image mind maps (stored in IndexedDB).</p>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Browse and view PDF or Image mind maps in P, C, or B.</p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="promptNewMindMapFolder('${code}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-zinc-700 bg-[#15171c] hover:bg-zinc-800 text-white">+ Add Folder in ${code}</button>
-              <button type="button" onclick="promptUploadMindMap('${code}', '${activeFolder?.id || ''}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white">+ Upload PDF / Image</button>
-            </div>
+            ${
+              admin
+                ? `<div class="flex flex-wrap gap-2">
+                     <button type="button" onclick="promptNewMindMapFolder('${code}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-zinc-700 bg-[#15171c] hover:bg-zinc-800 text-white">+ Add Folder in ${code}</button>
+                     <button type="button" onclick="promptUploadMindMap('${code}', '${activeFolder?.id || ''}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white">+ Upload PDF / Image</button>
+                   </div>`
+                : ''
+            }
           </div>
 
           <div class="grid grid-cols-3 gap-2.5 mb-6">
@@ -3306,16 +3641,24 @@
                   <div class="text-xs font-bold text-indigo-400">${subjMap[code]} Mind Maps</div>
                   <h2 class="text-lg font-extrabold text-white">${escapeHtml(activeFolder?.name || 'Folder')}</h2>
                 </div>
-                <button type="button" onclick="promptUploadMindMap('${code}', '${activeFolder?.id || ''}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white self-start sm:self-auto">
-                  + Upload PDF / Image
-                </button>
+                ${
+                  admin
+                    ? `<button type="button" onclick="promptUploadMindMap('${code}', '${activeFolder?.id || ''}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white self-start sm:self-auto">
+                         + Upload PDF / Image
+                       </button>`
+                    : ''
+                }
               </div>
 
               ${
                 items.length === 0
                   ? `<div class="bg-[#15171c] border border-dashed border-zinc-700 rounded-2xl p-8 text-center">
                        <p class="text-sm font-bold text-zinc-200">No PDF or Image mind maps in "${escapeHtml(activeFolder?.name || '')}" yet.</p>
-                       <p class="text-xs text-zinc-400 mt-1">Click "+ Upload PDF / Image" to attach a study chart or PDF.</p>
+                       <p class="text-xs text-zinc-400 mt-1">${
+                         admin
+                           ? 'Click "+ Upload PDF / Image" to attach a study chart or PDF.'
+                           : 'Admin dwara mind map upload karne par yahan dikhega.'
+                       }</p>
                      </div>`
                   : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                        ${items
@@ -3333,7 +3676,11 @@
                            </div>
                            <div class="flex items-center gap-2 pt-2 border-t border-zinc-800">
                              <button type="button" onclick="openMindMapViewer('${mm.id}')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white">View</button>
-                             <button type="button" onclick="deleteMindMap('${mm.id}')" class="px-3 py-2 rounded-xl text-xs font-bold border border-rose-500/40 text-rose-400 hover:bg-rose-500/10">Delete</button>
+                             ${
+                               admin
+                                 ? `<button type="button" onclick="deleteMindMap('${mm.id}')" class="px-3 py-2 rounded-xl text-xs font-bold border border-rose-500/40 text-rose-400 hover:bg-rose-500/10">Delete</button>`
+                                 : ''
+                             }
                            </div>
                          </div>
                        `
@@ -3388,8 +3735,13 @@
       `;
     }
 
-    /* ================= CREATOR & .TXT / .PDF PARSER VIEW ================= */
+    /* ================= CREATOR & .TXT / .PDF PARSER VIEW (ADMIN ONLY) ================= */
     function renderCreator() {
+      if (!isAdmin()) {
+        requireAdmin('creator kholna');
+        navigateTo('mock');
+        return '';
+      }
       if (!creatorDraft) startCreator({ category: 'mock' });
       const d = creatorDraft;
       const catFolders = state.folders[d.category] || state.folders.mock || [];
@@ -3815,12 +4167,16 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <div class="flex items-center gap-1 bg-zinc-900 border border-zinc-700 px-2 py-1 rounded-xl text-xs">
-                <input id="live-mc" type="number" step="any" value="${sess.marksCorrect ?? 5}" title="Correct marks" class="w-11 px-1 py-0.5 rounded bg-zinc-800 text-emerald-300 font-mono text-center" />
-                <span class="text-zinc-500">/</span>
-                <input id="live-mw" type="number" step="any" value="${sess.marksWrong ?? -1}" title="Wrong marks" class="w-11 px-1 py-0.5 rounded bg-zinc-800 text-rose-300 font-mono text-center" />
-                <button type="button" onclick="updateActiveExamMarkingScheme(document.getElementById('live-mc')?.value, document.getElementById('live-mw')?.value)" class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[11px] font-bold">Set</button>
-              </div>
+              ${
+                isAdmin()
+                  ? `<div class="flex items-center gap-1 bg-zinc-900 border border-zinc-700 px-2 py-1 rounded-xl text-xs">
+                       <input id="live-mc" type="number" step="any" value="${sess.marksCorrect ?? 5}" title="Correct marks" class="w-11 px-1 py-0.5 rounded bg-zinc-800 text-emerald-300 font-mono text-center" />
+                       <span class="text-zinc-500">/</span>
+                       <input id="live-mw" type="number" step="any" value="${sess.marksWrong ?? -1}" title="Wrong marks" class="w-11 px-1 py-0.5 rounded bg-zinc-800 text-rose-300 font-mono text-center" />
+                       <button type="button" onclick="updateActiveExamMarkingScheme(document.getElementById('live-mc')?.value, document.getElementById('live-mw')?.value)" class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[11px] font-bold">Set</button>
+                     </div>`
+                  : ''
+              }
 
               <button
                 type="button"
@@ -3967,9 +4323,13 @@
               </p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="openGlobalMarkingModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 hover:bg-zinc-800 text-zinc-200">Default Scheme</button>
               ${
-                total > 0
+                isAdmin()
+                  ? `<button type="button" onclick="openGlobalMarkingModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 hover:bg-zinc-800 text-zinc-200">Default Scheme</button>`
+                  : ''
+              }
+              ${
+                total > 0 && isAdmin()
                   ? `<button type="button" onclick="state.attempts = []; state.lastResult = null; saveState(); render(); showToast('Analytics cleared.', 'info');" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-rose-500/40 text-rose-400 hover:bg-rose-500/10">Clear History</button>`
                   : ''
               }
@@ -4039,8 +4399,9 @@
       `;
     }
 
-    /* ================= PROMPT MODALS ================= */
+    /* ================= PROMPT MODALS (ADMIN ONLY FOR MUTATIONS) ================= */
     function promptNewFolder(category) {
+      if (!requireAdmin('folder banana')) return;
       openModal(`
         <h3 class="text-lg font-extrabold text-white mb-3">Create New Folder</h3>
         <input id="pr-folder-name" type="text" placeholder="Folder name..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm mb-4" />
@@ -4053,6 +4414,7 @@
     }
 
     function promptRenameFolder(category, folderId) {
+      if (!requireAdmin('folder rename karna')) return;
       const f = (state.folders[category] || []).find((x) => x.id === folderId);
       openModal(`
         <h3 class="text-lg font-extrabold text-white mb-3">Rename Folder</h3>
@@ -4062,54 +4424,60 @@
           <button type="button" onclick="const v = document.getElementById('pr-rename-folder')?.value || ''; closeModal(); renameFolder('${category}', '${folderId}', v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Save</button>
         </div>
       `);
+      setTimeout(() => document.getElementById('pr-rename-folder')?.focus(), 40);
     }
 
     function promptNewImpSubject() {
+      if (!requireAdmin('subject add karna')) return;
       openModal(`
-        <h3 class="text-lg font-extrabold text-white mb-3">Add Subject in Important Question</h3>
-        <input id="pr-imp-sub" type="text" placeholder="e.g., Physics, Chemistry, Biology" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm mb-4" />
+        <h3 class="text-lg font-extrabold text-white mb-3">Add Subject</h3>
+        <input id="pr-subj-name" type="text" placeholder="Subject name (e.g., Chemistry)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm mb-4" />
         <div class="flex justify-end gap-2">
           <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-300">Cancel</button>
-          <button type="button" onclick="const v = document.getElementById('pr-imp-sub')?.value || ''; closeModal(); addImpSubject(v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Add Subject</button>
+          <button type="button" onclick="const v = document.getElementById('pr-subj-name')?.value || ''; closeModal(); addImpSubject(v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Add</button>
         </div>
       `);
+      setTimeout(() => document.getElementById('pr-subj-name')?.focus(), 40);
     }
 
     function promptNewImpChapter(subjectId) {
-      if (!subjectId) return showToast('Select a subject first.', 'error');
+      if (!requireAdmin('chapter add karna')) return;
       openModal(`
         <h3 class="text-lg font-extrabold text-white mb-3">Add Chapter</h3>
-        <input id="pr-imp-chp" type="text" placeholder="Chapter title..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm mb-4" />
+        <input id="pr-chp-name" type="text" placeholder="Chapter title..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm mb-4" />
         <div class="flex justify-end gap-2">
           <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-300">Cancel</button>
-          <button type="button" onclick="const v = document.getElementById('pr-imp-chp')?.value || ''; closeModal(); addImpChapter('${subjectId}', v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Add Chapter</button>
+          <button type="button" onclick="const v = document.getElementById('pr-chp-name')?.value || ''; closeModal(); addImpChapter('${subjectId}', v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Add</button>
         </div>
       `);
+      setTimeout(() => document.getElementById('pr-chp-name')?.focus(), 40);
     }
 
     function promptNewMindMapFolder(subjectCode) {
+      if (!requireAdmin('mind map folder create karna')) return;
       openModal(`
-        <h3 class="text-lg font-extrabold text-white mb-3">New Mind Map Folder (${subjectCode})</h3>
-        <input id="pr-mm-folder" type="text" placeholder="Folder name..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm mb-4" />
+        <h3 class="text-lg font-extrabold text-white mb-3">Create Mind Map Folder (${subjectCode})</h3>
+        <input id="pr-mm-folder" type="text" placeholder="e.g., Chemical Bonding" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm mb-4" />
         <div class="flex justify-end gap-2">
           <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-300">Cancel</button>
           <button type="button" onclick="const v = document.getElementById('pr-mm-folder')?.value || ''; closeModal(); addMindMapFolder('${subjectCode}', v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Create</button>
         </div>
       `);
+      setTimeout(() => document.getElementById('pr-mm-folder')?.focus(), 40);
     }
 
     function promptUploadMindMap(subjectCode, folderId) {
-      if (!folderId) return showToast('Select or create a folder first.', 'error');
+      if (!requireAdmin('mind map upload karna')) return;
       openModal(`
-        <h3 class="text-lg font-extrabold text-white mb-3">Upload Mind Map (PDF or Image)</h3>
+        <h3 class="text-lg font-extrabold text-white mb-3">Upload Mind Map (${subjectCode})</h3>
         <div class="space-y-3 mb-4 text-xs">
           <div>
-            <label class="block font-bold text-zinc-300 mb-1">Title</label>
-            <input id="pr-mm-title" type="text" placeholder="e.g., Genetics & Heredity Mind Map" class="w-full px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm" />
+            <label class="block font-bold text-zinc-300 mb-1">Mind Map Title</label>
+            <input id="pr-mm-title" type="text" placeholder="Optional title (defaults to file name)" class="w-full px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm" />
           </div>
           <div>
-            <label class="block font-bold text-zinc-300 mb-1">Choose PDF or Image</label>
-            <input id="pr-mm-file" type="file" accept="application/pdf,.pdf,image/*" class="w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white" />
+            <label class="block font-bold text-zinc-300 mb-1">Select PDF or Image</label>
+            <input id="pr-mm-file" type="file" accept=".pdf,application/pdf,image/*" class="w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500" />
           </div>
         </div>
         <div class="flex justify-end gap-2">
@@ -4117,10 +4485,10 @@
           <button
             type="button"
             onclick="
-              const titleVal = document.getElementById('pr-mm-title')?.value || '';
-              const fileObj = document.getElementById('pr-mm-file')?.files?.[0];
+              const title = document.getElementById('pr-mm-title')?.value || '';
+              const file = document.getElementById('pr-mm-file')?.files?.[0];
               closeModal();
-              uploadMindMapFile('${subjectCode}', '${folderId}', titleVal, fileObj);
+              uploadMindMapFile('${subjectCode}', '${folderId}', title, file);
             "
             class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white"
           >
@@ -4130,71 +4498,75 @@
       `);
     }
 
-    /* ================= ROOT RENDER ================= */
-    function render() {
-      applyThemeClass();
-      const root = document.getElementById('app');
-      if (!root) return;
-
-      let bodyHtml = '';
-      switch (state.view) {
-        case 'mock':
-          bodyHtml = renderFolderMockSection('mock') + renderBottomNav('test');
-          break;
-        case 'pyq':
-          bodyHtml = renderFolderMockSection('pyq') + renderBottomNav('pyq');
-          break;
-        case 'imp':
-          bodyHtml = renderImpSection() + renderBottomNav('home');
-          break;
-        case 'repeated':
-          bodyHtml = renderRepeatedSection() + renderBottomNav('home');
-          break;
-        case 'mindmap':
-          bodyHtml = renderMindMapSection() + renderBottomNav('home');
-          break;
-        case 'creator':
-          bodyHtml = renderCreator() + renderBottomNav('home');
-          break;
-        case 'exam':
-          bodyHtml = renderExam();
-          break;
-        case 'result':
-          bodyHtml = renderResult() + renderBottomNav('home');
-          break;
-        case 'analytics':
-          bodyHtml = renderAnalytics() + renderBottomNav('home');
-          break;
-        case 'home':
-        default:
-          bodyHtml = renderHome();
-          break;
+    /* ================= ROOT RENDER & FILE LISTENERS ================= */
+    function bindFileImportListeners() {
+      const txtInput = document.getElementById('import-txt-file');
+      const pdfInput = document.getElementById('import-pdf-file');
+      if (txtInput) {
+        txtInput.onchange = (e) => {
+          const file = e.target.files?.[0];
+          if (file) handleImportedQuizFile(file);
+          e.target.value = '';
+        };
       }
-
-      root.innerHTML = renderHeader() + bodyHtml;
-      renderNavDrawer();
-
-      if (state.view === 'creator') {
-        document.getElementById('import-txt-file')?.addEventListener('change', async (e) => {
-          const f = e.target.files?.[0];
+      if (pdfInput) {
+        pdfInput.onchange = (e) => {
+          const file = e.target.files?.[0];
+          if (file) handleImportedQuizFile(file);
           e.target.value = '';
-          if (f) await handleImportedQuizFile(f);
-        });
-        document.getElementById('import-pdf-file')?.addEventListener('change', async (e) => {
-          const f = e.target.files?.[0];
-          e.target.value = '';
-          if (f) await handleImportedQuizFile(f);
-        });
+        };
       }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      render();
-      if (state.view === 'exam' && state.examSession) {
-        startExamTimer();
+    function render() {
+      applyThemeClass();
+      const appEl = document.getElementById('app');
+      if (!appEl) return;
+
+      if (state.view === 'home') {
+        appEl.innerHTML = `${renderHeader()}${renderHome()}`;
+      } else {
+        let bodyHtml = '';
+        switch (state.view) {
+          case 'mock':
+            bodyHtml = renderFolderMockSection('mock');
+            break;
+          case 'pyq':
+            bodyHtml = renderFolderMockSection('pyq');
+            break;
+          case 'imp':
+            bodyHtml = renderImpSection();
+            break;
+          case 'repeated':
+            bodyHtml = renderRepeatedSection();
+            break;
+          case 'mindmap':
+            bodyHtml = renderMindMapSection();
+            break;
+          case 'creator':
+            bodyHtml = renderCreator();
+            break;
+          case 'exam':
+            bodyHtml = renderExam();
+            break;
+          case 'result':
+            bodyHtml = renderResult();
+            break;
+          case 'analytics':
+            bodyHtml = renderAnalytics();
+            break;
+          default:
+            bodyHtml = renderHome();
+        }
+        const navKey = state.view === 'pyq' ? 'pyq' : 'test';
+        appEl.innerHTML = `${renderHeader()}${bodyHtml}${renderBottomNav(navKey)}`;
       }
-    });
+
+      renderNavDrawer();
+      bindFileImportListeners();
+    }
+
+    render();
   </script>
 </body>
 </html>
-```
