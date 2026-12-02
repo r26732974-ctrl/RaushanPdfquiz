@@ -899,6 +899,254 @@ input:focus, select:focus, textarea:focus {
   background: var(--surface);
   font-size: 13.5px;
 }
+
+.exam-top-bar {
+  width: min(100%, 760px);
+  background: #e5e7eb;
+  color: #111827;
+  border-radius: 12px 12px 0 0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 700;
+}
+.exam-pause-btn {
+  background: transparent;
+  color: #111827;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 8px;
+}
+.exam-timer-pill {
+  color: #dc2626;
+  font-weight: 800;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.exam-submit-btn {
+  background: #16a34a;
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  letter-spacing: 0.4px;
+}
+.exam-sub-bar {
+  width: min(100%, 760px);
+  background: #f3f4f6;
+  color: #111827;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #d1d5db;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.exam-sheet {
+  width: min(100%, 760px);
+  background: #121318;
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  padding: 18px 16px 22px;
+}
+.exam-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.marking-badge {
+  background: #1f2430;
+  color: #9ca3af;
+  border: 1px solid #2e3444;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.exam-opt-row {
+  width: 100%;
+  text-align: left;
+  background: #1b1c22;
+  border: 1px solid #2a2c36;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14.5px;
+  color: #e5e7eb;
+  transition: 0.14s;
+}
+.exam-opt-row:hover { border-color: #4b5563; background: #22242c; }
+.exam-opt-row.selected { border-color: #3b82f6; background: rgba(59, 130, 246, 0.16); color: #fff; }
+.opt-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid #6b7280;
+  color: #d1d5db;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.exam-opt-row.selected .opt-circle {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+.exam-action-bar {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.circle-nav-btn {
+  width: 44px;
+  height: 36px;
+  border-radius: 99px;
+  background: #d97706;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.circle-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.mid-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.review-pill-btn {
+  background: #06b6d4;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+.review-pill-btn.active-rev { background: #eab308; color: #111827; }
+.clear-pill-btn {
+  background: #2563eb;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+.q-dot.marked {
+  background: rgba(234, 179, 8, 0.22);
+  border-color: #facc15;
+  color: #fde047;
+}
+
+
+.pre-test-card {
+  width: min(100%, 720px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.pre-test-header {
+  background: #14151c;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pre-test-body {
+  padding: 18px;
+}
+.lang-modal-banner {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 14px 0;
+}
+.lang-pill-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 520px) {
+  .lang-pill-group { grid-template-columns: 1fr; }
+}
+.lang-choice-btn {
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.lang-choice-btn.active {
+  background: #0f172a;
+  border-color: #facc15;
+  color: #fef08a;
+}
+.duration-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 14px 0;
+}
+.preset-min-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.preset-min-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: #e5e7eb;
+  font-size: 12px;
+  font-weight: 700;
+}
+.preset-min-btn.active {
+  background: rgba(59, 130, 246, 0.25);
+  border-color: #60a5fa;
+  color: #fff;
+}
+.instr-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: #d1d5db;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.pre-test-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
 </style>
 </head>
 <body>
@@ -1128,7 +1376,21 @@ input:focus, select:focus, textarea:focus {
         <p class="sub" style="margin:8px 0 0;font-size:12px">Test बनाने के बाद <b>+ Question</b> से manual प्रश्न जोड़ें या <b>Bulk Import</b> से PDF/Text/JSON से questions import करें।</p>
       </div>
 
+      
+      <div id="externalManifestBox" class="admin-box hidden" style="border-style:solid;border-color:#2c2c38">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <h3 style="margin:0;color:#93c5fd">🌐 External Test Feed / Manifest (No HTML Edit Needed)</h3>
+          <button id="syncExternalTestsBtn" class="btn secondary" type="button" style="padding:6px 11px;font-size:12px">↻ Sync Now</button>
+        </div>
+        <div class="inline-form">
+          <input id="externalTestFeedUrl" placeholder="Manifest JSON URL या single test JSON URL (e.g. ./tests-manifest.json)">
+          <button id="saveExternalFeedBtn" class="btn primary" type="button">Save &amp; Load</button>
+        </div>
+        <div id="externalFeedStatus" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+      </div>
+
       <div id="mockTestList" class="list-stack"></div>
+
     </div>
 
     <!-- TAB 4: NOTIFICATIONS -->
@@ -1418,6 +1680,7 @@ input:focus, select:focus, textarea:focus {
     $('adminSubjectBox').classList.toggle('hidden', !isAdmin);
     $('adminUpdateBox').classList.toggle('hidden', !isAdmin);
     $('adminTestBox').classList.toggle('hidden', !isAdmin);
+    $('externalManifestBox')?.classList.toggle('hidden', !isAdmin);
 
     const displayName = profile.full_name || user.email?.split('@')[0] || 'Student';
     $('drawerUserLabel').textContent = `${displayName} (${isAdmin ? 'Admin' : 'Student'})`;
@@ -1879,6 +2142,7 @@ input:focus, select:focus, textarea:focus {
 
   // MOCK TEST SYSTEM (SUPABASE + BUILT-IN FALLBACK)
   const DEFAULT_MOCK_TESTS = [
+    {"title": "Electric Charge & Fields (CUET PYQs - 48 Qs)", "questions": [{"q": "1. The fact that the electric charge on an object is always an integral multiple of the smallest charge in the universe is due to: (यह तथ्य कि एक वस्तु पर विद्युत आवेश हमेशा ब्रह्मांड के सबसे छोटे आवेश का अभिन्न गुणक है:)", "opts": ["Conservation of charge (आवेश का संरक्षण)", "Additive property of charge (आवेश योगात्मक गुण)", "Quantization of charge (आवेश का क्वांटीकरण)", "Conservation of mass (द्रव्यमान का संरक्षण)"], "ans": 2}, {"q": "2. Identify the correct statement among the following. (निम्नलिखित में से सही कथन की पहचान करें।)", "opts": ["The total charge of an isolated system is always conserved (पृथक निकाय का कुल आवेश हमेशा संरक्षित रहता है)", "All free charges are half integral multiples of electronic charge e (सभी मुक्त आवेश e के आधे पूर्णांक गुणज होते हैं)", "Charge can be either positive or negative and hence is a vector (आवेश धनात्मक या ऋणात्मक हो सकता है और इसलिए यह एक सदिश है)", "The total charge content of a charged body is always zero (आवेशित निकाय का कुल आवेश हमेशा शून्य होता है)"], "ans": 0}, {"q": "3. The law which gives the force between two static charges in a medium is called: (किसी माध्यम में दो स्थिर आवेशों के बीच बल देने वाले नियम को कहते हैं:)", "opts": ["Ohm's law (ओम का नियम)", "Gauss's law (गॉस का नियम)", "Coulomb's law (कूलम्ब का नियम)", "Biot-Savart law (बायोट-सावर्ट नियम)"], "ans": 2}, {"q": "4. A charged particle in a uniform electric field experiences only electrical force and accelerates along its path. Select the correct statement: (एकसमान विद्युत क्षेत्र में केवल विद्युत बल अनुभव करते हुए त्वरित हो रहे आवेश कण के लिए सही कथन चुनें:)", "opts": ["Positively charged particle moving perpendicular to E (विद्युत क्षेत्र के लंबवत गतिमान धनात्मक आवेश)", "Negatively charged particle moving in direction of E (विद्युत क्षेत्र की दिशा में गतिमान ऋणात्मक आवेश)", "Positively charged particle moving opposite to E (विद्युत क्षेत्र के विपरीत दिशा में गतिमान धनात्मक आवेश)", "Negatively charged particle moving opposite to E (विद्युत क्षेत्र के विपरीत दिशा में गतिमान ऋणात्मक आवेश)"], "ans": 3}, {"q": "5. If a positively charged point charge Q is brought near an isolated metallic sphere: (यदि धनावेशित बिंदु आवेश Q को किसी विलगित धात्विक गोले के पास लाया जाता है:)", "opts": ["The sphere becomes negatively charged (गोला ऋणात्मक आवेशित हो जाएगा)", "The sphere becomes positively charged (गोला धनात्मक आवेशित हो जाएगा)", "Interior becomes positively charged and surface negatively (आंतरिक भाग धनात्मक व तल ऋणात्मक)", "Interior remains chargeless and non-uniform charge distribution on surface (आंतरिक भाग आवेश रहित रहेगा व तल पर असमान वितरण होगा)"], "ans": 3}, {"q": "6. Which of the following is NOT a property of charge? (निम्न में से कौन आवेश का गुणधर्म नहीं है?)", "opts": ["Quantization (क्वांटीकरण)", "Scalar (अदिश)", "Additivity (योज्यता)", "It is affected by the reference frame (निर्देश तंत्र से प्रभावित होता है)"], "ans": 3}, {"q": "7. Current carrying wire produces: (धारावाही तार उत्पन्न करती है:)", "opts": ["Electric field only (केवल विद्युत क्षेत्र)", "Magnetic field only (केवल चुम्बकीय क्षेत्र)", "Electric and magnetic fields (विद्युत और चुम्बकीय क्षेत्र)", "Electric flux only (केवल विद्युत फ्लक्स)"], "ans": 2}, {"q": "8. Which of the following statements is true? A: E depends on r and angle between r and p; B: Comb rubbed on dry hair acquires charge; C: E is towards positively charged plate; D: Electrostatic field lines cannot form closed loops; E: Dipole in uniform E experiences torque and net force.", "opts": ["Only A, B and D (केवल A, B और D)", "Only B, C and E (केवल B, C और E)", "Only C, D and E (केवल C, D और E)", "Only A, D and E (केवल A, D और E)"], "ans": 0}, {"q": "9. Negatively charged object A is repelled by object B, while object C is attracted to B. Most probable charge on C: (ऋणावेशित वस्तु A, B से प्रतिकर्षित होती है और C, B की ओर आकर्षित होती है। C पर संभावित आवेश है:)", "opts": ["Neutral or negatively charged (उदासीन या ऋणावेशित)", "Negatively charged only (केवल ऋणावेशित)", "Neutral or positively charged (उदासीन या धनावेशित)", "Positively charged only (केवल धनावेशित)"], "ans": 0}, {"q": "10. Choose a vector quantity from the following: (निम्नलिखित में से एक सदिश राशि चुनें:)", "opts": ["Electric charge (विद्युत आवेश)", "Electric potential (विद्युत विभव)", "Electric dipole moment (विद्युत द्विध्रुव आघूर्ण)", "Electric flux (विद्युत फ्लक्स)"], "ans": 2}, {"q": "11. Which of the following is NOT a property of electric field lines? (निम्नलिखित में से कौन विद्युत क्षेत्र रेखाओं का गुण नहीं है?)", "opts": ["Start from +ve and end at -ve charge (+ से शुरू होकर - पर समाप्त)", "Never cross each other (कभी एक-दूसरे को नहीं काटतीं)", "They form closed loops (वे बंद लूप बनाती हैं)", "Continuous curves in charge-free region (आवेश-मुक्त क्षेत्र में सतत वक्र)"], "ans": 2}, {"q": "12. Which of the following is NOT a unit of electric field intensity? (निम्नलिखित में से कौन विद्युत क्षेत्र तीव्रता की इकाई नहीं है?)", "opts": ["N/C", "N/(A·s)", "V/m", "V·m"], "ans": 3}, {"q": "13. From the electric field lines figure for charges q1 and q2, identify the correct statement: (आकृति से आवेश q1 और q2 के बारे में सही कथन चुनें:)", "opts": ["q1 is positive and q2 is negative", "q1 is negative and q2 is positive", "Both q1 and q2 are negative", "Both q1 and q2 are positive"], "ans": 1}, {"q": "14. Point charges +6 mC and 12 mC are 18 cm apart in vacuum. Force on +2 µC placed at midpoint is: (+6 mC और 12 mC के आवेश 18 cm दूर हैं; मध्य बिंदु पर +2 µC पर बल होगा:)", "opts": ["2 × 10^10 N", "4 × 10^4 N", "4 × 10^10 N", "(4/3) × 10^4 N"], "ans": 1}, {"q": "15. Identical metal spheres A (charge Q) and B (charge 3Q) have force F. Sphere C (charge 3Q) touches A then B. New force between A and B is:", "opts": ["3F", "5/3 F", "F", "0"], "ans": 2}, {"q": "16. Point charges +5 µC and -5 µC are at O(0,0) and P(3 mm, 4 mm). Force on +5 µC is:", "opts": ["1.8 (3î - 4ĵ) × 10^3 N", "-1.8 (3î + 4ĵ) × 10^3 N", "1.8 (3î + 4ĵ) × 10^3 N", "1.8 (-3î + 4ĵ) × 10^3 N"], "ans": 1}, {"q": "17. Charges q, -q, -2Q, Q are at vertices of square ABCD of side 2a. Electric field at midpoint of CD is zero. Find ratio q/Q:", "opts": ["2√5", "2√2 / 5", "15 / √2", "5√2"], "ans": 0}, {"q": "18. Three point charges 4q, Q and q are placed on a straight line. Net force on q is zero when q equals:", "opts": ["-Q", "-2Q", "-Q/2", "4Q"], "ans": 2}, {"q": "19. Charges q1 = 36 µC and q2 = -9 µC are 30 cm apart. Distance from q1 where net electric field is zero is:", "opts": ["10 cm", "20 cm", "60 cm", "30 cm"], "ans": 1}, {"q": "20. Charges Q1 and Q2 in vacuum: (A) Electrostatic force acts; (B) Force increases in water; (C) Electrostatic force is conservative; (D) Doubling both charges makes force 4 times. Correct statements:", "opts": ["(A) and (D) only", "(A), (C) and (D) only", "(A) and (C) only", "(A), (B) and (C) only"], "ans": 1}, {"q": "21. Electric field on surface of conducting shell of radius r is x. Electric field at distance 3r from center is:", "opts": ["x/3", "x/6", "x/9", "x"], "ans": 2}, {"q": "22. Force between charges 2×10^-7 C and 3×10^-7 C separated by 30 cm in air is:", "opts": ["2 × 10^-3 N", "6 × 10^-7 N", "6 × 10^-3 N", "5 × 10^-7 N"], "ans": 2}, {"q": "23. Magnitude of electrostatic force between 2 µC and 3 µC charges placed 5 cm apart is:", "opts": ["21.6 N", "30.2 N", "43.2 N", "53.8 N"], "ans": 2}, {"q": "24. Force between two charges in air is F. In a medium of dielectric constant K, force becomes:", "opts": ["KF", "F / K (F K^-1)", "F K^2", "F"], "ans": 1}, {"q": "25. Match List-I with List-II: (a) σR^2/(ε0 r^2) -> (iv) Thin spherical shell; (b) λ/(2πε0 r) -> (ii) Infinite line charge; (c) σ/(2ε0) -> (iii) Infinite plane sheet; (d) Q/(4πε0 r) -> (i) Point charge potential.", "opts": ["(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)", "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)", "(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)", "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)"], "ans": 0}, {"q": "26. Match physical quantity with SI unit: A. Dipole moment, B. Electric flux, C. Surface charge density, D. Permittivity ε0.", "opts": ["A-I, B-II, C-III, D-IV", "A-II, B-III, C-I, D-IV", "A-I, B-III, C-IV, D-II", "A-II, B-IV, C-III, D-I"], "ans": 3}, {"q": "27. Match distance dependence: (A) Potential due to point charge (∝ 1/r), (B) Axial potential of dipole (∝ 1/r^2), (C) Axial field of dipole (∝ 1/r^3), (D) Quadrupole field (∝ 1/r^4).", "opts": ["(A)-(III), (B)-(I), (C)-(II), (D)-(IV)", "(A)-(I), (B)-(III), (C)-(II), (D)-(IV)", "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)", "(A)-(III), (B)-(I), (C)-(IV), (D)-(II)"], "ans": 3}, {"q": "28. Match List-I with List-II: (A) Electric dipole moment, (B) Linear charge density, (C) Volume charge density, (D) Electric flux.", "opts": ["(A)-(IV), (B)-(III), (C)-(I), (D)-(II)", "(A)-(III), (B)-(IV), (C)-(II), (D)-(I)", "(A)-(II), (B)-(I), (C)-(III), (D)-(IV)", "(A)-(I), (B)-(II), (C)-(IV), (D)-(III)"], "ans": 1}, {"q": "29. Match field variation with r: (A) E independent of r -> (IV) Infinite plane sheet; (B) E ∝ 1/r -> (III) Linear charge; (C) E ∝ 1/r^2 -> (I) Point charge; (D) E ∝ 1/r^3 -> (II) Short dipole.", "opts": ["(A)-(I), (B)-(II), (C)-(III), (D)-(IV)", "(A)-(II), (B)-(IV), (C)-(I), (D)-(III)", "(A)-(IV), (B)-(III), (C)-(I), (D)-(II)", "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)"], "ans": 2}, {"q": "30. Three electric dipoles with equal dipole moment P0 are placed in uniform electric field E = E0 ĵ. Net torque on the system is:", "opts": ["(1/2) P0 E0 (k̂)", "(5/2) P0 E0 (k̂)", "(7/2) P0 E0 (-k̂)", "(3/2) P0 E0 (k̂)"], "ans": 0}, {"q": "31. Angle between dipole moment and uniform electric field at which torque is (1/√2) of maximum torque is:", "opts": ["60°", "45°", "30°", "120°"], "ans": 1}, {"q": "32. An electric dipole of moment p is placed in a uniform electric field at angle θ. Total force and torque are:", "opts": ["Total force is zero, torque is non-zero", "Both total force and torque are zero", "Both total force and torque are non-zero", "Total force is non-zero, torque is zero"], "ans": 0}, {"q": "33. Electric field due to dipole P at distance r on its axis is:", "opts": ["E = (1/4πε0) (2P / r^3)", "E = (1/4πε0) (P / r^3)", "E = -(1/4πε0) (2P / r^3)", "E = (1/4πε0) (P / r^2)"], "ans": 0}, {"q": "34. An electric dipole is placed in a non-uniform electric field as shown. Correct statement is:", "opts": ["τ = 0, net force to right", "τ = 0, net force to left", "τ ≠ 0 and net force to right / non-zero", "τ = 0 and F = 0"], "ans": 2}, {"q": "35. Dipole moment is 3 × 10^-9 C·m at 30° to uniform field 6 × 10^4 N/C. Magnitude of torque is:", "opts": ["9 × 10^-5 N·m", "2.5 × 10^-14 N·m", "2 × 10^-13 N·m", "1.56 × 10^-4 N·m"], "ans": 0}, {"q": "36. Point charge on axis of dipole at large distance experiences force F. If distance is halved, new force is:", "opts": ["4F", "8F", "F/8", "F/4"], "ans": 1}, {"q": "37. Charges -10 nC and +10 nC are separated by 6 mm. Magnitude of dipole moment is:", "opts": ["6 × 10^-12 C·m", "6 × 10^-11 C·m", "6 × 10^12 C·m", "6 × 10^-10 C·m"], "ans": 3}, {"q": "38. For an electric dipole in a non-uniform electric field with dipole moment parallel to field direction, force F and torque τ are:", "opts": ["F = 0, τ = 0", "F ≠ 0, τ = 0", "F = 0, τ ≠ 0", "F ≠ 0, τ ≠ 0"], "ans": 1}, {"q": "39. Dipole of length 2 cm at 30° in field 3 × 10^5 N/C experiences torque 6 N·m. Value of charge is:", "opts": ["5 × 10^-3 C", "8 × 10^-3 C", "6 × 10^-3 C", "2 × 10^-3 C"], "ans": 2}, {"q": "40. Dipole of length 2 cm at 30° in field 3 × 10^5 N/C experiences torque 9 × 10^-3 N·m. Magnitude of charge is:", "opts": ["3 µC", "3 mC", "6 µC", "6 mC"], "ans": 1}, {"q": "41. Electric field due to a uniformly charged infinite plane sheet is: (एक समान आवेशित अनंत समतल शीट के कारण विद्युत क्षेत्र होता है:)", "opts": ["Proportional to distance (दूरी के समानुपाती)", "Proportional to square of distance (दूरी के वर्ग के समानुपाती)", "Inversely proportional to square of distance (दूरी के वर्ग के व्युत्क्रमानुपाती)", "Independent of distance from sheet (शीट से दूरी से स्वतंत्र)"], "ans": 3}, {"q": "42. Electric field is radially outward E = A r^2. Charge contained in a sphere of radius 'a' centered at origin is:", "opts": ["4πε0 A a^3", "πε0 A a^3", "4πε0 A a^4", "ε0 A a^3"], "ans": 2}, {"q": "43. Total electric flux coming out from a closed surface enclosing an alpha particle is:", "opts": ["ϕ = e / ε0", "ϕ = e / (2ε0)", "ϕ = 4e / ε0", "ϕ = 2e / ε0"], "ans": 3}, {"q": "44. Net flux through a closed cylindrical surface of radius r and length l in uniform electric field E is:", "opts": ["E · πr^2", "E · 2πr^2", "Zero (शून्य)", "E · 2πrl"], "ans": 2}, {"q": "45. Linear charge density of thin infinite line is 2.0 × 10^-9 C/m. Electric field intensity at 3 m distance is:", "opts": ["12 N/C", "6 N/C", "1.2 N/C", "24 N/C"], "ans": 0}, {"q": "46. According to Gauss theorem, if ∮ E·ds = 0, it means: (गाउस प्रमेय के अनुसार यदि ∮ E·ds = 0 है तो इसका अर्थ है:)", "opts": ["E is zero on the surface (पृष्ठ पर E शून्य है)", "E is normal to the surface (E पृष्ठ के अभिलंबवत् है)", "Flux passing through a closed surface is zero (बंद पृष्ठ से गुजरने वाला फ्लक्स शून्य है)", "Flux only goes outward (फ्लक्स केवल बाहर जाता है)"], "ans": 2}, {"q": "47. Point charge -5 µC is at distance 5 cm from center of square of side 10 cm. Magnitude of electric flux through square is:", "opts": ["(5×10^-6)/(3ε0) N·m^2/C", "(5×10^-5)/(6ε0) N·m^2/C", "(6×10^-6)/(5ε0) N·m^2/C", "(5×10^-6)/(6ε0) N·m^2/C"], "ans": 3}, {"q": "48. Two large parallel sheets have surface charge densities +σ and -σ. Forces F1, F2, F3 on point charge q at P1, P2, P3 are:", "opts": ["F1=0, F2=0, F3=0", "F1=0, F2≠0, F3=0", "F1≠0, F2≠0, F3≠0", "F1=0, F2=0, F3≠0"], "ans": 1}]},
     {
       id: 'default-1',
       title: 'General Mock Test',
@@ -1924,21 +2188,135 @@ input:focus, select:focus, textarea:focus {
   let mockTestsData = [];
   let timerInterval = null;
 
+  function externalFeedKey() {
+    return 'bsl_ext_test_feed_' + (currentUser?.id || 'global');
+  }
+
+  async function fetchExternalTestsFromUrl(url) {
+    const cleanUrl = String(url || '').trim();
+    if (!cleanUrl) return [];
+    const res = await fetch(cleanUrl, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const payload = await res.json();
+
+    const collected = [];
+    // Case 1: Array of test objects [{ title, questions }] or array of URLs ["a.json", "b.json"]
+    if (Array.isArray(payload)) {
+      for (const item of payload) {
+        if (typeof item === 'string') {
+          const resolved = new URL(item, cleanUrl).href;
+          const r2 = await fetch(resolved, { cache: 'no-store' });
+          if (r2.ok) {
+            const tObj = await r2.json();
+            if (tObj && Array.isArray(tObj.questions)) collected.push(tObj);
+          }
+        } else if (item && Array.isArray(item.questions)) {
+          collected.push(item);
+        }
+      }
+      return collected;
+    }
+
+    // Case 2: Manifest object { tests: [ { url } | { title, questions } ] }
+    if (payload && Array.isArray(payload.tests)) {
+      for (const entry of payload.tests) {
+        if (typeof entry === 'string') {
+          const resolved = new URL(entry, cleanUrl).href;
+          const r2 = await fetch(resolved, { cache: 'no-store' });
+          if (r2.ok) {
+            const tObj = await r2.json();
+            if (tObj && Array.isArray(tObj.questions)) collected.push(tObj);
+          }
+        } else if (entry && entry.url) {
+          const resolved = new URL(entry.url, cleanUrl).href;
+          const r2 = await fetch(resolved, { cache: 'no-store' });
+          if (r2.ok) {
+            const tObj = await r2.json();
+            if (tObj && Array.isArray(tObj.questions)) {
+              collected.push({ ...tObj, title: entry.title || tObj.title });
+            }
+          }
+        } else if (entry && Array.isArray(entry.questions)) {
+          collected.push(entry);
+        }
+      }
+      return collected;
+    }
+
+    // Case 3: Single test JSON { title, questions }
+    if (payload && Array.isArray(payload.questions)) {
+      return [payload];
+    }
+    return [];
+  }
+
   async function loadMockTests() {
+    let baseTests = [];
     try {
       const { data, error } = await supabase.from('mock_tests').select('id,title,questions').order('created_at', { ascending: true });
       if (!error && data && data.length) {
-        mockTestsData = data;
+        baseTests = data;
       } else {
-        mockTestsData = JSON.parse(localStorage.getItem('bsl_mock_tests') || 'null') || DEFAULT_MOCK_TESTS;
+        baseTests = JSON.parse(localStorage.getItem('bsl_mock_tests') || 'null') || DEFAULT_MOCK_TESTS;
       }
     } catch (_) {
-      mockTestsData = JSON.parse(localStorage.getItem('bsl_mock_tests') || 'null') || DEFAULT_MOCK_TESTS;
+      baseTests = JSON.parse(localStorage.getItem('bsl_mock_tests') || 'null') || DEFAULT_MOCK_TESTS;
     }
+
+    const savedUrl = localStorage.getItem(externalFeedKey()) || localStorage.getItem('bsl_ext_test_feed_global') || '';
+    if ($('externalTestFeedUrl') && !$('externalTestFeedUrl').value) {
+      $('externalTestFeedUrl').value = savedUrl;
+    }
+
+    if (savedUrl) {
+      try {
+        const extTests = await fetchExternalTestsFromUrl(savedUrl);
+        const existingTitles = new Set(baseTests.map(t => String(t.title || '').trim().toLowerCase()));
+        const uniqueExt = extTests.filter(t => !existingTitles.has(String(t.title || '').trim().toLowerCase()));
+        mockTestsData = [...uniqueExt, ...baseTests];
+        if ($('externalFeedStatus')) {
+          $('externalFeedStatus').textContent = `Synced ${extTests.length} external test(s) from feed.`;
+        }
+      } catch (err) {
+        mockTestsData = baseTests;
+        if ($('externalFeedStatus')) {
+          $('externalFeedStatus').textContent = `Feed sync note (${err.message}). Showing local/saved tests.`;
+        }
+      }
+    } else {
+      mockTestsData = baseTests;
+    }
+
     renderMockTestList();
   }
 
+  $('saveExternalFeedBtn')?.addEventListener('click', async () => {
+    const url = ($('externalTestFeedUrl')?.value || '').trim();
+    localStorage.setItem(externalFeedKey(), url);
+    localStorage.setItem('bsl_ext_test_feed_global', url);
+    if ($('externalFeedStatus')) $('externalFeedStatus').textContent = 'Syncing external tests…';
+    await loadMockTests();
+  });
+
+  $('syncExternalTestsBtn')?.addEventListener('click', async () => {
+    if ($('externalFeedStatus')) $('externalFeedStatus').textContent = 'Refreshing external tests…';
+    await loadMockTests();
+  });
+
+  function sanitizeMockTestsData() {
+    mockTestsData = (mockTestsData || []).map(t => ({
+      ...t,
+      title: normalizeExtractedText(t.title),
+      questions: (t.questions || []).map(item => ({
+        ...item,
+        q: normalizeExtractedText(item.q),
+        opts: (item.opts || []).map(o => normalizeExtractedText(o))
+      }))
+    }));
+  }
+
   function renderMockTestList() {
+    sanitizeMockTestsData();
     const list = $('mockTestList');
     list.innerHTML = '';
     mockTestsData.forEach((test, idx) => {
@@ -2025,141 +2403,338 @@ input:focus, select:focus, textarea:focus {
     });
   }
 
-  function startMockTest(test) {
-    const qs = test.questions || [];
-    if (!qs.length) return alert('इस Mock Test में अभी कोई प्रश्न नहीं जुड़ा है।');
-    let qIdx = 0;
-    const answers = new Array(qs.length).fill(null);
-    let seconds = qs.length * 60;
+  function formatBilingualSegment(raw, langMode) {
+    const cleaned = normalizeExtractedText(raw);
+    if (!cleaned) return '';
+    // Match pattern: "English part (Hindi part)" at the end or across text
+    const parenMatch = cleaned.match(/^(.*?)\s*\(([^()]*[\u0900-\u097F][^()]*)\)\s*$/);
+    if (parenMatch) {
+      const enPart = parenMatch[1].trim();
+      const hiPart = parenMatch[2].trim();
+      if (langMode === 'en') return enPart || cleaned;
+      if (langMode === 'hi') return hiPart || cleaned;
+      return `${enPart} (${hiPart})`;
+    }
+    return cleaned;
+  }
 
-    $('testModalTitle').textContent = test.title;
+  function customDurationStorageKey(test) {
+    const keyPart = String(test?.id || test?.title || 'default').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    return 'bsl_custom_mins_' + keyPart;
+  }
+
+  function startMockTest(test) {
+    const rawQs = test.questions || [];
+    if (!rawQs.length) return alert('इस Mock Test में अभी कोई प्रश्न नहीं जुड़ा है।');
+
+    const testTitleClean = normalizeExtractedText(test.title);
+    const savedMins = Number(localStorage.getItem(customDurationStorageKey(test)));
+    let selectedMins = (!Number.isNaN(savedMins) && savedMins >= 1 && savedMins <= 600)
+      ? savedMins
+      : Math.max(5, Math.min(180, rawQs.length));
+    let selectedLang = localStorage.getItem('bsl_exam_lang') || 'both'; // 'en' | 'hi' | 'both'
+
+    $('testModalTitle').textContent = 'Instructions & Setup';
+    $('testTimerBadge').textContent = `${selectedMins} min`;
     $('testModal').classList.remove('hidden');
     clearInterval(timerInterval);
 
-    function tick() {
-      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
-      const s = String(seconds % 60).padStart(2, '0');
-      $('testTimerBadge').textContent = `⏱ ${m}:${s}`;
-      if (seconds <= 0) {
-        clearInterval(timerInterval);
-        finishTest();
-      }
-      seconds--;
-    }
-    tick();
-    timerInterval = setInterval(tick, 1000);
-
-    function renderQuestion() {
-      const item = qs[qIdx];
+    function renderPreTestSetup() {
+      const presets = [15, 30, 45, 60, 90, 120, 180];
       $('testModalBody').innerHTML = `
-        <div class="quiz-box">
-          <div id="qPaletteBox" class="q-palette"></div>
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:10px">
-            <span>Question ${qIdx + 1} of ${qs.length}</span>
-            <span>Bihar Board Practice</span>
+        <div class="pre-test-card">
+          <div class="pre-test-header">
+            <div>
+              <div style="font-size:12px;color:#93c5fd;font-weight:800;text-transform:uppercase">Instructions</div>
+              <h3 style="margin:2px 0 0;font-size:16px">${escapeText(testTitleClean)}</h3>
+            </div>
+            <span class="marking-badge">${rawQs.length} Questions</span>
           </div>
-          <h3 style="font-size:16.5px;line-height:1.5;margin-bottom:16px">${escapeText(item.q)}</h3>
-          <div id="optsWrap"></div>
-          <div style="display:flex;justify-content:space-between;gap:10px;margin-top:16px">
-            <button id="prevQBtn" class="btn ghost" type="button" ${qIdx === 0 ? 'disabled' : ''}>← Previous</button>
-            ${qIdx === qs.length - 1
-              ? `<button id="submitTestBtn" class="btn success" type="button">Submit Test ✓</button>`
-              : `<button id="nextQBtn" class="btn primary" type="button">Next →</button>`}
+          <div class="pre-test-body">
+            <div class="lang-modal-banner">
+              <div style="font-size:12px;opacity:0.9;font-weight:700">Test Series</div>
+              <h3 style="margin:2px 0 4px;font-size:18px;color:#fff">Select Language</h3>
+              <div style="font-size:12px;opacity:0.92">You can change language while giving test also</div>
+              <div class="lang-pill-group">
+                <button type="button" class="lang-choice-btn ${selectedLang === 'en' ? 'active' : ''}" data-lang="en">
+                  <span class="opt-circle" style="width:22px;height:22px;font-size:11px">A</span> English
+                </button>
+                <button type="button" class="lang-choice-btn ${selectedLang === 'hi' ? 'active' : ''}" data-lang="hi">
+                  <span class="opt-circle" style="width:22px;height:22px;font-size:11px">अ</span> हिंदी (Hindi)
+                </button>
+                <button type="button" class="lang-choice-btn ${selectedLang === 'both' ? 'active' : ''}" data-lang="both">
+                  <span class="opt-circle" style="width:22px;height:22px;font-size:11px">A/अ</span> Both (Bilingual)
+                </button>
+              </div>
+            </div>
+
+            <div class="duration-box">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <div>
+                  <strong style="font-size:14px;color:#f3f4f6">⏱ Set Test Duration (Minutes)</strong>
+                  <div style="font-size:12px;color:var(--muted)">हर test के लिए अपनी सुविधानुसार समय (minutes) चुनें</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <input id="customDurationInput" type="number" min="1" max="600" value="${selectedMins}" style="width:92px;padding:8px 10px;font-weight:800;text-align:center">
+                  <span style="font-size:12.5px;color:var(--muted);font-weight:700">mins</span>
+                </div>
+              </div>
+              <div class="preset-min-row">
+                ${presets.map(m => `<button type="button" class="preset-min-btn ${selectedMins === m ? 'active' : ''}" data-mins="${m}">${m} min</button>`).join('')}
+              </div>
+            </div>
+
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 14px">
+              <strong style="font-size:13px;color:#e0e7ff">General Instructions</strong>
+              <ol class="instr-list">
+                <li>Total Questions: <strong>${rawQs.length}</strong> · Marking Scheme: <strong>+5.0 / -1.0</strong>.</li>
+                <li>Timer aapke dwara set kiye gaye <strong><span id="instrMinLabel">${selectedMins}</span> minutes</strong> ke hisaab se chalega (1 question = 1 minute fixed nahi hai).</li>
+                <li>Test ke dauran bhi aap upar se <strong>Language</strong> badal sakte hain aur <strong>Pause</strong> kar sakte hain.</li>
+                <li>Question number par click karke kisi bhi prashn par seedha jaa sakte hain.</li>
+              </ol>
+            </div>
+
+            <div class="pre-test-footer">
+              <button id="cancelPreTestBtn" class="btn ghost" type="button">Cancel</button>
+              <button id="beginActualTestBtn" class="btn primary" type="button">Start Test</button>
+            </div>
           </div>
         </div>
       `;
-      const wrap = $('optsWrap');
-      item.opts.forEach((opt, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'opt-btn' + (answers[qIdx] === i ? ' selected' : '');
-        b.innerHTML = `<strong style="color:#60a5fa">${String.fromCharCode(65 + i)}.</strong> <span>${escapeText(opt)}</span>`;
-        b.addEventListener('click', () => { answers[qIdx] = i; renderQuestion(); });
-        wrap.appendChild(b);
+
+      $('testModalBody').querySelectorAll('.lang-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedLang = btn.dataset.lang;
+          localStorage.setItem('bsl_exam_lang', selectedLang);
+          renderPreTestSetup();
+        });
       });
-      if ($('prevQBtn')) $('prevQBtn').addEventListener('click', () => { qIdx--; renderQuestion(); });
-      if ($('nextQBtn')) $('nextQBtn').addEventListener('click', () => { qIdx++; renderQuestion(); });
-      if ($('submitTestBtn')) $('submitTestBtn').addEventListener('click', finishTest);
-      renderPalette();
+
+      $('testModalBody').querySelectorAll('.preset-min-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedMins = Number(btn.dataset.mins);
+          renderPreTestSetup();
+        });
+      });
+
+      $('customDurationInput')?.addEventListener('input', e => {
+        const val = Math.max(1, Math.min(600, parseInt(e.target.value, 10) || 1));
+        selectedMins = val;
+        if ($('instrMinLabel')) $('instrMinLabel').textContent = String(val);
+        $('testTimerBadge').textContent = `${val} min`;
+      });
+
+      $('cancelPreTestBtn')?.addEventListener('click', () => {
+        $('testModal').classList.add('hidden');
+      });
+
+      $('beginActualTestBtn')?.addEventListener('click', () => {
+        const finalMins = Math.max(1, Math.min(600, parseInt($('customDurationInput')?.value, 10) || selectedMins || 30));
+        localStorage.setItem(customDurationStorageKey(test), String(finalMins));
+        localStorage.setItem('bsl_exam_lang', selectedLang);
+        launchExamSession(rawQs, testTitleClean, finalMins, selectedLang);
+      });
     }
 
-    function renderPalette() {
-      const pal = $('qPaletteBox');
-      if (!pal) return;
-      pal.innerHTML = qs.map((_, i) => {
-        const cls = ['q-dot'];
-        if (answers[i] !== null) cls.push('answered');
-        if (i === qIdx) cls.push('current');
-        return `<button type="button" class="${cls.join(' ')}" data-qi="${i}">${i + 1}</button>`;
-      }).join('');
-      pal.querySelectorAll('.q-dot').forEach(btn => {
-        btn.addEventListener('click', () => { qIdx = Number(btn.dataset.qi); renderQuestion(); });
-      });
-    }
+    function launchExamSession(qs, titleText, durationMins, initLang) {
+      let qIdx = 0;
+      let langMode = initLang || 'both';
+      const answers = new Array(qs.length).fill(null);
+      const marked = new Array(qs.length).fill(false);
+      let seconds = durationMins * 60;
+      let isPaused = false;
+      let showPalette = true;
 
-    function finishTest() {
+      $('testModalTitle').textContent = titleText;
       clearInterval(timerInterval);
-      $('testTimerBadge').textContent = 'Completed';
-      let correct = 0, wrong = 0, skipped = 0;
-      const reviewItems = qs.map((item, i) => {
-        const picked = answers[i];
-        const rightIdx = Number(item.ans || 0);
-        if (picked === null || picked === undefined) {
-          skipped++;
-          return { idx: i, q: item.q, opts: item.opts, picked: null, rightIdx, status: 'skipped' };
-        }
-        if (picked === rightIdx) {
-          correct++;
-          return { idx: i, q: item.q, opts: item.opts, picked, rightIdx, status: 'correct' };
-        }
-        wrong++;
-        return { idx: i, q: item.q, opts: item.opts, picked, rightIdx, status: 'wrong' };
-      });
-      const pct = Math.round((correct / qs.length) * 100);
-      recordMockResult(test.title, correct, qs.length, pct);
 
-      const reviewHtml = reviewItems.map(r => {
-        const bClass = r.status === 'correct' ? 'ok-border' : (r.status === 'wrong' ? 'bad-border' : 'skip-border');
-        const tag = r.status === 'correct'
-          ? '<span style="color:#6ee7b7;font-weight:800">✓ Correct</span>'
-          : (r.status === 'wrong'
-            ? '<span style="color:#fca5a5;font-weight:800">✕ Wrong</span>'
-            : '<span style="color:#fde047;font-weight:800">− Skipped</span>');
-        const userAnsText = r.picked !== null ? `${String.fromCharCode(65 + r.picked)}) ${escapeText(r.opts[r.picked] || '')}` : 'Not Attempted';
-        const correctAnsText = `${String.fromCharCode(65 + r.rightIdx)}) ${escapeText(r.opts[r.rightIdx] || '')}`;
-        return `
-          <div class="review-card ${bClass}">
-            <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px">
-              <strong>Q${r.idx + 1}. ${escapeText(r.q)}</strong>
-              ${tag}
+      function formatTime(sec) {
+        const m = String(Math.floor(Math.max(0, sec) / 60)).padStart(2, '0');
+        const s = String(Math.max(0, sec) % 60).padStart(2, '0');
+        return `${m}:${s} min`;
+      }
+
+      function updateTimerText() {
+        const el = $('liveExamTimer');
+        if (el) el.textContent = formatTime(seconds) + (isPaused ? ' (Paused)' : '');
+        $('testTimerBadge').textContent = formatTime(seconds);
+      }
+
+      function tick() {
+        if (isPaused) return;
+        updateTimerText();
+        if (seconds <= 0) {
+          clearInterval(timerInterval);
+          finishTest();
+        }
+        seconds--;
+      }
+      tick();
+      timerInterval = setInterval(tick, 1000);
+
+      function renderQuestion() {
+        const item = qs[qIdx];
+        const qDisplay = formatBilingualSegment(item.q, langMode);
+        $('testModalBody').innerHTML = `
+          <div class="exam-top-bar">
+            <button id="pauseExamBtn" class="exam-pause-btn" type="button">${isPaused ? '▶ Resume' : '⏸ Pause'}</button>
+            <span class="exam-timer-pill">⏱ <span id="liveExamTimer">${formatTime(seconds)}</span></span>
+            <button id="topSubmitExamBtn" class="exam-submit-btn" type="button">SUBMIT</button>
+          </div>
+          <div class="exam-sub-bar" style="gap:8px;flex-wrap:wrap">
+            <span>${escapeText(titleText)}</span>
+            <div style="display:flex;align-items:center;gap:6px">
+              <select id="inExamLangSelect" style="width:auto;padding:4px 8px;font-size:12px;font-weight:700;background:#fff;color:#111827;border-color:#cbd5e1">
+                <option value="both" ${langMode === 'both' ? 'selected' : ''}>EN + हिंदी</option>
+                <option value="en" ${langMode === 'en' ? 'selected' : ''}>English</option>
+                <option value="hi" ${langMode === 'hi' ? 'selected' : ''}>हिंदी</option>
+              </select>
+              <button id="togglePaletteBtn" class="btn ghost" type="button" style="padding:4px 9px;font-size:11.5px;color:#111827;background:#e5e7eb;border-color:#cbd5e1">${showPalette ? 'Hide Grid' : 'Question Grid'}</button>
             </div>
-            <div style="font-size:12px;color:var(--muted)">आपका उत्तर: ${userAnsText}</div>
-            <div style="font-size:12px;color:#6ee7b7;margin-top:2px">सही उत्तर: ${correctAnsText}</div>
+          </div>
+          <div class="exam-sheet">
+            <div id="qPaletteBox" class="q-palette ${showPalette ? '' : 'hidden'}"></div>
+            <div class="exam-meta-row">
+              <strong style="color:#d1d5db">Question ${qIdx + 1}/${qs.length}${marked[qIdx] ? ' · <span style="color:#facc15">Marked</span>' : ''}</strong>
+              <span class="marking-badge">+5.0/-1.0</span>
+            </div>
+            <h3 style="font-size:16px;line-height:1.55;margin-bottom:18px;font-weight:600;color:#f3f4f6">${escapeText(qDisplay)}</h3>
+            <div id="optsWrap"></div>
+            <div class="exam-action-bar">
+              <button id="prevQBtn" class="circle-nav-btn" type="button" ${qIdx === 0 ? 'disabled' : ''} title="Previous">←</button>
+              <div class="mid-actions">
+                <button id="markReviewBtn" class="review-pill-btn ${marked[qIdx] ? 'active-rev' : ''}" type="button">${marked[qIdx] ? 'Marked ✓' : 'Mark for Review'}</button>
+                <button id="clearSelBtn" class="clear-pill-btn" type="button">Clear Selection</button>
+              </div>
+              ${qIdx === qs.length - 1
+                ? `<button id="submitTestBtn" class="circle-nav-btn" style="background:#16a34a" type="button" title="Submit">✓</button>`
+                : `<button id="nextQBtn" class="circle-nav-btn" type="button" title="Next">→</button>`}
+            </div>
           </div>
         `;
-      }).join('');
 
-      $('testModalBody').innerHTML = `
-        <div class="quiz-box">
-          <div style="text-align:center">
-            <div style="font-size:44px;margin-bottom:8px">${pct >= 60 ? '🏆' : '📘'}</div>
-            <h2 style="margin-bottom:4px">Score: ${correct} / ${qs.length} (${pct}%)</h2>
-            <p class="sub" style="margin-bottom:8px">${escapeText(test.title)}</p>
+        const wrap = $('optsWrap');
+        (item.opts || []).forEach((opt, i) => {
+          const optLabel = formatBilingualSegment(opt, langMode);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'exam-opt-row' + (answers[qIdx] === i ? ' selected' : '');
+          b.innerHTML = `<span class="opt-circle">${String.fromCharCode(65 + i)}</span> <span>${escapeText(optLabel)}</span>`;
+          b.addEventListener('click', () => { answers[qIdx] = i; renderQuestion(); });
+          wrap.appendChild(b);
+        });
+
+        $('inExamLangSelect')?.addEventListener('change', e => {
+          langMode = e.target.value;
+          localStorage.setItem('bsl_exam_lang', langMode);
+          renderQuestion();
+        });
+        $('pauseExamBtn')?.addEventListener('click', () => {
+          isPaused = !isPaused;
+          renderQuestion();
+        });
+        $('topSubmitExamBtn')?.addEventListener('click', finishTest);
+        $('togglePaletteBtn')?.addEventListener('click', () => {
+          showPalette = !showPalette;
+          renderQuestion();
+        });
+        $('markReviewBtn')?.addEventListener('click', () => {
+          marked[qIdx] = !marked[qIdx];
+          renderQuestion();
+        });
+        $('clearSelBtn')?.addEventListener('click', () => {
+          answers[qIdx] = null;
+          renderQuestion();
+        });
+        if ($('prevQBtn')) $('prevQBtn').addEventListener('click', () => { qIdx--; renderQuestion(); });
+        if ($('nextQBtn')) $('nextQBtn').addEventListener('click', () => { qIdx++; renderQuestion(); });
+        if ($('submitTestBtn')) $('submitTestBtn').addEventListener('click', finishTest);
+        renderPalette();
+      }
+
+      function renderPalette() {
+        const pal = $('qPaletteBox');
+        if (!pal) return;
+        pal.innerHTML = qs.map((_, i) => {
+          const cls = ['q-dot'];
+          if (marked[i]) cls.push('marked');
+          else if (answers[i] !== null) cls.push('answered');
+          if (i === qIdx) cls.push('current');
+          return `<button type="button" class="${cls.join(' ')}" data-qi="${i}">${i + 1}</button>`;
+        }).join('');
+        pal.querySelectorAll('.q-dot').forEach(btn => {
+          btn.addEventListener('click', () => { qIdx = Number(btn.dataset.qi); renderQuestion(); });
+        });
+      }
+
+      function finishTest() {
+        clearInterval(timerInterval);
+        $('testTimerBadge').textContent = 'Completed';
+        let correct = 0, wrong = 0, skipped = 0;
+        const reviewItems = qs.map((item, i) => {
+          const picked = answers[i];
+          const rightIdx = Number(item.ans || 0);
+          const qRev = formatBilingualSegment(item.q, langMode);
+          const optsRev = (item.opts || []).map(o => formatBilingualSegment(o, langMode));
+          if (picked === null || picked === undefined) {
+            skipped++;
+            return { idx: i, q: qRev, opts: optsRev, picked: null, rightIdx, status: 'skipped' };
+          }
+          if (picked === rightIdx) {
+            correct++;
+            return { idx: i, q: qRev, opts: optsRev, picked, rightIdx, status: 'correct' };
+          }
+          wrong++;
+          return { idx: i, q: qRev, opts: optsRev, picked, rightIdx, status: 'wrong' };
+        });
+        const pct = Math.round((correct / qs.length) * 100);
+        recordMockResult(titleText, correct, qs.length, pct);
+
+        const reviewHtml = reviewItems.map(r => {
+          const bClass = r.status === 'correct' ? 'ok-border' : (r.status === 'wrong' ? 'bad-border' : 'skip-border');
+          const tag = r.status === 'correct'
+            ? '<span style="color:#6ee7b7;font-weight:800">✓ Correct</span>'
+            : (r.status === 'wrong'
+              ? '<span style="color:#fca5a5;font-weight:800">✕ Wrong</span>'
+              : '<span style="color:#fde047;font-weight:800">− Skipped</span>');
+          const userAnsText = r.picked !== null ? `${String.fromCharCode(65 + r.picked)}) ${escapeText(r.opts[r.picked] || '')}` : 'Not Attempted';
+          const correctAnsText = `${String.fromCharCode(65 + r.rightIdx)}) ${escapeText(r.opts[r.rightIdx] || '')}`;
+          return `
+            <div class="review-card ${bClass}">
+              <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px">
+                <strong>Q${r.idx + 1}. ${escapeText(r.q)}</strong>
+                ${tag}
+              </div>
+              <div style="font-size:12px;color:var(--muted)">आपका उत्तर: ${userAnsText}</div>
+              <div style="font-size:12px;color:#6ee7b7;margin-top:2px">सही उत्तर: ${correctAnsText}</div>
+            </div>
+          `;
+        }).join('');
+
+        $('testModalBody').innerHTML = `
+          <div class="quiz-box">
+            <div style="text-align:center">
+              <div style="font-size:44px;margin-bottom:8px">${pct >= 60 ? '🏆' : '📘'}</div>
+              <h2 style="margin-bottom:4px">Score: ${correct} / ${qs.length} (${pct}%)</h2>
+              <p class="sub" style="margin-bottom:8px">${escapeText(titleText)}</p>
+            </div>
+            <div class="res-summary-grid">
+              <div class="res-box"><strong style="color:#6ee7b7">${correct}</strong><span>Correct</span></div>
+              <div class="res-box"><strong style="color:#fca5a5">${wrong}</strong><span>Wrong</span></div>
+              <div class="res-box"><strong style="color:#fde047">${skipped}</strong><span>Skipped</span></div>
+            </div>
+            <h3 style="font-size:14px;margin:14px 0 6px;color:#e0e7ff">📋 Question-by-Question Review</h3>
+            ${reviewHtml}
+            <button id="doneResultBtn" class="btn primary full" type="button" style="margin-top:16px">Back to Mock Tests</button>
           </div>
-          <div class="res-summary-grid">
-            <div class="res-box"><strong style="color:#6ee7b7">${correct}</strong><span>Correct</span></div>
-            <div class="res-box"><strong style="color:#fca5a5">${wrong}</strong><span>Wrong</span></div>
-            <div class="res-box"><strong style="color:#fde047">${skipped}</strong><span>Skipped</span></div>
-          </div>
-          <h3 style="font-size:14px;margin:14px 0 6px;color:#e0e7ff">📋 Question-by-Question Review</h3>
-          ${reviewHtml}
-          <button id="doneResultBtn" class="btn primary full" type="button" style="margin-top:16px">Back to Mock Tests</button>
-        </div>
-      `;
-      $('doneResultBtn').addEventListener('click', () => $('testModal').classList.add('hidden'));
+        `;
+        $('doneResultBtn').addEventListener('click', () => $('testModal').classList.add('hidden'));
+      }
+
+      renderQuestion();
     }
 
-    renderQuestion();
+    renderPreTestSetup();
   }
 
   $('closeTestModalBtn').addEventListener('click', () => {
@@ -2477,8 +3052,17 @@ input:focus, select:focus, textarea:focus {
     return full;
   }
 
+  function normalizeExtractedText(str) {
+    return String(str || '')
+      .replace(/\uFFFD/g, '')
+      .replace(/([क-हक़-य़])\s+([ािीुूृेैोौंःँ])/g, '$1$2')
+      .replace(/([ि])\s+([क-हक़-य़])/g, '$2$1')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
   function parseQuestionsFromText(rawText) {
-    const text = String(rawText || '').trim();
+    const text = normalizeExtractedText(rawText);
     if (!text) return [];
 
     // Try JSON first if user pasted JSON array or { title, questions }
