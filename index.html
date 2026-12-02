@@ -541,6 +541,138 @@ input:focus, select:focus, textarea:focus {
   border-top: 1px solid var(--border);
 }
 
+
+/* CONTACT US SECTION */
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 18px;
+}
+.contact-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.contact-head h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #f9fafb;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 520px) {
+  .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.contact-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+  color: #f3f4f6;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: transform 0.14s, background 0.14s, border-color 0.14s;
+}
+.contact-tile:hover {
+  background: var(--surface-hover);
+  border-color: #4b5563;
+  transform: translateY(-2px);
+}
+.contact-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: #fff;
+}
+.contact-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+
+/* EDUCATIONAL MARKS & MOCK TEST HISTORY */
+.edu-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.edu-stat-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.edu-stat-box strong {
+  display: block;
+  font-size: 16px;
+  color: #93c5fd;
+}
+.edu-stat-box span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+.marks-table th, .marks-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.marks-table th { color: var(--muted); font-weight: 700; }
+.test-hist-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+}
+.test-hist-score {
+  font-weight: 800;
+  color: #6ee7b7;
+  white-space: nowrap;
+}
+
+
+/* BULK MOCK IMPORT MODAL */
+.bulk-preview-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.bulk-preview-item strong { display: block; color: #f9fafb; margin-bottom: 4px; }
+.bulk-opt-ans { color: #6ee7b7; font-weight: 700; font-size: 12px; margin-top: 4px; }
+
 /* BOTTOM NAVIGATION (5 TABS MATCHING SCREENSHOT) */
 .bottom-nav {
   position: fixed;
@@ -797,7 +929,61 @@ input:focus, select:focus, textarea:focus {
 
         <div id="subjectsGrid" class="tile-grid">
           <div class="empty" style="grid-column:1/-1">Subjects लोड हो रहे हैं…</div>
-        </div>
+  
+        <!-- CONTACT US SECTION -->
+        <section class="contact-card" aria-label="Contact Us">
+          <div class="contact-head">
+            <h3>📞 Contact Us</h3>
+            <span style="font-size:11.5px;color:var(--muted)">Help &amp; Support</span>
+          </div>
+          <div class="contact-grid">
+            <a class="contact-tile" href="https://youtube.com" target="_blank" rel="noopener">
+              <span class="contact-badge" style="background:#ef4444">▶</span>
+              <span>YouTube</span>
+            </a>
+            <a class="contact-tile" href="https://whatsapp.com" target="_blank" rel="noopener">
+              <span class="contact-badge" style="background:#22c55e">💬</span>
+              <span>WhatsApp</span>
+            </a>
+            <a class="contact-tile" href="https://instagram.com" target="_blank" rel="noopener">
+              <span class="contact-badge" style="background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6)">📷</span>
+              <span>Instagram</span>
+            </a>
+            <a class="contact-tile" href="mailto:support@biharstudylibrary.example" target="_blank" rel="noopener">
+              <span class="contact-badge" style="background:#3b82f6">✉️</span>
+              <span>Email / Help</span>
+            </a>
+          </div>
+          <p class="contact-note">Bihar Board Study Library · अध्ययन सहायता व सुझाव के लिए संपर्क करें</p>
+        </section>
+      </div>
+
+        <!-- CONTACT US SECTION -->
+        <section class="contact-card" aria-label="Contact Us">
+          <div class="contact-head">
+            <h3>📞 Contact Us</h3>
+            <span style="font-size:11.5px;color:var(--muted)">Help &amp; Support</span>
+          </div>
+          <div class="contact-grid">
+            <a class="contact-tile" href="https://youtube.com" target="_blank" rel="noopener">
+              <span class="contact-badge" style="background:#ef4444">▶</span>
+              <span>YouTube</span>
+            </a>
+            <a class="contact-tile" href="https://whatsapp.com" target="_blank" rel="noopener">
+              <span class="contact-badge" style="background:#22c55e">💬</span>
+              <span>WhatsApp</span>
+            </a>
+            <a class="contact-tile" href="https://instagram.com" target="_blank" rel="noopener">
+              <span class="contact-badge" style="background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6)">📷</span>
+              <span>Instagram</span>
+            </a>
+            <a class="contact-tile" href="mailto:support@biharstudylibrary.example" target="_blank" rel="noopener">
+              <span class="contact-badge" style="background:#3b82f6">✉️</span>
+              <span>Email / Help</span>
+            </a>
+          </div>
+          <p class="contact-note">Bihar Board Study Library · अध्ययन सहायता व सुझाव के लिए संपर्क करें</p>
+        </section>
       </div>
 
       <!-- SUBJECT DRILL-DOWN LIBRARY VIEW (BOOKS -> FOLDERS -> CHAPTERS -> MATERIALS) -->
@@ -834,12 +1020,15 @@ input:focus, select:focus, textarea:focus {
       </div>
 
       <div id="adminTestBox" class="admin-box hidden">
-        <h3>➕ Admin: नया Mock Test Category / Set बनाएं</h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <h3 style="margin:0">➕ Admin: Mock Test बनाएं या Bulk Import करें</h3>
+          <button id="openBulkImportBtn" class="btn secondary" type="button" style="padding:7px 12px;font-size:12px">📥 Bulk Import (PDF / Text / JSON)</button>
+        </div>
         <div class="inline-form">
           <input id="newTestTitle" placeholder="जैसे Science Mock Test - Set 1">
           <button id="addTestBtn" class="btn success" type="button">Create Test</button>
         </div>
-        <p class="sub" style="margin:8px 0 0;font-size:12px">Test बनाने के बाद उस पर <b>+ Add Question</b> दबाकर MCQ प्रश्न जोड़ सकते हैं।</p>
+        <p class="sub" style="margin:8px 0 0;font-size:12px">Test बनाने के बाद <b>+ Question</b> से manual प्रश्न जोड़ें या <b>Bulk Import</b> से PDF/Text/JSON से questions import करें।</p>
       </div>
 
       <div id="mockTestList" class="list-stack"></div>
@@ -904,8 +1093,17 @@ input:focus, select:focus, textarea:focus {
           <span class="acc-left"><span class="acc-num">4</span> Educational Details</span>
           <span>⌄</span>
         </button>
-        <div id="acc4" class="accordion-body hidden">
+        <div id="acc4" class="accordion-body">
           <label class="field"><span>School / College Name</span><input id="pSchool" placeholder="स्कूल या कॉलेज का नाम"></label>
+          <label class="field"><span>Target Class / Board</span>
+            <select id="pTargetClass">
+              <option value="Class 8 (BSEB)">Class 8 (BSEB)</option>
+              <option value="Class 9 (BSEB)">Class 9 (BSEB)</option>
+              <option value="Class 10 (BSEB Matric)">Class 10 (BSEB Matric)</option>
+              <option value="Class 11 (BSEB Inter)">Class 11 (BSEB Inter)</option>
+              <option value="Class 12 (BSEB Inter)">Class 12 (BSEB Inter)</option>
+            </select>
+          </label>
           <label class="field"><span>Stream</span>
             <select id="pStream">
               <option value="General">General (Class 8–10)</option>
@@ -914,6 +1112,34 @@ input:focus, select:focus, textarea:focus {
               <option value="Commerce">Commerce</option>
             </select>
           </label>
+          <label class="field"><span>Previous Exam / Board Marks (%)</span><input id="pPrevMarks" type="number" min="0" max="100" step="0.1" placeholder="जैसे 82.4"></label>
+          <label class="field"><span>Target Exam Score Goal (%)</span><input id="pTargetScore" type="number" min="0" max="100" step="0.1" placeholder="जैसे 90"></label>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+              <strong style="font-size:13.5px;color:#e0e7ff">📊 Subject Marks Record</strong>
+              <span id="avgSubjectMarksBadge" style="font-size:12px;color:#93c5fd;font-weight:700">Avg: --%</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1.3fr 0.7fr auto;gap:6px">
+              <input id="mSubName" placeholder="Subject (जैसे Physics)">
+              <input id="mSubScore" type="number" min="0" max="100" placeholder="Marks %">
+              <button id="addMarkRowBtn" class="btn secondary" type="button" style="padding:9px 11px">+ Add</button>
+            </div>
+            <div id="subjectMarksWrap"></div>
+          </div>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <strong style="font-size:13.5px;color:#e0e7ff">📝 Mock Test Performance</strong>
+              <button id="goToTestsFromProfBtn" class="btn ghost" type="button" style="padding:6px 10px;font-size:11.5px">Take Mock Test ›</button>
+            </div>
+            <div class="edu-stat-grid" id="mockStatsGrid">
+              <div class="edu-stat-box"><strong id="statTestsDone">0</strong><span>Tests Given</span></div>
+              <div class="edu-stat-box"><strong id="statAvgTestPct">0%</strong><span>Avg Score</span></div>
+              <div class="edu-stat-box"><strong id="statBestTestPct">0%</strong><span>Best Score</span></div>
+            </div>
+            <div id="mockHistoryList"></div>
+          </div>
         </div>
       </div>
 
@@ -947,6 +1173,7 @@ input:focus, select:focus, textarea:focus {
     <button class="drawer-link" data-nav="tabTest" type="button">📝 Mock Tests</button>
     <button class="drawer-link" data-nav="tabUpdates" type="button">📢 Board Updates</button>
     <button class="drawer-link" data-nav="tabProfile" type="button">👤 My Profile</button>
+    <a class="drawer-link" href="#contactUsSection" id="drawerContactBtn" style="text-decoration:none">📞 Contact Us</a>
   </div>
   <button id="logoutBtn" class="btn danger full" type="button">Logout</button>
 </aside>
@@ -1758,6 +1985,7 @@ input:focus, select:focus, textarea:focus {
       let correct = 0;
       qs.forEach((item, i) => { if (answers[i] === item.ans) correct++; });
       const pct = Math.round((correct / qs.length) * 100);
+      recordMockResult(test.title, correct, qs.length, pct);
       $('testModalBody').innerHTML = `
         <div class="quiz-box" style="text-align:center">
           <div style="font-size:44px;margin-bottom:8px">${pct >= 60 ? '🏆' : '📘'}</div>
@@ -1822,9 +2050,22 @@ input:focus, select:focus, textarea:focus {
     renderUpdates();
   });
 
-  // PROFILE & COMPLETION PERCENTAGE
+  // PROFILE, EDUCATIONAL MARKS & MOCK TEST HISTORY
+  let subjectMarksList = [];
+  let mockHistoryList = [];
+
+  function profileStorageKey() {
+    return 'bsl_profile_' + (currentUser?.id || 'guest');
+  }
+  function marksStorageKey() {
+    return 'bsl_marks_' + (currentUser?.id || 'guest');
+  }
+  function mockHistStorageKey() {
+    return 'bsl_mock_hist_' + (currentUser?.id || 'guest');
+  }
+
   function loadLocalProfile(defaultName) {
-    const saved = JSON.parse(localStorage.getItem('bsl_profile_' + currentUser.id) || '{}');
+    const saved = JSON.parse(localStorage.getItem(profileStorageKey()) || '{}');
     $('pFullName').value = saved.fullName || defaultName || '';
     $('pPhone').value = saved.phone || '';
     $('pFather').value = saved.father || '';
@@ -1832,14 +2073,116 @@ input:focus, select:focus, textarea:focus {
     $('pDistrict').value = saved.district || '';
     $('pAddress').value = saved.address || '';
     $('pSchool').value = saved.school || '';
+    $('pTargetClass').value = saved.targetClass || 'Class 12 (BSEB Inter)';
     $('pStream').value = saved.stream || 'General';
+    $('pPrevMarks').value = saved.prevMarks ?? '';
+    $('pTargetScore').value = saved.targetScore ?? '';
+
+    subjectMarksList = JSON.parse(localStorage.getItem(marksStorageKey()) || 'null') || [
+      { subject: 'Physics', marks: 78 },
+      { subject: 'Chemistry', marks: 82 }
+    ];
+    mockHistoryList = JSON.parse(localStorage.getItem(mockHistStorageKey()) || '[]');
+
+    renderSubjectMarksTable();
+    renderMockHistory();
     updateProfilePercentage();
   }
 
+  function renderSubjectMarksTable() {
+    const wrap = $('subjectMarksWrap');
+    if (!subjectMarksList.length) {
+      $('avgSubjectMarksBadge').textContent = 'Avg: --%';
+      wrap.innerHTML = '<p class="sub" style="margin:8px 0 0;font-size:12px">अभी कोई subject mark नहीं जोड़ा गया है।</p>';
+      return;
+    }
+    const sum = subjectMarksList.reduce((acc, item) => acc + Number(item.marks || 0), 0);
+    const avg = (sum / subjectMarksList.length).toFixed(1);
+    $('avgSubjectMarksBadge').textContent = `Avg: ${avg}%`;
+
+    const rowsHtml = subjectMarksList.map((m, i) => `
+      <tr>
+        <td><strong>${escapeText(m.subject)}</strong></td>
+        <td>${escapeText(m.marks)}%</td>
+        <td style="text-align:right">
+          <button type="button" class="mini-act del del-mark-btn" data-idx="${i}" title="Remove">✕</button>
+        </td>
+      </tr>
+    `).join('');
+
+    wrap.innerHTML = `
+      <table class="marks-table">
+        <thead><tr><th>Subject</th><th>Marks</th><th style="text-align:right">Action</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    `;
+    wrap.querySelectorAll('.del-mark-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        subjectMarksList.splice(idx, 1);
+        localStorage.setItem(marksStorageKey(), JSON.stringify(subjectMarksList));
+        renderSubjectMarksTable();
+      });
+    });
+  }
+
+  $('addMarkRowBtn').addEventListener('click', () => {
+    const sub = $('mSubName').value.trim();
+    const val = Number($('mSubScore').value);
+    if (!sub || Number.isNaN(val) || val < 0 || val > 100) {
+      return alert('कृपया सही Subject नाम और 0 से 100 के बीच Marks दर्ज करें।');
+    }
+    subjectMarksList.push({ subject: sub, marks: val });
+    localStorage.setItem(marksStorageKey(), JSON.stringify(subjectMarksList));
+    $('mSubName').value = '';
+    $('mSubScore').value = '';
+    renderSubjectMarksTable();
+  });
+
+  function recordMockResult(title, correct, total, pct) {
+    mockHistoryList.unshift({
+      title,
+      correct,
+      total,
+      pct,
+      date: new Date().toLocaleDateString('hi-IN')
+    });
+    mockHistoryList = mockHistoryList.slice(0, 10);
+    localStorage.setItem(mockHistStorageKey(), JSON.stringify(mockHistoryList));
+    renderMockHistory();
+  }
+
+  function renderMockHistory() {
+    const count = mockHistoryList.length;
+    $('statTestsDone').textContent = String(count);
+    if (!count) {
+      $('statAvgTestPct').textContent = '0%';
+      $('statBestTestPct').textContent = '0%';
+      $('mockHistoryList').innerHTML = '<p class="sub" style="margin:8px 0 0;font-size:12px">अभी कोई Mock Test complete नहीं हुआ है। Test tab में जाकर practice करें।</p>';
+      return;
+    }
+    const avg = Math.round(mockHistoryList.reduce((a, b) => a + b.pct, 0) / count);
+    const best = Math.max(...mockHistoryList.map(x => x.pct));
+    $('statAvgTestPct').textContent = `${avg}%`;
+    $('statBestTestPct').textContent = `${best}%`;
+
+    $('mockHistoryList').innerHTML = mockHistoryList.map(h => `
+      <div class="test-hist-item">
+        <div>
+          <strong style="display:block;font-size:13px">${escapeText(h.title)}</strong>
+          <small style="color:var(--muted)">Score: ${h.correct}/${h.total} · ${escapeText(h.date)}</small>
+        </div>
+        <span class="test-hist-score">${h.pct}%</span>
+      </div>
+    `).join('');
+  }
+
+  $('goToTestsFromProfBtn').addEventListener('click', () => switchTab('tabTest'));
+
   function updateProfilePercentage() {
-    const fields = ['pFullName', 'pPhone', 'pFather', 'pDob', 'pDistrict', 'pAddress', 'pSchool'];
+    const fields = ['pFullName', 'pPhone', 'pFather', 'pDob', 'pDistrict', 'pAddress', 'pSchool', 'pPrevMarks', 'pTargetScore'];
     const filled = fields.filter(id => $(id).value.trim().length > 0).length;
-    const pct = Math.min(100, Math.round(30 + (filled / fields.length) * 70));
+    const pct = Math.min(100, Math.round(25 + (filled / fields.length) * 75));
     $('profilePctText').textContent = `Profile Completed : ${pct}%`;
     if (pct === 100) $('profileStrip').classList.add('hidden');
   }
@@ -1853,15 +2196,19 @@ input:focus, select:focus, textarea:focus {
       district: $('pDistrict').value.trim(),
       address: $('pAddress').value.trim(),
       school: $('pSchool').value.trim(),
-      stream: $('pStream').value
+      targetClass: $('pTargetClass').value,
+      stream: $('pStream').value,
+      prevMarks: $('pPrevMarks').value.trim(),
+      targetScore: $('pTargetScore').value.trim()
     };
-    localStorage.setItem('bsl_profile_' + currentUser.id, JSON.stringify(payload));
+    localStorage.setItem(profileStorageKey(), JSON.stringify(payload));
+    localStorage.setItem(marksStorageKey(), JSON.stringify(subjectMarksList));
     if (payload.fullName) {
       $('profDisplayName').textContent = payload.fullName;
       $('profAvatar').textContent = payload.fullName.charAt(0).toUpperCase();
     }
     updateProfilePercentage();
-    showMessage($('profileSaveMsg'), 'Profile details सफलतापूर्वक save हो गईं!', 'ok');
+    showMessage($('profileSaveMsg'), 'Educational details, class व marks सफलतापूर्वक save हो गईं!', 'ok');
   });
 
   document.querySelectorAll('.accordion-head').forEach(btn => {
@@ -1906,6 +2253,15 @@ input:focus, select:focus, textarea:focus {
     $('drawerBackdrop').classList.toggle('hidden', !open);
   }
   $('menuBtn').addEventListener('click', () => toggleDrawer(true));
+  $('drawerContactBtn')?.addEventListener('click', e => {
+    e.preventDefault();
+    toggleDrawer(false);
+    switchTab('tabHome');
+    returnToHomeGrid();
+    setTimeout(() => {
+      document.querySelector('.contact-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 80);
+  });
   $('drawerBackdrop').addEventListener('click', () => toggleDrawer(false));
   document.querySelectorAll('.drawer-link').forEach(b => {
     b.addEventListener('click', () => {
@@ -1923,6 +2279,190 @@ input:focus, select:focus, textarea:focus {
     $('authView').classList.remove('hidden');
     setMode('login');
   });
+
+
+  // BULK MOCK TEST IMPORTER (PDF / TEXT / JSON)
+  let pdfJsPromise = null;
+  function ensurePdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (pdfJsPromise) return pdfJsPromise;
+    pdfJsPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+      s.onload = () => {
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+          resolve(window.pdfjsLib);
+        } else reject(new Error('pdf.js load नहीं हुआ'));
+      };
+      s.onerror = () => reject(new Error('pdf.js network error'));
+      document.head.appendChild(s);
+    });
+    return pdfJsPromise;
+  }
+
+  async function extractPdfText(file) {
+    const pdfjsLib = await ensurePdfJs();
+    const buf = await file.arrayBuffer();
+    const doc = await pdfjsLib.getDocument({ data: buf }).promise;
+    let full = '';
+    for (let p = 1; p <= doc.numPages; p++) {
+      const page = await doc.getPage(p);
+      const tc = await page.getTextContent();
+      const lines = tc.items.map(it => it.str).join(' ');
+      full += '\n' + lines;
+    }
+    return full;
+  }
+
+  function parseQuestionsFromText(rawText) {
+    const text = String(rawText || '').trim();
+    if (!text) return [];
+
+    // Try JSON first if user pasted JSON array or { title, questions }
+    if (text.startsWith('[') || text.startsWith('{')) {
+      try {
+        const parsed = JSON.parse(text);
+        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.questions) ? parsed.questions : []);
+        const valid = arr
+          .map(item => {
+            const q = String(item.q || item.question || '').trim();
+            const opts = Array.isArray(item.opts) ? item.opts.map(x => String(x).trim()).filter(Boolean) : [];
+            let ans = Number(item.ans);
+            if (Number.isNaN(ans) && typeof item.answer === 'string') {
+              const mapChar = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+              ans = mapChar[item.answer.trim().toLowerCase()] ?? 0;
+            }
+            return (q && opts.length >= 2) ? { q, opts, ans: Math.max(0, Math.min(opts.length - 1, ans || 0)) } : null;
+          })
+          .filter(Boolean);
+        if (valid.length) return valid;
+      } catch (_) {}
+    }
+
+    // Normalize line breaks before question markers like "Q1." or "1." or "1)"
+    const normalized = text
+      .replace(/\r\n/g, '\n')
+      .replace(/(?:^|\s)(?:Q\.?\s*\d+[\).:-]|\d+[\).:-])\s+/gi, '\n###Q### ');
+
+    const blocks = normalized.split('\n###Q### ').map(s => s.trim()).filter(Boolean);
+    const results = [];
+
+    for (const blk of blocks) {
+      // Extract answer line if present (Ans: B / Answer: C / उत्तर: 2)
+      let ansIdx = 0;
+      const ansMatch = blk.match(/(?:ans(?:wer)?|उत्तर|correct)\s*[:\-]?\s*([A-Da-d1-4])/i);
+      if (ansMatch) {
+        const token = ansMatch[1].toLowerCase();
+        const map = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+        ansIdx = map[token] ?? 0;
+      }
+
+      const cleanBlk = blk.replace(/(?:ans(?:wer)?|उत्तर|correct)\s*[:\-]?\s*[A-Da-d1-4].*$/im, '').trim();
+
+      // Split options marked as (A) / A) / A. / (1) / 1)
+      const optSplit = cleanBlk.split(/(?:\s+|^)[\(\[]?([A-Da-d1-4])[\)\].:-]\s+/);
+      if (optSplit.length >= 5) {
+        const qText = optSplit[0].trim();
+        const opts = [];
+        for (let i = 1; i < optSplit.length - 1; i += 2) {
+          const val = (optSplit[i + 1] || '').trim();
+          if (val) opts.push(val);
+        }
+        if (qText && opts.length >= 2) {
+          results.push({
+            q: qText,
+            opts: opts.slice(0, 4),
+            ans: Math.max(0, Math.min(Math.min(opts.length, 4) - 1, ansIdx))
+          });
+        }
+      }
+    }
+    return results;
+  }
+
+  function openBulkImportModal() {
+    let parsedPreview = [];
+    $('testModalTitle').textContent = 'Bulk Import Mock Test';
+    $('testTimerBadge').textContent = 'PDF / Text / JSON';
+    $('testModalBody').innerHTML = `
+      <div class="quiz-box">
+        <label class="field"><span>New Mock Test Title</span>
+          <input id="bulkTestTitle" placeholder="जैसे Bihar Board Class 12 Physics Mock 1">
+        </label>
+        <label class="field"><span>Upload Text PDF (Selectable text)</span>
+          <input id="bulkPdfFile" type="file" accept=".pdf,.txt">
+        </label>
+        <label class="field"><span>या Questions + Answer Key Paste करें (Text या JSON)</span>
+          <textarea id="bulkRawInput" rows="7" placeholder="Q1. बिहार की राजधानी कहाँ है?&#10;A) गया&#10;B) पटना&#10;C) भागलपुर&#10;D) मुजफ्फरपुर&#10;Ans: B"></textarea>
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <button id="parseBulkBtn" class="btn secondary" type="button">Parse &amp; Preview Questions</button>
+          <button id="saveBulkTestBtn" class="btn success" type="button" disabled>Save Mock Test</button>
+        </div>
+        <div id="bulkPreviewBox"></div>
+      </div>
+    `;
+    $('testModal').classList.remove('hidden');
+
+    $('bulkPdfFile').addEventListener('change', async e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      $('bulkPreviewBox').innerHTML = '<div class="msg info">PDF / File से text निकाला जा रहा है…</div>';
+      try {
+        let extracted = '';
+        if (f.name.toLowerCase().endsWith('.txt')) {
+          extracted = await f.text();
+        } else {
+          extracted = await extractPdfText(f);
+        }
+        $('bulkRawInput').value = extracted.trim();
+        const found = parseQuestionsFromText($('bulkRawInput').value);
+        parsedPreview = found;
+        renderBulkPreview(found);
+      } catch (err) {
+        $('bulkPreviewBox').innerHTML = `<div class="msg error">Extract error: ${escapeText(err.message)}</div>`;
+      }
+    });
+
+    $('parseBulkBtn').addEventListener('click', () => {
+      parsedPreview = parseQuestionsFromText($('bulkRawInput').value);
+      renderBulkPreview(parsedPreview);
+    });
+
+    function renderBulkPreview(items) {
+      const box = $('bulkPreviewBox');
+      $('saveBulkTestBtn').disabled = items.length === 0;
+      if (!items.length) {
+        box.innerHTML = '<div class="msg error">कोई valid MCQ parse नहीं हुआ। कृपया format check करें (Q1., A/B/C/D options, Ans: B)।</div>';
+        return;
+      }
+      box.innerHTML = `
+        <div class="msg ok">${items.length} Questions parsed! Save करने से पहले preview चेक करें:</div>
+        ${items.map((it, idx) => `
+          <div class="bulk-preview-item">
+            <strong>Q${idx + 1}. ${escapeText(it.q)}</strong>
+            <div style="color:var(--muted);font-size:12px">${it.opts.map((o, i) => `${String.fromCharCode(65 + i)}) ${escapeText(o)}`).join(' · ')}</div>
+            <div class="bulk-opt-ans">Correct Answer: Option ${String.fromCharCode(65 + it.ans)}</div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    $('saveBulkTestBtn').addEventListener('click', async () => {
+      const title = ($('bulkTestTitle').value.trim() || 'Imported Mock Test');
+      if (!parsedPreview.length) return alert('पहले questions parse करें।');
+      const newTest = { id: 'test-' + Date.now(), title, questions: parsedPreview };
+      mockTestsData.push(newTest);
+      localStorage.setItem('bsl_mock_tests', JSON.stringify(mockTestsData));
+      try { await supabase.from('mock_tests').insert({ title, questions: parsedPreview }); } catch (_) {}
+      alert(`"${title}" (${parsedPreview.length} questions) save हो गया!`);
+      $('testModal').classList.add('hidden');
+      renderMockTestList();
+    });
+  }
+
+  $('openBulkImportBtn')?.addEventListener('click', openBulkImportModal);
 
   // INIT SESSION
   async function start() {
@@ -1945,4 +2485,4 @@ input:focus, select:focus, textarea:focus {
 })();
 </script>
 </body>
- </html>
+</html>
