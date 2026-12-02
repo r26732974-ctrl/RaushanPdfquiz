@@ -30,19 +30,16 @@
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+<body class="bg-slate-50 text-slate-900 dark:bg-[#09090b] dark:text-slate-100 min-h-screen transition-colors duration-200">
   <div id="app" class="min-h-screen flex flex-col"></div>
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+  <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
 
-  <!-- Action / Form Modal -->
-  <div id="modal-backdrop" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-xs items-center justify-center p-4">
-    <div id="modal-panel" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 sm:p-6"></div>
+  <div id="modal-backdrop" class="fixed inset-0 z-40 hidden bg-slate-950/65 backdrop-blur-xs items-center justify-center p-4">
+    <div id="modal-panel" class="bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 sm:p-6"></div>
   </div>
 
   <script>
-    // Configure PDF.js worker if available
     if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -89,7 +86,7 @@
           ? 'bg-emerald-600 text-white'
           : type === 'error'
           ? 'bg-rose-600 text-white'
-          : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900';
+          : 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border border-zinc-700 dark:border-zinc-300';
       el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-lg transition-all ${tone}`;
       el.textContent = message;
       container.appendChild(el);
@@ -140,9 +137,12 @@
       const mmChemOrgId = 'mmf_c_org';
 
       return {
-        theme: 'light',
+        theme: 'dark',
         view: 'home',
         testOrientation: 'landscape',
+        showDisclaimer: true,
+        profileCompletion: 97,
+        searchQuery: '',
         folders: {
           mock: [
             { id: mockGeneralId, name: 'CUET UG Full & Domain Mocks' },
@@ -159,64 +159,59 @@
         },
         tests: [
           {
-            id: 'tst_sample_bio_1',
+            id: 'tst_mock_bio_1',
             category: 'mock',
             folderId: mockGeneralId,
-            title: 'CUET UG Biology Quick Practice Set',
-            durationMinutes: 15,
+            title: 'CUET UG Domain Mock — Genetics & Ecology',
+            durationMinutes: 30,
             marksCorrect: 4,
             marksWrong: -1,
             questions: [
               {
-                id: 'q_s1',
-                text: 'Which one of the following traits is not a Mendelian disorder?',
-                options: ['Haemophilia', "Down's syndrome", 'Cystic fibrosis', 'Phenylketonuria'],
-                correctIndex: 1,
-                explanation: "Down's syndrome is a chromosomal disorder (trisomy 21), whereas the others are Mendelian disorders.",
-              },
-              {
-                id: 'q_s2',
-                text: 'How many true-breeding pea plant varieties were selected by Mendel?',
-                options: ['10', '12', '14', '16'],
+                id: 'q_m1',
+                text: 'Which of the given molecules were utilized in the Miller experiment?',
+                options: ['A and D only', 'A and B only', 'A and C only', 'B and D only'],
                 correctIndex: 2,
-                explanation: 'Mendel selected 14 true-breeding pea plant varieties (7 pairs of contrasting traits).',
+                explanation: 'Miller used CH4, NH3, H2, and water vapor in his spark discharge apparatus.',
               },
               {
-                id: 'q_s3',
-                text: 'अंडोत्सर्ग (Ovulation) के लिए मुख्य रूप से कौन-सा हार्मोन उत्तरदायी है? (Hormone responsible for ovulation)',
-                options: ['Relaxin', 'Progesterone', 'FSH', 'LH'],
+                id: 'q_m2',
+                text: 'Genes which code for a pair of contrasting traits are known as:',
+                options: ['Chromatin', 'Chromomeres', 'Nucleosomes', 'Alleles'],
                 correctIndex: 3,
-                explanation: 'LH surge triggers ovulation during the menstrual cycle.',
+                explanation: 'Alternative forms of a gene coding for contrasting traits are alleles.',
+              },
+              {
+                id: 'q_m3',
+                text: 'Which phenotypic ratio is correct for a Mendelian dihybrid cross?',
+                options: ['9:1:3:3', '3:7:3:3', '3:2:2:9', '9:3:3:1'],
+                correctIndex: 3,
+                explanation: 'Independent assortment in a dihybrid F2 cross produces a 9:3:3:1 phenotypic ratio.',
               },
             ],
           },
           {
-            id: 'tst_sample_pyq_1',
+            id: 'tst_pyq_2025_1',
             category: 'pyq',
             folderId: pyq2025Id,
-            title: 'CUET UG PYQ — Biotechnology & Genetics',
-            durationMinutes: 15,
+            title: 'CUET UG PYQ 2025 — Shift 1 Domain Set',
+            durationMinutes: 45,
             marksCorrect: 4,
             marksWrong: -1,
             questions: [
               {
                 id: 'q_p1',
-                text: 'Which one of the following enzymes is the first restriction endonuclease?',
-                options: ['EcoR I', 'Hind II', 'Hind III', 'BamH I'],
+                text: 'The chromosomal theory of inheritance was proposed by:',
+                options: ['Watson and Crick', 'Sutton and Boveri', 'Griffith and Avery', 'Correns and Tschermak'],
                 correctIndex: 1,
-                explanation: 'Hind II was the first restriction endonuclease isolated and characterized.',
+                explanation: 'Walter Sutton and Theodor Boveri independently proposed the chromosomal theory of inheritance.',
               },
               {
                 id: 'q_p2',
-                text: 'ELISA is based on the principle of:',
-                options: [
-                  'Antibody-antibody interaction',
-                  'Antigen-antigen interaction',
-                  'Antibody-lymphocyte interaction',
-                  'Antibody-antigen interaction',
-                ],
-                correctIndex: 3,
-                explanation: 'ELISA works on specific antigen-antibody binding.',
+                text: 'How many hydrogen bonds pair Adenine with Thymine in double-stranded DNA?',
+                options: ['1', '3', '2', '0'],
+                correctIndex: 2,
+                explanation: 'Adenine and Thymine are joined by two hydrogen bonds (A=T).',
               },
             ],
           },
@@ -236,23 +231,16 @@
                     subjectId: bioSubId,
                     chapterId: chpGeneticsId,
                     title: 'Imp Mock 1 — DNA & Replication',
-                    durationMinutes: 15,
+                    durationMinutes: 20,
                     marksCorrect: 4,
                     marksWrong: -1,
                     questions: [
                       {
                         id: 'q_ib1',
-                        text: 'How many hydrogen bonds are present between adenine and thymine in DNA?',
-                        options: ['1', '3', '2', '0'],
+                        text: 'Heavy nitrogen isotope used by Meselson and Stahl in E. coli was:',
+                        options: ['13N', '14N', '15N', '16N'],
                         correctIndex: 2,
-                        explanation: 'Adenine pairs with Thymine via 2 hydrogen bonds (A=T).',
-                      },
-                      {
-                        id: 'q_ib2',
-                        text: 'Histones are:',
-                        options: ['Negatively charged', 'Positively charged', 'Neutral', 'Amphoteric'],
-                        correctIndex: 1,
-                        explanation: 'Histones are rich in basic amino acids (lysine and arginine), giving them a positive charge.',
+                        explanation: 'Meselson and Stahl used 15N as the heavy isotope of nitrogen.',
                       },
                     ],
                   },
@@ -260,7 +248,7 @@
               },
               {
                 id: chpEcoId,
-                name: 'Ecology & Biodiversity',
+                name: 'Ecosystem & Biodiversity',
                 tests: [],
               },
             ],
@@ -281,37 +269,56 @@
           subjectId: bioSubId,
           chapterId: chpGeneticsId,
         },
-        repeatedSubject: 'P',
+        repeatedSubject: 'B',
         repeatedTests: {
           P: [
             {
               id: 'tst_rep_p_1',
               category: 'repeated',
               subjectCode: 'P',
-              title: 'Physics Repeated Qs Set 1',
-              durationMinutes: 15,
+              title: 'Physics Repeated Qs — Set 1',
+              durationMinutes: 25,
               marksCorrect: 4,
               marksWrong: -1,
               questions: [
                 {
                   id: 'q_rp1',
-                  text: 'SI unit of electric flux is:',
-                  options: ['N m^2 / C', 'V / m', 'J / C', 'T m^2'],
-                  correctIndex: 0,
-                  explanation: 'Electric flux has SI unit N m^2 C^-1 (or V m).',
+                  text: 'SI unit of magnetic flux is:',
+                  options: ['Tesla', 'Weber', 'Henry', 'Gauss'],
+                  correctIndex: 1,
+                  explanation: 'Magnetic flux is measured in Weber (Wb).',
                 },
               ],
             },
           ],
           C: [],
-          B: [],
+          B: [
+            {
+              id: 'tst_rep_b_1',
+              category: 'repeated',
+              subjectCode: 'B',
+              title: 'Biology Repeated Qs — Set 1',
+              durationMinutes: 25,
+              marksCorrect: 4,
+              marksWrong: -1,
+              questions: [
+                {
+                  id: 'q_rb1',
+                  text: 'First restriction endonuclease discovered was:',
+                  options: ['EcoR I', 'Hind II', 'Hind III', 'BamH I'],
+                  correctIndex: 1,
+                  explanation: 'Hind II was the first restriction endonuclease characterized.',
+                },
+              ],
+            },
+          ],
           M: [],
         },
         mindMapSubject: 'B',
         mindMapFolders: {
           P: [{ id: mmPhysOptId, name: 'Optics & Electrodynamics' }],
-          C: [{ id: mmChemOrgId, name: 'Organic Reaction Maps' }],
-          B: [{ id: mmBioGenId, name: 'Genetics & Ecology Charts' }],
+          C: [{ id: mmChemOrgId, name: 'Organic & Physical Chemistry' }],
+          B: [{ id: mmBioGenId, name: 'Genetics & Biotechnology' }],
         },
         activeMindMapFolderId: {
           P: mmPhysOptId,
@@ -322,8 +329,8 @@
         viewerMindMapId: null,
         viewerObjectUrl: null,
         examSession: null,
-        attempts: [],
         lastResult: null,
+        attempts: [],
       };
     }
 
@@ -366,7 +373,8 @@
           attempts: Array.isArray(parsed.attempts) ? parsed.attempts : fallback.attempts,
           viewerObjectUrl: null,
         };
-      } catch (e) {
+      } catch (err) {
+        console.error('Failed to load state from localStorage:', err);
         return fallback;
       }
     }
@@ -375,30 +383,27 @@
 
     function saveState() {
       try {
-        const serializable = {
-          ...state,
-          viewerObjectUrl: null,
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
-      } catch (e) {
-        // Ignore storage quota issues
+        const toSave = { ...state, viewerObjectUrl: null };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (err) {
+        console.error('Failed to save state to localStorage:', err);
       }
     }
 
     function applyThemeClass() {
-      const root = document.documentElement;
+      const htmlEl = document.documentElement;
       if (state.theme === 'dark') {
-        root.classList.add('dark');
+        htmlEl.classList.add('dark');
       } else {
-        root.classList.remove('dark');
+        htmlEl.classList.remove('dark');
       }
     }
 
-    // IndexedDB helpers for storing PDF / Image Mind Map binary blobs
     function openMindMapDb() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) {
-          return reject(new Error('IndexedDB is not supported in this browser.'));
+          reject(new Error('IndexedDB is not supported in this browser.'));
+          return;
         }
         const req = indexedDB.open(IDB_NAME, 1);
         req.onupgradeneeded = () => {
@@ -408,558 +413,437 @@
           }
         };
         req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error || new Error('Failed to open IndexedDB'));
+        req.onerror = () => reject(req.error || new Error('Failed to open IndexedDB.'));
       });
     }
 
-    async function saveMindMapBlob(id, payload) {
+    async function idbPutMindMapBlob(id, blob) {
       const db = await openMindMapDb();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).put({ id, ...payload });
+        tx.objectStore(IDB_STORE).put({ id, blob });
         tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error || new Error('Failed to save mind map file'));
+        tx.onerror = () => reject(tx.error || new Error('Failed to save mind map file.'));
       });
     }
 
-    async function getMindMapBlob(id) {
+    async function idbGetMindMapBlob(id) {
       const db = await openMindMapDb();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(IDB_STORE, 'readonly');
         const req = tx.objectStore(IDB_STORE).get(id);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => reject(req.error || new Error('Failed to read mind map file'));
+        req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+        req.onerror = () => reject(req.error || new Error('Failed to read mind map file.'));
       });
     }
 
-    async function deleteMindMapBlob(id) {
+    async function idbDeleteMindMapBlob(id) {
       const db = await openMindMapDb();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(IDB_STORE, 'readwrite');
         tx.objectStore(IDB_STORE).delete(id);
         tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error || new Error('Failed to delete mind map file'));
+        tx.onerror = () => reject(tx.error || new Error('Failed to delete mind map file.'));
       });
     }
 
-    function findTestById(testId) {
-      const direct = state.tests.find((t) => t.id === testId);
-      if (direct) return { ...direct, locationLabel: `${direct.category === 'pyq' ? 'Previous Year' : 'Mock Test'}` };
+    function stopExamTimer() {
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+    }
 
-      for (const subj of state.impSubjects || []) {
-        for (const chp of subj.chapters || []) {
-          const found = (chp.tests || []).find((t) => t.id === testId);
-          if (found) {
-            return { ...found, locationLabel: `Imp • ${subj.name} → ${chp.name}` };
+    function startExamTimer() {
+      stopExamTimer();
+      timerIntervalId = setInterval(() => {
+        if (state.view !== 'exam' || !state.examSession) {
+          stopExamTimer();
+          return;
+        }
+        state.examSession.remainingSeconds = Math.max(0, (state.examSession.remainingSeconds || 0) - 1);
+        const timerEl = document.getElementById('exam-timer-display');
+        if (timerEl) {
+          timerEl.textContent = formatDuration(state.examSession.remainingSeconds);
+          if (state.examSession.remainingSeconds <= 300) {
+            timerEl.classList.add('text-rose-600', 'dark:text-rose-400');
           }
         }
-      }
-
-      for (const code of ['P', 'C', 'B', 'M']) {
-        const found = (state.repeatedTests[code] || []).find((t) => t.id === testId);
-        if (found) {
-          return { ...found, locationLabel: `Most Repeated • ${code}` };
+        if (state.examSession.remainingSeconds <= 0) {
+          stopExamTimer();
+          submitExam(true);
         }
-      }
+      }, 1000);
+    }
 
+    function navigateTo(viewName) {
+      if (viewName !== 'exam') {
+        stopExamTimer();
+      }
+      if (state.viewerObjectUrl) {
+        URL.revokeObjectURL(state.viewerObjectUrl);
+        state.viewerObjectUrl = null;
+      }
+      state.viewerMindMapId = null;
+      mindMapZoom = 1;
+      state.view = viewName;
+      saveState();
+      render();
+      if (viewName === 'exam' && state.examSession) {
+        startExamTimer();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setTestOrientation(orientation) {
+      const normalized = orientation === 'portrait' ? 'portrait' : 'landscape';
+      state.testOrientation = normalized;
+      if (state.examSession) {
+        state.examSession.orientation = normalized;
+      }
+      saveState();
+      render();
+      showToast(`Test layout set to ${normalized === 'landscape' ? 'Landscape' : 'Portrait'}.`, 'info');
+    }
+
+    /**
+     * Cleans NTA/CBT scan artifacts and structures raw text for MCQ parsing
+     */
+    function sanitizeExtractedExamText(rawText) {
+      return String(rawText || '')
+        .replace(/\r\n/g, '\n')
+        .replace(/\r/g, '\n')
+        .replace(/\[Page\s+\d+\]/gi, '\n')
+        .replace(/\bUP\d{5,12}[-_0-9]*\b/gi, ' ')
+        .replace(/\b(?:Question\s*Type|Question\s*ID|Option\s*\d+\s*ID|Status|Chosen\s*Option)\s*:\s*[^\n]*/gi, ' ')
+        .replace(/\b226895\d{5,12}\b/g, ' ')
+        .replace(/\bOptions?\s+1\.\s*1\b[\s\S]*?(?=(?:Q\.?\s*\d+|SubQuestion\s*No\s*:|$))/gi, '\n')
+        .replace(/\b(SubQuestion\s*No\s*:?\s*\d+)\b/gi, '\nQ$1 ')
+        .replace(/QSubQuestion\s*No\s*:?\s*(\d+)/gi, '\nQ$1. ')
+        .replace(/[ \t]+/g, ' ')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+
+    function normalizeOptionToken(token) {
+      const t = String(token || '').trim().toLowerCase();
+      if (['1', 'a', 'क', 'अ', 'i'].includes(t)) return 0;
+      if (['2', 'b', 'ख', 'ब', 'ii'].includes(t)) return 1;
+      if (['3', 'c', 'ग', 'स', 'iii'].includes(t)) return 2;
+      if (['4', 'd', 'घ', 'द', 'iv'].includes(t)) return 3;
       return null;
     }
 
-    function buildCanonicalQuizText(testLike) {
-      const lines = [];
-      (testLike.questions || []).forEach((q, i) => {
-        lines.push(`Q${i + 1}. ${q.text}`);
-        (q.options || []).slice(0, 4).forEach((opt, oIdx) => {
-          lines.push(`${oIdx + 1}. ${opt}`);
-        });
-        lines.push(`Ans: ${(q.correctIndex ?? 0) + 1}`);
-        if (q.explanation) {
-          lines.push(`Exp: ${q.explanation}`);
-        }
-        lines.push('');
-      });
-      return lines.join('\n').trim();
-    }
-
     /**
-     * Cleans noisy NTA/CBT scan artifacts, roll/ID tags, and option table boilerplate
+     * Parses bilingual (English/Hindi) and numbered (1-4) / lettered (A-D) MCQs with answer keys
      */
-    function sanitizeExtractedExamText(rawText) {
-      let text = (rawText || '').replace(/\r\n/g, '\n');
-      text = text
-        .replace(/\[Page\s*\d+\]/gi, '\n')
-        .replace(/\bUP\d{4,}[-\d]*\b/gi, ' ')
-        .replace(/\b\d{6,}\s*MCQ\b/gi, ' ')
-        .replace(/\bQuestion\s*Type\s*:\s*MCQ\b/gi, ' ')
-        .replace(/\bQuestion\s*ID\s*:\s*[\d.]+\b/gi, ' ')
-        .replace(/\bOption\s*[1-4]\s*ID\s*:\s*[\d.]+\b/gi, ' ')
-        .replace(/\bStatus\s*:\s*(Answered|Not Answered|Marked for Review)\b/gi, ' ')
-        .replace(/\bChosen\s*Option\s*:\s*[0-9]+\b/gi, ' ')
-        .replace(/Options\s*(?:1\.\s*1|2\.\s*2|3\.\s*3|4\.\s*4|\s)+/gi, ' ')
-        .replace(/Choose the correct answer from the options given below\s*:/gi, 'Choose the correct answer from the options given below:')
-        .replace(/^\s*\|\s*|\s*\|\s*$/gm, ' ')
-        .replace(/\s*\|\s*/g, ' ');
+    function parseExamText(inputText) {
+      const clean = sanitizeExtractedExamText(inputText);
+      if (!clean) return [];
 
-      const lines = text
-        .split('\n')
-        .map((l) => l.replace(/\s+/g, ' ').trim())
-        .filter((l) => {
-          if (!l) return false;
-          if (/^(Application No|Candidate Name|Roll No|Test Date|Test Time|Subject|NTA CUET UG|Section:|Title:|Duration:|Marking:)/i.test(l)) {
-            return false;
-          }
-          if (/^(1\.\s*1|2\.\s*2|3\.\s*3|4\.\s*4)$/.test(l)) return false;
-          if (/^\d{7,}$/.test(l)) return false;
-          return true;
-        });
-
-      return lines.join('\n').trim();
-    }
-
-    /**
-     * Extracts text across all PDF pages using PDF.js and sanitizes scan noise
-     */
-    async function extractPdfText(file, onProgress) {
-      if (!window.pdfjsLib || typeof window.pdfjsLib.getDocument !== 'function') {
-        throw new Error('PDF.js library did not load.');
-      }
-      const arrayBuffer = await file.arrayBuffer();
-      const doc = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-      const pageChunks = [];
-
-      for (let p = 1; p <= doc.numPages; p++) {
-        if (typeof onProgress === 'function') onProgress(p, doc.numPages);
-        const page = await doc.getPage(p);
-        const content = await page.getTextContent();
-        const pageStr = content.items
-          .map((item) => ('str' in item ? item.str : ''))
-          .join(' ')
-          .replace(/\s+/g, ' ')
-          .trim();
-        if (pageStr) {
-          pageChunks.push(`[Page ${p}]\n${pageStr}`);
-        }
-      }
-
-      return sanitizeExtractedExamText(pageChunks.join('\n\n'));
-    }
-
-    /**
-     * Parses bilingual English/Hindi and numbered/lettered MCQ blocks into structured questions
-     */
-    function parseExamText(rawText) {
-      const cleaned = sanitizeExtractedExamText(rawText);
-      if (!cleaned) return [];
-
-      const qStartRegex = /^(?:Q\.?\s*\d+[\).\s:-]*|\d+[\).\s]+|प्रश्न\s*\d+[\).\s:-]*)/i;
-      const optRegex = /^(?:(?:\(?([A-Da-d1-4])\)?[.)\s-]+)|(?:(?:\(?([कखगघ])\)?[.)\s-]+)))\s*(.+)$/;
-      const ansRegex = /^(?:Ans(?:wer)?|उत्तर|Correct\s*Option)\s*[:=-]?\s*(.+)$/i;
-      const expRegex = /^(?:Exp(?:lanation)?|व्याख्या|Solution)\s*[:=-]?\s*(.+)$/i;
-
-      const blocks = [];
+      const lines = clean.split('\n').map((l) => l.trim()).filter(Boolean);
+      const questions = [];
       let current = null;
 
-      for (const line of cleaned.split('\n')) {
-        if (qStartRegex.test(line)) {
-          if (current && current.text) blocks.push(current);
-          const qBody = line.replace(qStartRegex, '').trim();
+      const qStartRegex = /^(?:Q\.?\s*\d+|Question\s*\d+|प्रश्न\s*\d+)\s*[:.)-]?\s*(.*)$/i;
+      const optRegex = /^(?:([1-4])|([A-Da-d])|([क-घ]))\s*[.):-]\s*(.+)$/;
+      const ansRegex = /^(?:Ans(?:wer)?|Correct(?:\s*Option)?|उत्तर)\s*[:.-]?\s*(.+)$/i;
+
+      const pushCurrent = () => {
+        if (!current) return;
+        const text = current.text.trim();
+        const opts = current.options.map((o) => o.trim()).filter(Boolean);
+        if (text && opts.length >= 2) {
+          while (opts.length < 4) opts.push(`Option ${opts.length + 1}`);
+          questions.push({
+            id: uid('q'),
+            text,
+            options: opts.slice(0, 4),
+            correctIndex: Math.min(3, Math.max(0, current.correctIndex ?? 0)),
+            explanation: current.explanation ? current.explanation.trim() : '',
+          });
+        }
+      };
+
+      for (const line of lines) {
+        const qMatch = line.match(qStartRegex);
+        if (qMatch) {
+          pushCurrent();
           current = {
-            text: qBody,
-            options: [],
+            text: qMatch[1] || '',
+            options: ['', '', '', ''],
             correctIndex: 0,
             explanation: '',
-            hasExplicitAns: false,
           };
           continue;
         }
 
-        if (!current) continue;
-
         const ansMatch = line.match(ansRegex);
-        if (ansMatch) {
+        if (ansMatch && current) {
           const rawAns = ansMatch[1].trim();
-          const idx = mapAnswerToIndex(rawAns, current.options);
-          if (idx !== null) {
-            current.correctIndex = idx;
-            current.hasExplicitAns = true;
-          }
-          continue;
-        }
-
-        const expMatch = line.match(expRegex);
-        if (expMatch) {
-          current.explanation = (current.explanation ? `${current.explanation} ` : '') + expMatch[1].trim();
+          const tokenMatch = rawAns.match(/([1-4A-Da-dक-घ])/);
+          const idx = normalizeOptionToken(tokenMatch ? tokenMatch[1] : rawAns);
+          if (idx !== null) current.correctIndex = idx;
           continue;
         }
 
         const optMatch = line.match(optRegex);
-        if (optMatch && current.options.length < 4) {
-          let optText = optMatch[3].trim();
-          const starred = /\*\s*$/.test(optText) || /^\*\s*/.test(optText);
-          optText = optText.replace(/^\*\s*|\s*\*$/g, '').trim();
-          if (starred && !current.hasExplicitAns) {
-            current.correctIndex = current.options.length;
-            current.hasExplicitAns = true;
+        if (optMatch && current) {
+          const rawKey = optMatch[1] || optMatch[2] || optMatch[3];
+          const optText = optMatch[4].trim();
+          const idx = normalizeOptionToken(rawKey);
+          if (idx !== null) {
+            current.options[idx] = optText;
+            continue;
           }
-          current.options.push(optText);
-          continue;
         }
 
-        if (current.options.length === 0) {
-          current.text = `${current.text} ${line}`.trim();
-        } else {
-          const lastIdx = current.options.length - 1;
-          current.options[lastIdx] = `${current.options[lastIdx]} ${line}`.trim();
-        }
-      }
-
-      if (current && current.text) blocks.push(current);
-
-      return blocks
-        .filter((b) => b.text.length > 0)
-        .map((b) => {
-          const opts = [...b.options];
-          while (opts.length < 4) {
-            opts.push(`Option ${opts.length + 1}`);
-          }
-          return {
-            id: uid('q'),
-            text: b.text,
-            options: opts.slice(0, 4),
-            correctIndex: Math.min(3, Math.max(0, b.correctIndex ?? 0)),
-            explanation: b.explanation || '',
+        if (!current) {
+          current = {
+            text: line,
+            options: ['', '', '', ''],
+            correctIndex: 0,
+            explanation: '',
           };
-        });
-    }
-
-    function mapAnswerToIndex(rawAns, options) {
-      const normalized = rawAns.replace(/[().]/g, '').trim().toLowerCase();
-      if (/^[1]$/.test(normalized) || normalized === 'a' || normalized === 'क') return 0;
-      if (/^[2]$/.test(normalized) || normalized === 'b' || normalized === 'ख') return 1;
-      if (/^[3]$/.test(normalized) || normalized === 'c' || normalized === 'ग') return 2;
-      if (/^[4]$/.test(normalized) || normalized === 'd' || normalized === 'घ') return 3;
-
-      const optMatchIdx = (options || []).findIndex((o) => o.trim().toLowerCase() === normalized);
-      return optMatchIdx >= 0 ? optMatchIdx : null;
-    }
-
-    /**
-     * Handles importing both .txt and .pdf files, cleans noise, parses bilingual & numbered/lettered MCQs,
-     * and loads them immediately into the creator draft and question editor.
-     */
-    async function handleImportedQuizFile(file) {
-      if (!file || !creatorDraft) return;
-      syncCreatorFormToDraft();
-      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
-      const statusEl = document.getElementById('file-import-status');
-      if (statusEl) {
-        statusEl.textContent = isPdf ? `Extracting PDF "${file.name}"...` : `Reading TXT "${file.name}"...`;
+        } else {
+          const hasAnyOption = current.options.some((o) => o.trim().length > 0);
+          if (!hasAnyOption) {
+            current.text = `${current.text} ${line}`.trim();
+          } else {
+            const lastFilled = [...current.options].reverse().findIndex((o) => o.trim().length > 0);
+            if (lastFilled !== -1) {
+              const targetIdx = current.options.length - 1 - lastFilled;
+              current.options[targetIdx] = `${current.options[targetIdx]} ${line}`.trim();
+            }
+          }
+        }
       }
+
+      pushCurrent();
+      return questions;
+    }
+
+    async function extractTextFromPdfFile(file) {
+      if (!window.pdfjsLib) {
+        throw new Error('PDF parser library (PDF.js) is unavailable.');
+      }
+      const buffer = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+      let combined = '';
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        const pageStr = content.items.map((item) => item.str || '').join(' ');
+        combined += `\n[Page ${p}]\n${pageStr}\n`;
+      }
+      return sanitizeExtractedExamText(combined);
+    }
+
+    async function handleImportedQuizFile(file) {
+      if (!file) return;
+      const statusEl = document.getElementById('file-import-status');
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
 
       try {
-        let extracted = '';
-        if (isPdf) {
-          extracted = await extractPdfText(file, (p, n) => {
-            const st = document.getElementById('file-import-status');
-            if (st) st.textContent = `Reading PDF page ${p} of ${n}...`;
-          });
-        } else {
-          extracted = sanitizeExtractedExamText(await file.text());
+        if (statusEl) statusEl.textContent = `Reading ${file.name}...`;
+        syncCreatorFormToDraft();
+
+        const rawContent = isPdf ? await extractTextFromPdfFile(file) : sanitizeExtractedExamText(await file.text());
+        if (!rawContent.trim()) {
+          throw new Error('No readable text found in the uploaded file.');
         }
 
-        const titleMatch = extracted.match(/^Title:\s*(.+)$/im);
-        const autoTitle = (titleMatch ? titleMatch[1].trim() : file.name.replace(/\.(txt|pdf)$/i, '')).trim();
-        if (!creatorDraft.title.trim() && autoTitle) {
-          creatorDraft.title = autoTitle;
+        creatorDraft.rawText = rawContent;
+        if (!creatorDraft.title || creatorDraft.title === 'New CUET UG Mock Test') {
+          creatorDraft.title = file.name.replace(/\.(txt|pdf)$/i, '').replace(/[_-]+/g, ' ').trim();
         }
 
-        const parsed = parseExamText(extracted);
-        creatorDraft.rawText =
-          parsed.length > 0 ? buildCanonicalQuizText({ title: creatorDraft.title || autoTitle, questions: parsed }) : extracted;
+        const parsed = parseExamText(rawContent);
         if (parsed.length > 0) {
           creatorDraft.questions = parsed;
         }
 
         render();
-        const afterEl = document.getElementById('file-import-status');
-        if (afterEl) {
-          afterEl.textContent = `Loaded "${file.name}" — ${parsed.length} question(s) ready in editor.`;
-        }
         showToast(
           parsed.length > 0
-            ? `Loaded ${parsed.length} question(s) from ${file.name}`
-            : `Loaded cleaned text from ${file.name}; click Parse & Replace to review`,
+            ? `Imported "${file.name}" and auto-parsed ${parsed.length} question(s).`
+            : `Loaded "${file.name}" text. Click "Parse & Replace Questions" to review.`,
           parsed.length > 0 ? 'success' : 'info'
         );
       } catch (err) {
-        const errEl = document.getElementById('file-import-status');
-        if (errEl) errEl.textContent = `Error: ${err.message}`;
-        showToast(`Could not read ${file.name}`, 'error');
+        console.error(err);
+        if (statusEl) statusEl.textContent = `Import error: ${err.message || 'Unable to read file.'}`;
+        showToast(err.message || 'Failed to import file.', 'error');
       }
     }
 
-    function downloadBlob(blob, filename) {
+    function buildFormattedQuizText() {
+      syncCreatorFormToDraft();
+      const d = creatorDraft;
+      if (d && Array.isArray(d.questions) && d.questions.some((q) => (q.text || '').trim())) {
+        return d.questions
+          .filter((q) => (q.text || '').trim())
+          .map((q, idx) => {
+            const opts = (q.options || []).map((o, i) => `${i + 1}. ${o || `Option ${i + 1}`}`).join('\n');
+            return `Q${idx + 1}. ${q.text.trim()}\n${opts}\nAns: ${(q.correctIndex ?? 0) + 1}`;
+          })
+          .join('\n\n');
+      }
+      return (d?.rawText || '').trim();
+    }
+
+    function exportGeneratedQuizTxt() {
+      const content = buildFormattedQuizText();
+      if (!content) return showToast('Nothing to export yet.', 'error');
+      const titleSlug = (creatorDraft?.title || 'cuet_ug_mock')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_|_$/g, '');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = filename;
+      a.download = `${titleSlug || 'cuet_ug_mock'}.txt`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function exportGeneratedQuizTxt() {
-      syncCreatorFormToDraft();
-      if (!creatorDraft) return;
-      const title = (creatorDraft.title || 'CUET_UG_Mock_Test').trim();
-      const content = buildCanonicalQuizText({ title, questions: creatorDraft.questions });
-      downloadBlob(new Blob([content], { type: 'text/plain;charset=utf-8' }), `${title.replace(/[^a-zA-Z0-9_-]+/g, '_')}.txt`);
-      showToast('Exported clean .TXT file.', 'success');
+      showToast('Exported clean .TXT quiz file.', 'success');
     }
 
     function exportGeneratedQuizPdf() {
-      syncCreatorFormToDraft();
-      if (!creatorDraft) return;
-      const title = (creatorDraft.title || 'CUET_UG_Mock_Test').trim();
-      const text = buildCanonicalQuizText({ title, questions: creatorDraft.questions });
+      const content = buildFormattedQuizText();
+      if (!content) return showToast('Nothing to export yet.', 'error');
       const win = window.open('', '_blank');
       if (!win) {
-        return showToast('Allow popups or use Export .TXT to save your quiz.', 'info');
+        showToast('Pop-up blocked. Allow pop-ups to print/save as PDF.', 'error');
+        return;
       }
       win.document.write(`
         <!DOCTYPE html>
         <html>
         <head>
           <meta charset="UTF-8" />
-          <title>${escapeHtml(title)}</title>
+          <title>${escapeHtml(creatorDraft?.title || 'CUET UG Mock Test')}</title>
           <style>
-            body { font-family: Arial, sans-serif; padding: 28px; color: #111827; line-height: 1.5; }
-            h1 { font-size: 20px; margin-bottom: 14px; }
-            pre { white-space: pre-wrap; font-family: Arial, sans-serif; font-size: 13px; }
+            body { font-family: Arial, sans-serif; padding: 24px; line-height: 1.5; color: #111; }
+            pre { white-space: pre-wrap; font-family: Consolas, monospace; font-size: 13px; }
           </style>
         </head>
         <body>
-          <h1>${escapeHtml(title)}</h1>
-          <pre>${escapeHtml(text)}</pre>
-          <script>window.onload = function() { window.print(); };<\/script>
+          <h2>${escapeHtml(creatorDraft?.title || 'CUET UG Mock Test')}</h2>
+          <pre>${escapeHtml(content)}</pre>
+          <script>window.onload = () => { window.print(); };<\/script>
         </body>
         </html>
       `);
       win.document.close();
+      showToast('Opened printable view — choose "Save as PDF".', 'info');
     }
 
-    /**
-     * Folder & hierarchy management actions
-     */
-    function addFolder(category, name) {
-      const trimmed = (name || '').trim();
-      if (!trimmed) return showToast('Enter a folder name.', 'error');
-      const newId = uid('fld');
-      state.folders[category].push({ id: newId, name: trimmed });
-      state.activeFolderId[category] = newId;
-      saveState();
-      render();
-      showToast(`Folder "${trimmed}" created.`, 'success');
-    }
-
-    function renameFolder(category, folderId, newName) {
-      const trimmed = (newName || '').trim();
-      if (!trimmed) return showToast('Enter a valid folder name.', 'error');
-      const f = state.folders[category].find((x) => x.id === folderId);
-      if (f) f.name = trimmed;
-      saveState();
-      render();
-      showToast('Folder renamed.', 'success');
-    }
-
-    function deleteFolder(category, folderId) {
-      const list = state.folders[category];
-      if (list.length <= 1) {
-        return showToast('At least one folder must remain in this section.', 'error');
+    function findTestContainer(testId) {
+      const directIdx = state.tests.findIndex((t) => t.id === testId);
+      if (directIdx !== -1) {
+        return { kind: 'tests', list: state.tests, index: directIdx, test: state.tests[directIdx] };
       }
-      state.folders[category] = list.filter((f) => f.id !== folderId);
-      const fallback = state.folders[category][0].id;
-      if (state.activeFolderId[category] === folderId) {
-        state.activeFolderId[category] = fallback;
-      }
-      state.tests.forEach((t) => {
-        if (t.category === category && t.folderId === folderId) {
-          t.folderId = fallback;
+
+      for (const subj of state.impSubjects || []) {
+        for (const chp of subj.chapters || []) {
+          const idx = (chp.tests || []).findIndex((t) => t.id === testId);
+          if (idx !== -1) {
+            return { kind: 'imp', subject: subj, chapter: chp, list: chp.tests, index: idx, test: chp.tests[idx] };
+          }
         }
-      });
-      saveState();
-      render();
-      showToast('Folder removed; its tests moved to default folder.', 'info');
-    }
-
-    function addImpSubject(name) {
-      const trimmed = (name || '').trim();
-      if (!trimmed) return showToast('Enter subject name.', 'error');
-      const chpId = uid('chp');
-      const subId = uid('sub');
-      state.impSubjects.push({
-        id: subId,
-        name: trimmed,
-        chapters: [{ id: chpId, name: 'Chapter 1 — Overview', tests: [] }],
-      });
-      state.impSelection = { subjectId: subId, chapterId: chpId };
-      saveState();
-      render();
-      showToast(`Subject "${trimmed}" added.`, 'success');
-    }
-
-    function addImpChapter(subjectId, name) {
-      const trimmed = (name || '').trim();
-      if (!trimmed) return showToast('Enter chapter name.', 'error');
-      const subj = state.impSubjects.find((s) => s.id === subjectId);
-      if (!subj) return;
-      const chpId = uid('chp');
-      subj.chapters.push({ id: chpId, name: trimmed, tests: [] });
-      state.impSelection = { subjectId, chapterId: chpId };
-      saveState();
-      render();
-      showToast(`Chapter "${trimmed}" added.`, 'success');
-    }
-
-    function addMindMapFolder(subjectCode, name) {
-      const trimmed = (name || '').trim();
-      if (!trimmed) return showToast('Enter folder name.', 'error');
-      const id = uid('mmf');
-      state.mindMapFolders[subjectCode].push({ id, name: trimmed });
-      state.activeMindMapFolderId[subjectCode] = id;
-      saveState();
-      render();
-      showToast(`Mind Map folder "${trimmed}" added.`, 'success');
-    }
-
-    async function uploadMindMapFile(subjectCode, folderId, title, file) {
-      if (!file) return showToast('Select a PDF or Image file.', 'error');
-      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
-      const isImg = file.type.startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(file.name);
-      if (!isPdf && !isImg) {
-        return showToast('Only PDF or Image files (PNG, JPG, WEBP) are supported.', 'error');
       }
-      const id = uid('mm');
-      const cleanTitle = (title || '').trim() || file.name.replace(/\.[^/.]+$/, '');
-      await saveMindMapBlob(id, {
-        name: file.name,
-        mimeType: file.type || (isPdf ? 'application/pdf' : 'image/png'),
-        buffer: await file.arrayBuffer(),
-      });
-      state.mindMaps.push({
-        id,
-        subjectCode,
-        folderId,
-        title: cleanTitle,
-        fileName: file.name,
-        fileType: isPdf ? 'pdf' : 'image',
-        sizeBytes: file.size || 0,
-        createdAt: Date.now(),
-      });
-      saveState();
-      render();
-      showToast(`Mind Map "${cleanTitle}" uploaded.`, 'success');
+
+      for (const code of ['P', 'C', 'B', 'M']) {
+        const list = state.repeatedTests[code] || [];
+        const idx = list.findIndex((t) => t.id === testId);
+        if (idx !== -1) {
+          return { kind: 'repeated', subjectCode: code, list, index: idx, test: list[idx] };
+        }
+      }
+
+      return null;
     }
 
-    async function openMindMapViewer(mindMapId) {
-      const mm = state.mindMaps.find((m) => m.id === mindMapId);
-      if (!mm) return;
-      if (state.viewerObjectUrl) {
-        URL.revokeObjectURL(state.viewerObjectUrl);
-        state.viewerObjectUrl = null;
-      }
-      const rec = await getMindMapBlob(mindMapId);
-      if (!rec || !rec.buffer) {
-        return showToast('File data not found in browser storage.', 'error');
-      }
-      const blob = new Blob([rec.buffer], { type: rec.mimeType || (mm.fileType === 'pdf' ? 'application/pdf' : 'image/png') });
-      state.viewerObjectUrl = URL.createObjectURL(blob);
-      state.viewerMindMapId = mindMapId;
-      mindMapZoom = 1;
-      render();
-    }
-
-    async function deleteMindMap(mindMapId) {
-      if (state.viewerMindMapId === mindMapId) {
-        if (state.viewerObjectUrl) URL.revokeObjectURL(state.viewerObjectUrl);
-        state.viewerObjectUrl = null;
-        state.viewerMindMapId = null;
-      }
-      state.mindMaps = state.mindMaps.filter((m) => m.id !== mindMapId);
-      await deleteMindMapBlob(mindMapId);
-      saveState();
-      render();
-      showToast('Mind Map deleted.', 'info');
-    }
-
-    /**
-     * Opens Creator / Editor for adding or editing a test in any CUET UG section
-     */
-    function startCreator(options = {}) {
-      const existing = options.testId ? findTestById(options.testId) : null;
-      const defaultCategory = existing?.category || options.category || 'mock';
-      const defaultFolderId =
-        existing?.folderId ||
-        options.folderId ||
-        state.activeFolderId[defaultCategory] ||
-        state.folders[defaultCategory]?.[0]?.id ||
-        '';
-      const defaultSubjectId =
-        existing?.subjectId || options.subjectId || state.impSelection.subjectId || state.impSubjects[0]?.id || '';
-      const subjObj = state.impSubjects.find((s) => s.id === defaultSubjectId) || state.impSubjects[0];
-      const defaultChapterId =
-        existing?.chapterId ||
-        options.chapterId ||
-        (state.impSelection.subjectId === subjObj?.id ? state.impSelection.chapterId : '') ||
-        subjObj?.chapters?.[0]?.id ||
-        '';
-      const defaultRepeatedSubject =
-        existing?.subjectCode || options.subjectCode || state.repeatedSubject || 'P';
-
-      creatorDraft = {
-        editingTestId: existing ? existing.id : null,
-        category: defaultCategory,
-        folderId: defaultFolderId,
-        subjectId: subjObj?.id || '',
-        chapterId: defaultChapterId,
-        subjectCode: defaultRepeatedSubject,
-        title: existing ? existing.title : '',
-        durationMinutes: existing ? existing.durationMinutes : 30,
-        marksCorrect: existing ? existing.marksCorrect : 4,
-        marksWrong: existing ? existing.marksWrong : -1,
-        rawText: existing ? buildCanonicalQuizText(existing) : '',
-        questions: existing
-          ? existing.questions.map((q) => ({
+    function startCreator(opts = {}) {
+      if (opts.testId) {
+        const found = findTestContainer(opts.testId);
+        if (found && found.test) {
+          const t = found.test;
+          creatorDraft = {
+            editingTestId: t.id,
+            title: t.title,
+            category: t.category || (found.kind === 'imp' ? 'imp' : found.kind === 'repeated' ? 'repeated' : 'mock'),
+            folderId: t.folderId || state.folders.mock[0]?.id || '',
+            subjectId: t.subjectId || found.subject?.id || state.impSubjects[0]?.id || '',
+            chapterId: t.chapterId || found.chapter?.id || state.impSubjects[0]?.chapters?.[0]?.id || '',
+            subjectCode: t.subjectCode || found.subjectCode || 'B',
+            durationMinutes: t.durationMinutes || 30,
+            marksCorrect: t.marksCorrect ?? 4,
+            marksWrong: t.marksWrong ?? -1,
+            rawText: (t.questions || [])
+              .map((q, i) => `Q${i + 1}. ${q.text}\n${q.options.map((o, oi) => `${oi + 1}. ${o}`).join('\n')}\nAns: ${(q.correctIndex ?? 0) + 1}`)
+              .join('\n\n'),
+            questions: (t.questions || []).map((q) => ({
               id: q.id || uid('q'),
-              text: q.text,
-              options: [...q.options],
+              text: q.text || '',
+              options: [...(q.options || ['', '', '', '']).slice(0, 4)],
               correctIndex: q.correctIndex ?? 0,
               explanation: q.explanation || '',
-            }))
-          : [
-              {
-                id: uid('q'),
-                text: '',
-                options: ['', '', '', ''],
-                correctIndex: 0,
-                explanation: '',
-              },
-            ],
-      };
+            })),
+          };
+          navigateTo('creator');
+          return;
+        }
+      }
 
-      state.view = 'creator';
-      render();
+      const category = opts.category || 'mock';
+      const defaultFolder =
+        opts.folderId ||
+        state.activeFolderId[category] ||
+        (state.folders[category] && state.folders[category][0]?.id) ||
+        '';
+      const defaultSubj =
+        state.impSubjects.find((s) => s.id === opts.subjectId) ||
+        state.impSubjects.find((s) => s.id === state.impSelection.subjectId) ||
+        state.impSubjects[0];
+      const defaultChp =
+        defaultSubj?.chapters?.find((c) => c.id === opts.chapterId) ||
+        defaultSubj?.chapters?.find((c) => c.id === state.impSelection.chapterId) ||
+        defaultSubj?.chapters?.[0];
+
+      creatorDraft = {
+        editingTestId: null,
+        title: 'New CUET UG Mock Test',
+        category,
+        folderId: defaultFolder,
+        subjectId: defaultSubj?.id || '',
+        chapterId: defaultChp?.id || '',
+        subjectCode: opts.subjectCode || state.repeatedSubject || 'B',
+        durationMinutes: 30,
+        marksCorrect: 4,
+        marksWrong: -1,
+        rawText: '',
+        questions: [
+          {
+            id: uid('q'),
+            text: '',
+            options: ['', '', '', ''],
+            correctIndex: 0,
+            explanation: '',
+          },
+        ],
+      };
+      navigateTo('creator');
     }
 
-    /**
-     * Syncs current creator form DOM values into creatorDraft
-     */
     function syncCreatorFormToDraft() {
       if (!creatorDraft) return;
       const titleEl = document.getElementById('creator-title');
       const catEl = document.getElementById('creator-category');
-      const fldEl = document.getElementById('creator-folder');
+      const folderEl = document.getElementById('creator-folder');
       const subEl = document.getElementById('creator-imp-subject');
       const chpEl = document.getElementById('creator-imp-chapter');
       const repEl = document.getElementById('creator-repeated-subject');
@@ -969,36 +853,31 @@
 
       if (titleEl) creatorDraft.title = titleEl.value;
       if (catEl) creatorDraft.category = catEl.value;
-      if (fldEl) creatorDraft.folderId = fldEl.value;
+      if (folderEl) creatorDraft.folderId = folderEl.value;
       if (subEl) {
         creatorDraft.subjectId = subEl.value;
-        const sObj = state.impSubjects.find((s) => s.id === creatorDraft.subjectId);
-        if (sObj && !sObj.chapters.some((c) => c.id === creatorDraft.chapterId)) {
-          creatorDraft.chapterId = sObj.chapters[0]?.id || '';
+        const matchedSubj = state.impSubjects.find((s) => s.id === subEl.value);
+        if (matchedSubj && !matchedSubj.chapters.some((c) => c.id === creatorDraft.chapterId)) {
+          creatorDraft.chapterId = matchedSubj.chapters[0]?.id || '';
         }
       }
       if (chpEl) creatorDraft.chapterId = chpEl.value;
       if (repEl) creatorDraft.subjectCode = repEl.value;
       if (durEl) creatorDraft.durationMinutes = Math.max(1, parseInt(durEl.value, 10) || 30);
-      if (rawEl) creatorDraft.rawText = rawEl.value;
-
       if (markEl) {
-        if (markEl.value === '1_0') {
-          creatorDraft.marksCorrect = 1;
-          creatorDraft.marksWrong = 0;
-        } else {
-          creatorDraft.marksCorrect = 4;
-          creatorDraft.marksWrong = -1;
-        }
+        const [mc, mw] = markEl.value.split('_').map(Number);
+        if (!Number.isNaN(mc)) creatorDraft.marksCorrect = mc;
+        if (!Number.isNaN(mw)) creatorDraft.marksWrong = mw;
       }
+      if (rawEl) creatorDraft.rawText = rawEl.value;
 
       creatorDraft.questions.forEach((q, idx) => {
         const qTextEl = document.getElementById(`q-text-${idx}`);
-        const qExpEl = document.getElementById(`q-exp-${idx}`);
         const qCorrEl = document.getElementById(`q-correct-${idx}`);
+        const qExpEl = document.getElementById(`q-exp-${idx}`);
         if (qTextEl) q.text = qTextEl.value;
-        if (qExpEl) q.explanation = qExpEl.value;
         if (qCorrEl) q.correctIndex = parseInt(qCorrEl.value, 10) || 0;
+        if (qExpEl) q.explanation = qExpEl.value;
         for (let o = 0; o < 4; o++) {
           const optEl = document.getElementById(`q-opt-${idx}-${o}`);
           if (optEl) q.options[o] = optEl.value;
@@ -1006,177 +885,293 @@
       });
     }
 
-    /**
-     * Saves creatorDraft into the chosen CUET UG section (mock, pyq, imp, repeated)
-     */
     function saveCreatorDraft() {
-      syncCreatorFormToDraft();
       if (!creatorDraft) return;
+      syncCreatorFormToDraft();
 
-      const cleanTitle = (creatorDraft.title || '').trim();
-      if (!cleanTitle) {
-        return showToast('Please enter a Mock Test title.', 'error');
-      }
-
-      const validQuestions = creatorDraft.questions
+      const title = (creatorDraft.title || '').trim() || 'Untitled CUET UG Mock';
+      const validQuestions = (creatorDraft.questions || [])
         .map((q) => ({
           id: q.id || uid('q'),
           text: (q.text || '').trim(),
-          options: (q.options || []).map((o, idx) => (o || '').trim() || `Option ${idx + 1}`).slice(0, 4),
-          correctIndex: Math.min(3, Math.max(0, parseInt(q.correctIndex, 10) || 0)),
+          options: (q.options || ['', '', '', '']).slice(0, 4).map((o, idx) => (o || '').trim() || `Option ${idx + 1}`),
+          correctIndex: Math.min(3, Math.max(0, Number(q.correctIndex) || 0)),
           explanation: (q.explanation || '').trim(),
         }))
         .filter((q) => q.text.length > 0);
 
       if (validQuestions.length === 0) {
-        return showToast('Add at least one question with text before saving.', 'error');
+        showToast('Please add at least one question before saving.', 'error');
+        return;
+      }
+
+      if (creatorDraft.editingTestId) {
+        const existing = findTestContainer(creatorDraft.editingTestId);
+        if (existing) {
+          existing.list.splice(existing.index, 1);
+        }
       }
 
       const testObj = {
         id: creatorDraft.editingTestId || uid('tst'),
         category: creatorDraft.category,
-        title: cleanTitle,
+        title,
         durationMinutes: creatorDraft.durationMinutes || 30,
         marksCorrect: creatorDraft.marksCorrect ?? 4,
         marksWrong: creatorDraft.marksWrong ?? -1,
         questions: validQuestions,
       };
 
-      state.tests = state.tests.filter((t) => t.id !== testObj.id);
-      state.impSubjects.forEach((s) =>
-        s.chapters.forEach((c) => {
-          c.tests = (c.tests || []).filter((t) => t.id !== testObj.id);
-        })
-      );
-      ['P', 'C', 'B', 'M'].forEach((code) => {
-        state.repeatedTests[code] = (state.repeatedTests[code] || []).filter((t) => t.id !== testObj.id);
-      });
-
-      if (testObj.category === 'mock' || testObj.category === 'pyq') {
-        const folderId =
-          creatorDraft.folderId ||
-          state.activeFolderId[testObj.category] ||
-          state.folders[testObj.category][0]?.id;
+      let returnView = creatorDraft.category;
+      if (creatorDraft.category === 'mock' || creatorDraft.category === 'pyq') {
+        const folderId = creatorDraft.folderId || state.folders[creatorDraft.category]?.[0]?.id;
         testObj.folderId = folderId;
-        state.activeFolderId[testObj.category] = folderId;
+        state.activeFolderId[creatorDraft.category] = folderId;
         state.tests.unshift(testObj);
-        state.view = testObj.category;
-      } else if (testObj.category === 'imp') {
+      } else if (creatorDraft.category === 'imp') {
         const subj = state.impSubjects.find((s) => s.id === creatorDraft.subjectId) || state.impSubjects[0];
-        const chp = subj?.chapters.find((c) => c.id === creatorDraft.chapterId) || subj?.chapters[0];
+        const chp = subj?.chapters?.find((c) => c.id === creatorDraft.chapterId) || subj?.chapters?.[0];
         if (!subj || !chp) {
-          return showToast('Create an Imp Subject and Chapter first.', 'error');
+          showToast('Please create a Subject and Chapter in Imp first.', 'error');
+          return;
         }
         testObj.subjectId = subj.id;
         testObj.chapterId = chp.id;
-        state.impSelection = { subjectId: subj.id, chapterId: chp.id };
         chp.tests.unshift(testObj);
-        state.view = 'imp';
-      } else if (testObj.category === 'repeated') {
-        const code = ['P', 'C', 'B', 'M'].includes(creatorDraft.subjectCode) ? creatorDraft.subjectCode : 'P';
+        state.impSelection = { subjectId: subj.id, chapterId: chp.id };
+        returnView = 'imp';
+      } else if (creatorDraft.category === 'repeated') {
+        const code = ['P', 'C', 'B', 'M'].includes(creatorDraft.subjectCode) ? creatorDraft.subjectCode : 'B';
         testObj.subjectCode = code;
-        state.repeatedSubject = code;
         state.repeatedTests[code].unshift(testObj);
-        state.view = 'repeated';
+        state.repeatedSubject = code;
+        returnView = 'repeated';
       }
 
       creatorDraft = null;
       saveState();
-      render();
-      showToast(`Saved "${cleanTitle}" (${validQuestions.length} Qs).`, 'success');
+      showToast(`Saved "${title}" (${validQuestions.length} Qs).`, 'success');
+      navigateTo(returnView);
     }
 
     function deleteTestById(testId) {
-      state.tests = state.tests.filter((t) => t.id !== testId);
-      state.impSubjects.forEach((s) =>
-        s.chapters.forEach((c) => {
-          c.tests = (c.tests || []).filter((t) => t.id !== testId);
-        })
-      );
-      ['P', 'C', 'B', 'M'].forEach((code) => {
-        state.repeatedTests[code] = (state.repeatedTests[code] || []).filter((t) => t.id !== testId);
-      });
+      const found = findTestContainer(testId);
+      if (!found) return;
+      found.list.splice(found.index, 1);
       saveState();
       render();
       showToast('Mock test deleted.', 'info');
     }
 
-    /**
-     * Starts an active exam session with preferred orientation (defaults to landscape for Mock Test)
-     */
-    function startExam(testId, preferredOrientation) {
-      const test = findTestById(testId);
-      if (!test || !test.questions || test.questions.length === 0) {
-        return showToast('This test has no questions yet.', 'error');
-      }
-
-      const orientation =
-        preferredOrientation ||
-        (test.category === 'mock' ? 'landscape' : state.testOrientation || 'landscape');
-      state.testOrientation = orientation;
-
-      const totalSeconds = Math.max(60, (test.durationMinutes || 30) * 60);
-      const qCount = test.questions.length;
-
-      state.examSession = {
-        testId: test.id,
-        title: test.title,
-        locationLabel: test.locationLabel || '',
-        orientation,
-        marksCorrect: test.marksCorrect ?? 4,
-        marksWrong: test.marksWrong ?? -1,
-        questions: test.questions,
-        currentIndex: 0,
-        answers: Array(qCount).fill(null),
-        reviewFlags: Array(qCount).fill(false),
-        visited: Array(qCount).fill(false).map((_, idx) => idx === 0),
-        remainingSeconds: totalSeconds,
-        totalSeconds,
-        startedAt: Date.now(),
-      };
-
-      state.view = 'exam';
+    function addFolder(category, name) {
+      const clean = (name || '').trim();
+      if (!clean) return showToast('Folder name cannot be empty.', 'error');
+      const id = uid('fld');
+      state.folders[category].push({ id, name: clean });
+      state.activeFolderId[category] = id;
       saveState();
       render();
-      startExamTimer();
+      showToast(`Created folder "${clean}".`, 'success');
     }
 
-    function startExamTimer() {
-      if (timerIntervalId) {
-        clearInterval(timerIntervalId);
-        timerIntervalId = null;
+    function renameFolder(category, folderId, name) {
+      const clean = (name || '').trim();
+      if (!clean) return showToast('Folder name cannot be empty.', 'error');
+      const f = state.folders[category].find((x) => x.id === folderId);
+      if (f) {
+        f.name = clean;
+        saveState();
+        render();
+        showToast('Folder renamed.', 'success');
       }
-      timerIntervalId = setInterval(() => {
-        if (state.view !== 'exam' || !state.examSession) {
-          clearInterval(timerIntervalId);
-          timerIntervalId = null;
+    }
+
+    function deleteFolder(category, folderId) {
+      if (state.folders[category].length <= 1) {
+        return showToast('At least one folder must remain.', 'error');
+      }
+      state.folders[category] = state.folders[category].filter((x) => x.id !== folderId);
+      state.tests = state.tests.filter((t) => !(t.category === category && t.folderId === folderId));
+      if (state.activeFolderId[category] === folderId) {
+        state.activeFolderId[category] = state.folders[category][0]?.id || '';
+      }
+      saveState();
+      render();
+      showToast('Folder removed.', 'info');
+    }
+
+    function addImpSubject(name) {
+      const clean = (name || '').trim();
+      if (!clean) return showToast('Subject name cannot be empty.', 'error');
+      const subId = uid('sub');
+      const chpId = uid('chp');
+      state.impSubjects.push({
+        id: subId,
+        name: clean,
+        chapters: [{ id: chpId, name: `${clean} — Chapter 1`, tests: [] }],
+      });
+      state.impSelection = { subjectId: subId, chapterId: chpId };
+      saveState();
+      render();
+      showToast(`Added subject "${clean}".`, 'success');
+    }
+
+    function addImpChapter(subjectId, name) {
+      const clean = (name || '').trim();
+      if (!clean) return showToast('Chapter name cannot be empty.', 'error');
+      const subj = state.impSubjects.find((s) => s.id === subjectId);
+      if (!subj) return;
+      const chpId = uid('chp');
+      subj.chapters.push({ id: chpId, name: clean, tests: [] });
+      state.impSelection = { subjectId: subj.id, chapterId: chpId };
+      saveState();
+      render();
+      showToast(`Added chapter "${clean}".`, 'success');
+    }
+
+    function addMindMapFolder(subjectCode, name) {
+      const clean = (name || '').trim();
+      if (!clean) return showToast('Folder name cannot be empty.', 'error');
+      const id = uid('mmf');
+      state.mindMapFolders[subjectCode].push({ id, name: clean });
+      state.activeMindMapFolderId[subjectCode] = id;
+      saveState();
+      render();
+      showToast(`Created ${subjectCode} folder "${clean}".`, 'success');
+    }
+
+    async function uploadMindMapFile(subjectCode, folderId, titleInput, file) {
+      if (!file) {
+        showToast('Please choose a PDF or Image file.', 'error');
+        return;
+      }
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      const isImage = file.type.startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(file.name);
+      if (!isPdf && !isImage) {
+        showToast('Only PDF or Image files are supported for Mind Maps.', 'error');
+        return;
+      }
+
+      try {
+        const id = uid('mm');
+        await idbPutMindMapBlob(id, file);
+        const cleanTitle = (titleInput || '').trim() || file.name.replace(/\.[^.]+$/, '');
+        state.mindMaps.unshift({
+          id,
+          subjectCode,
+          folderId,
+          title: cleanTitle,
+          fileName: file.name,
+          fileType: isPdf ? 'pdf' : 'image',
+        });
+        saveState();
+        render();
+        showToast(`Uploaded "${cleanTitle}".`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || 'Failed to save mind map.', 'error');
+      }
+    }
+
+    async function openMindMapViewer(mmId) {
+      const mm = state.mindMaps.find((m) => m.id === mmId);
+      if (!mm) return;
+      try {
+        const blob = await idbGetMindMapBlob(mmId);
+        if (!blob) {
+          showToast('File blob not found in browser storage.', 'error');
           return;
         }
-        state.examSession.remainingSeconds -= 1;
-        const timerEl = document.getElementById('exam-timer-display');
-        if (timerEl) {
-          timerEl.textContent = formatDuration(state.examSession.remainingSeconds);
-          if (state.examSession.remainingSeconds <= 300) {
-            timerEl.classList.remove('text-slate-900', 'dark:text-white');
-            timerEl.classList.add('text-rose-600', 'dark:text-rose-400', 'animate-pulse');
-          }
+        if (state.viewerObjectUrl) {
+          URL.revokeObjectURL(state.viewerObjectUrl);
         }
-        if (state.examSession.remainingSeconds <= 0) {
-          clearInterval(timerIntervalId);
-          timerIntervalId = null;
-          submitExam(true);
-        }
-      }, 1000);
+        state.viewerObjectUrl = URL.createObjectURL(blob);
+        state.viewerMindMapId = mmId;
+        mindMapZoom = 1;
+        render();
+      } catch (err) {
+        console.error(err);
+        showToast('Unable to open mind map viewer.', 'error');
+      }
     }
 
-    /**
-     * Submits exam session, computes score & accuracy, and saves attempt in localStorage
-     */
-    function submitExam(autoSubmitted = false) {
-      if (timerIntervalId) {
-        clearInterval(timerIntervalId);
-        timerIntervalId = null;
+    async function deleteMindMap(mmId) {
+      try {
+        await idbDeleteMindMapBlob(mmId);
+      } catch (err) {
+        console.error(err);
       }
+      if (state.viewerMindMapId === mmId) {
+        if (state.viewerObjectUrl) URL.revokeObjectURL(state.viewerObjectUrl);
+        state.viewerObjectUrl = null;
+        state.viewerMindMapId = null;
+      }
+      state.mindMaps = state.mindMaps.filter((m) => m.id !== mmId);
+      saveState();
+      render();
+      showToast('Mind map deleted.', 'info');
+    }
+
+    function startExam(testId, forcedOrientation = null) {
+      const found = findTestContainer(testId);
+      if (!found || !found.test || !found.test.questions?.length) {
+        showToast('This mock has no questions to start.', 'error');
+        return;
+      }
+
+      const t = found.test;
+      const orientation =
+        forcedOrientation === 'portrait'
+          ? 'portrait'
+          : forcedOrientation === 'landscape'
+          ? 'landscape'
+          : state.testOrientation || 'landscape';
+
+      state.testOrientation = orientation;
+
+      let locationLabel = 'CUET UG';
+      if (found.kind === 'tests') {
+        const fld = state.folders[t.category]?.find((f) => f.id === t.folderId);
+        locationLabel = `${t.category === 'pyq' ? 'Previous Year' : 'Mock Test'} • ${fld?.name || 'Folder'}`;
+      } else if (found.kind === 'imp') {
+        locationLabel = `Imp • ${found.subject?.name || ''} → ${found.chapter?.name || ''}`;
+      } else if (found.kind === 'repeated') {
+        locationLabel = `Most Repeated • ${found.subjectCode}`;
+      }
+
+      const durationSec = Math.max(60, (t.durationMinutes || 30) * 60);
+      const totalQ = t.questions.length;
+      const visited = new Array(totalQ).fill(false);
+      visited[0] = true;
+
+      state.examSession = {
+        testId: t.id,
+        title: t.title,
+        locationLabel,
+        orientation,
+        questions: t.questions.map((q) => ({
+          id: q.id,
+          text: q.text,
+          options: [...q.options],
+          correctIndex: q.correctIndex ?? 0,
+          explanation: q.explanation || '',
+        })),
+        answers: new Array(totalQ).fill(null),
+        reviewFlags: new Array(totalQ).fill(false),
+        visited,
+        currentIndex: 0,
+        totalSeconds: durationSec,
+        remainingSeconds: durationSec,
+        marksCorrect: t.marksCorrect ?? 4,
+        marksWrong: t.marksWrong ?? -1,
+      };
+
+      saveState();
+      navigateTo('exam');
+    }
+
+    function submitExam(autoSubmitted = false) {
+      stopExamTimer();
       const sess = state.examSession;
       if (!sess) return;
 
@@ -1184,14 +1179,18 @@
       let wrong = 0;
       let skipped = 0;
 
-      const detailed = sess.questions.map((q, idx) => {
+      const detailedQuestions = sess.questions.map((q, idx) => {
         const chosen = sess.answers[idx];
-        const isCorrect = chosen !== null && chosen === q.correctIndex;
-        const isWrong = chosen !== null && chosen !== q.correctIndex;
-        if (chosen === null) skipped += 1;
-        else if (isCorrect) correct += 1;
-        else wrong += 1;
-
+        let status = 'skipped';
+        if (chosen === null || chosen === undefined) {
+          skipped += 1;
+        } else if (chosen === q.correctIndex) {
+          correct += 1;
+          status = 'correct';
+        } else {
+          wrong += 1;
+          status = 'wrong';
+        }
         return {
           index: idx,
           text: q.text,
@@ -1199,90 +1198,83 @@
           correctIndex: q.correctIndex,
           chosenIndex: chosen,
           explanation: q.explanation || '',
-          status: chosen === null ? 'skipped' : isCorrect ? 'correct' : 'wrong',
+          status,
         };
       });
 
       const attempted = correct + wrong;
       const score = correct * (sess.marksCorrect ?? 4) + wrong * (sess.marksWrong ?? -1);
       const maxScore = sess.questions.length * (sess.marksCorrect ?? 4);
-      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 1000) / 10 : 0;
-      const timeTakenSec = Math.max(1, (sess.totalSeconds || 0) - Math.max(0, sess.remainingSeconds || 0));
+      const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+      const timeTakenSec = Math.max(0, (sess.totalSeconds || 0) - (sess.remainingSeconds || 0));
 
-      const resultObj = {
+      const attemptRecord = {
         id: uid('att'),
         testId: sess.testId,
         title: sess.title,
         locationLabel: sess.locationLabel,
-        orientation: sess.orientation,
         score,
         maxScore,
         accuracy,
         correct,
         wrong,
         skipped,
-        totalQuestions: sess.questions.length,
         timeTakenSec,
-        autoSubmitted,
-        completedAt: Date.now(),
-        questions: detailed,
+        createdAt: new Date().toISOString(),
+        questions: detailedQuestions,
       };
 
-      state.attempts.unshift({
-        id: resultObj.id,
-        testId: resultObj.testId,
-        title: resultObj.title,
-        locationLabel: resultObj.locationLabel,
-        score: resultObj.score,
-        maxScore: resultObj.maxScore,
-        accuracy: resultObj.accuracy,
-        correct: resultObj.correct,
-        wrong: resultObj.wrong,
-        skipped: resultObj.skipped,
-        totalQuestions: resultObj.totalQuestions,
-        timeTakenSec: resultObj.timeTakenSec,
-        completedAt: resultObj.completedAt,
-      });
-
-      state.lastResult = resultObj;
+      state.attempts.unshift(attemptRecord);
+      state.lastResult = attemptRecord;
       state.examSession = null;
-      state.view = 'result';
       saveState();
-      render();
-      showToast(autoSubmitted ? 'Time up! Test auto-submitted.' : 'Test submitted! Analytics updated.', 'success');
+      navigateTo('result');
+      showToast(autoSubmitted ? 'Time up! Test auto-submitted.' : 'Test submitted! View your score & accuracy.', 'success');
     }
 
-    function navigateTo(viewName) {
-      if (state.view === 'exam' && viewName !== 'exam' && state.examSession) {
-        if (timerIntervalId) {
-          clearInterval(timerIntervalId);
-          timerIntervalId = null;
-        }
-        state.examSession = null;
-      }
-      state.view = viewName;
-      saveState();
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function setTestOrientation(mode) {
-      state.testOrientation = mode === 'portrait' ? 'portrait' : 'landscape';
-      if (state.examSession) {
-        state.examSession.orientation = state.testOrientation;
-      }
-      saveState();
-      render();
-      showToast(`Test mode: ${state.testOrientation === 'landscape' ? 'Landscape' : 'Portrait'}`, 'info');
-    }
-
-    /**
-     * Renders shared top header with CUET UG brand, Landscape/Portrait toggle, and theme toggle
-     */
     function renderHeader() {
+      if (state.view === 'home') {
+        return `
+          <header class="sticky top-0 z-30 bg-[#09090b]/95 backdrop-blur-md border-b border-zinc-800/80">
+            <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onclick="openQuickMenuModal()"
+                aria-label="Menu"
+                class="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-200 hover:bg-zinc-800/80 transition"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onclick="navigateTo('home')"
+                class="flex items-center gap-1.5 text-base sm:text-lg font-extrabold tracking-tight"
+              >
+                <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">CUET</span>
+                <span class="text-white">UG</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="openHomeSearchModal()"
+                aria-label="Search"
+                class="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-200 hover:bg-zinc-800/80 transition"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </button>
+            </div>
+          </header>
+        `;
+      }
+
       const isLandscape = state.testOrientation === 'landscape';
       return `
-        <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <header class="sticky top-0 z-30 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-slate-200 dark:border-zinc-800">
           <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
             <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group shrink-0">
               <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center shadow-sm group-hover:bg-indigo-700 transition">
@@ -1290,7 +1282,7 @@
               </div>
               <div>
                 <div class="text-sm sm:text-base font-extrabold tracking-tight leading-none">CUET UG Studio</div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">Mock • PYQ • Imp • Repeated • Mind Map</div>
+                <div class="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 hidden sm:block">Mock • PYQ • Imp • Repeated • Mind Map</div>
               </div>
             </button>
 
@@ -1309,21 +1301,21 @@
                   return `<button type="button" onclick="navigateTo('${key}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                     active
                       ? 'bg-indigo-600 text-white'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      : 'text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800'
                   }">${label}</button>`;
                 })
                 .join('')}
             </nav>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700" title="Test Mode Orientation">
+              <div class="flex items-center bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl border border-slate-200 dark:border-zinc-800" title="Test Mode Orientation">
                 <button
                   type="button"
                   onclick="setTestOrientation('landscape')"
                   class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
                     isLandscape
                       ? 'bg-indigo-600 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
                   }"
                 >
                   Landscape
@@ -1334,7 +1326,7 @@
                   class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
                     !isLandscape
                       ? 'bg-indigo-600 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
                   }"
                 >
                   Portrait
@@ -1345,7 +1337,7 @@
                 type="button"
                 onclick="state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); render();"
                 aria-label="Toggle theme"
-                class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold"
+                class="p-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-bold"
               >
                 ${state.theme === 'dark' ? '☀' : '🌙'}
               </button>
@@ -1355,146 +1347,287 @@
       `;
     }
 
-    /**
-     * Renders CUET UG Home Screen with all navigation cards and quick summary stats
-     */
-    function renderHome() {
-      const mockCount = state.tests.filter((t) => t.category === 'mock').length;
-      const pyqCount = state.tests.filter((t) => t.category === 'pyq').length;
-      const impCount = state.impSubjects.reduce(
-        (acc, s) => acc + s.chapters.reduce((cAcc, c) => cAcc + (c.tests?.length || 0), 0),
-        0
-      );
-      const repCount = ['P', 'C', 'B', 'M'].reduce((acc, k) => acc + (state.repeatedTests[k]?.length || 0), 0);
-      const mmCount = state.mindMaps.length;
-      const avgAcc =
-        state.attempts.length > 0
-          ? (state.attempts.reduce((a, b) => a + (b.accuracy || 0), 0) / state.attempts.length).toFixed(1)
-          : '0.0';
-
-      const cards = [
-        {
-          id: 'mock',
-          badge: 'LANDSCAPE PRIORITY',
-          title: 'Mock Test',
-          desc: 'Create folders, add multiple mocks inside any folder, and practice in Landscape or Portrait mode.',
-          meta: `${state.folders.mock.length} Folders • ${mockCount} Mocks`,
-        },
-        {
-          id: 'pyq',
-          badge: 'FOLDERS & MOCKS',
-          title: 'Previous Year',
-          desc: 'Organize CUET UG PYQ folders and add multiple shift/topic mocks inside each folder.',
-          meta: `${state.folders.pyq.length} Folders • ${pyqCount} PYQ Sets`,
-        },
-        {
-          id: 'imp',
-          badge: 'SUBJECT → CHAPTER → MOCK',
-          title: 'Imp',
-          desc: 'Select Subject, pick or add a Chapter, and create/attempt multiple important mock tests.',
-          meta: `${state.impSubjects.length} Subjects • ${impCount} Mocks`,
-        },
-        {
-          id: 'repeated',
-          badge: 'P • C • B • M',
-          title: 'Most Repeated Question',
-          desc: 'Dedicated Physics, Chemistry, Biology, and Mathematics sets with multiple practice mocks.',
-          meta: `${repCount} Repeated Mocks`,
-        },
-        {
-          id: 'mindmap',
-          badge: 'P • C • B • PDF / IMAGE',
-          title: 'Mind Map',
-          desc: 'Browse Physics, Chemistry, and Biology folders and upload or view PDF and Image mind maps.',
-          meta: `${mmCount} Mind Maps Stored`,
-        },
-        {
-          id: 'creator',
-          badge: 'TXT & PDF IMPORT / EXPORT',
-          title: 'PDF / Create Mock',
-          desc: 'Upload .TXT or .PDF files, parse English/Hindi MCQs, export clean TXT/PDF, or build mocks manually.',
-          meta: 'Auto-Parser + Editor',
-        },
-        {
-          id: 'analytics',
-          badge: 'SCORE & ACCURACY',
-          title: 'Analytics',
-          desc: 'Track attempted tests, average accuracy, scores, and time spent across all CUET UG sections.',
-          meta: `${state.attempts.length} Attempts • ${avgAcc}% Avg Acc`,
-        },
+    function renderBottomNav(activeTab = 'home') {
+      const items = [
+        { key: 'home', label: 'Home', badge: 0, action: "navigateTo('home')" },
+        { key: 'updates', label: 'Updates', badge: 0, action: "openUpdatesModal()" },
+        { key: 'test', label: 'Test', badge: 0, action: "navigateTo('mock')" },
+        { key: 'notification', label: 'Notification', badge: 1, action: "openNotificationsModal()" },
+        { key: 'pyq', label: 'PYQ', badge: 0, action: "navigateTo('pyq')" },
       ];
 
       return `
-        <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-6 sm:py-8 flex-1">
-          <section class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white p-6 sm:p-8 mb-7 shadow-lg">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-              <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide mb-3">
-                  CUET UG PREPARATION HUB
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">CUET UG Studio</h1>
-                <p class="text-indigo-100 text-sm sm:text-base mt-1.5 max-w-2xl">
-                  Folders with multiple mocks, Subject → Chapter → Mocks, P/C/B/M repeated questions, P/C/B PDF &amp; Image mind maps, and Landscape/Portrait test mode.
-                </p>
-              </div>
-              <div class="flex flex-wrap gap-2.5 shrink-0">
-                <button
-                  type="button"
-                  onclick="navigateTo('mock')"
-                  class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 transition shadow-xs"
-                >
-                  Open Mock Test (Landscape)
-                </button>
-                <button
-                  type="button"
-                  onclick="startCreator({ category: 'mock' })"
-                  class="px-4 py-2.5 rounded-xl bg-indigo-500/30 border border-white/25 text-white font-bold text-sm hover:bg-indigo-500/45 transition"
-                >
-                  + Create / Import Mock
-                </button>
-              </div>
-            </div>
-          </section>
+        <nav class="sticky bottom-0 z-30 bg-[#121215]/95 backdrop-blur-md border-t border-zinc-800/90 text-zinc-400">
+          <div class="max-w-6xl mx-auto px-2 sm:px-6 h-16 grid grid-cols-5 items-center">
+            ${items
+              .map((item) => {
+                const active = activeTab === item.key;
+                let iconSvg = '';
+                if (item.key === 'home') {
+                  iconSvg = `<svg class="w-5 h-5" fill="${active ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>`;
+                } else if (item.key === 'updates') {
+                  iconSvg = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" d="M7 10h10M7 14h6"/></svg>`;
+                } else if (item.key === 'test') {
+                  iconSvg = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 12h6m-6 4h4"/></svg>`;
+                } else if (item.key === 'notification') {
+                  iconSvg = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0h6z"/></svg>`;
+                } else {
+                  iconSvg = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path stroke-linecap="round" d="M14 3v5h5M9 13h6M9 17h4"/></svg>`;
+                }
 
-          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            ${cards
-              .map(
-                (c) => `
+                return `
+                  <button
+                    type="button"
+                    onclick="${item.action}"
+                    class="flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition ${
+                      active ? 'text-sky-400 font-bold' : 'text-zinc-400 hover:text-zinc-200 font-medium'
+                    }"
+                  >
+                    <span class="relative inline-flex items-center justify-center">
+                      ${iconSvg}
+                      ${
+                        item.badge > 0
+                          ? `<span class="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold flex items-center justify-center leading-none">${item.badge}</span>`
+                          : ''
+                      }
+                    </span>
+                    <span class="text-[11px] leading-none">${item.label}</span>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        </nav>
+      `;
+    }
+
+    function openSubjectOrSection(itemKey, label) {
+      if (itemKey === 'mock') return navigateTo('mock');
+      if (itemKey === 'pyq') return navigateTo('pyq');
+      if (itemKey === 'imp') return navigateTo('imp');
+      if (itemKey === 'mindmap') return navigateTo('mindmap');
+      if (itemKey === 'repeated') return navigateTo('repeated');
+
+      const matchedSubj = (state.impSubjects || []).find(
+        (s) => s.name.toLowerCase() === label.toLowerCase() || s.name.toLowerCase().includes(label.toLowerCase())
+      );
+      if (matchedSubj) {
+        state.impSelection = {
+          subjectId: matchedSubj.id,
+          chapterId: matchedSubj.chapters?.[0]?.id || '',
+        };
+        saveState();
+        return navigateTo('imp');
+      }
+
+      const chpId = uid('chp');
+      const subId = uid('sub');
+      state.impSubjects.push({
+        id: subId,
+        name: label,
+        chapters: [{ id: chpId, name: `${label} — Chapter 1`, tests: [] }],
+      });
+      state.impSelection = { subjectId: subId, chapterId: chpId };
+      saveState();
+      navigateTo('imp');
+      showToast(`Opened "${label}" in Imp section.`, 'info');
+    }
+
+    function openQuickMenuModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-extrabold">CUET UG Studio Menu</h3>
+          <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeModal(); navigateTo('home');" class="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-left text-sm font-bold text-white">Home Grid</button>
+          <button type="button" onclick="closeModal(); navigateTo('mock');" class="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-left text-sm font-bold text-white">Mock Test (Landscape)</button>
+          <button type="button" onclick="closeModal(); navigateTo('pyq');" class="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-left text-sm font-bold text-white">Previous Year Paper</button>
+          <button type="button" onclick="closeModal(); navigateTo('imp');" class="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-left text-sm font-bold text-white">Important Question</button>
+          <button type="button" onclick="closeModal(); navigateTo('repeated');" class="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-left text-sm font-bold text-white">Most Repeated (P/C/B/M)</button>
+          <button type="button" onclick="closeModal(); navigateTo('mindmap');" class="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-left text-sm font-bold text-white">Mind Map (P/C/B)</button>
+          <button type="button" onclick="closeModal(); startCreator({ category: 'mock' });" class="p-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-left text-sm font-bold text-white">Import .TXT / .PDF Mock</button>
+          <button type="button" onclick="closeModal(); navigateTo('analytics');" class="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-left text-sm font-bold text-white">Score &amp; Accuracy</button>
+        </div>
+      `);
+    }
+
+    function openHomeSearchModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-extrabold">Search CUET UG Topics &amp; Mocks</h3>
+          <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+        </div>
+        <input
+          id="modal-search-input"
+          type="text"
+          value="${escapeHtml(state.searchQuery || '')}"
+          placeholder="Search Biology, Physics, Mock Test, PYQ, Mind Map..."
+          class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-700 bg-zinc-800 text-white text-sm mb-4"
+        />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="state.searchQuery = ''; saveState(); closeModal(); render();" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200">Clear</button>
+          <button type="button" onclick="state.searchQuery = document.getElementById('modal-search-input')?.value || ''; saveState(); closeModal(); render();" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950">Apply Filter</button>
+        </div>
+      `);
+      setTimeout(() => document.getElementById('modal-search-input')?.focus(), 40);
+    }
+
+    function openProfileModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-extrabold">Candidate Profile (${state.profileCompletion ?? 97}%)</h3>
+          <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+        </div>
+        <p class="text-xs text-zinc-300 mb-4 leading-relaxed">
+          Your CUET UG Studio workspace saves mocks, folders, mind maps, and attempt analytics locally in your browser.
+        </p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="state.profileCompletion = 100; saveState(); closeModal(); render(); showToast('Profile marked 100% complete!', 'success');" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950">Mark 100% Complete</button>
+        </div>
+      `);
+    }
+
+    function openUpdatesModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-extrabold">CUET UG Updates</h3>
+          <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+        </div>
+        <p class="text-xs text-zinc-300 leading-relaxed mb-4">
+          • Landscape test mode is prioritized for Mock Tests.<br/>
+          • Direct .TXT and .PDF upload cleans NTA/CBT scan artifacts automatically.<br/>
+          • Mind Maps support PDF &amp; Image files stored in IndexedDB.
+        </p>
+        <div class="flex justify-end">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-700 text-white">Close</button>
+        </div>
+      `);
+    }
+
+    function openNotificationsModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-extrabold">Notifications (1)</h3>
+          <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+        </div>
+        <div class="p-3 rounded-xl bg-zinc-800/80 border border-zinc-700 text-xs text-zinc-200 mb-4">
+          Ready for practice: Upload your question .TXT / .PDF files or open Mock Test in Landscape mode.
+        </div>
+        <div class="flex justify-end">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Got it</button>
+        </div>
+      `);
+    }
+
+    function renderHome() {
+      const homeCards = [
+        { key: 'mock', label: 'Mock Test', badgeText: '✓', badgeBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' },
+        { key: 'pyq', label: 'Previous Year Paper', badgeText: '✎', badgeBg: 'bg-sky-500/20 text-sky-400 border-sky-500/40' },
+        { key: 'imp', label: 'Important Question', badgeText: '★', badgeBg: 'bg-orange-500/20 text-orange-400 border-orange-500/40' },
+        { key: 'mindmap', label: 'Mind Map', badgeText: '❖', badgeBg: 'bg-purple-500/20 text-purple-400 border-purple-500/40' },
+        { key: 'repeated', label: 'Most Repeated Question', badgeText: '↻', badgeBg: 'bg-teal-500/20 text-teal-400 border-teal-500/40' },
+        { key: 'quant', label: 'Quantitative Aptitude', badgeText: '∑', badgeBg: 'bg-amber-500/20 text-amber-400 border-amber-500/40' },
+        { key: 'num_di', label: 'Numerical Aptitude, Data Interpretation', badgeText: '▦', badgeBg: 'bg-violet-500/20 text-violet-400 border-violet-500/40' },
+        { key: 'reasoning', label: 'Reasoning', badgeText: '⚙', badgeBg: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40' },
+        { key: 'gk', label: 'General Knowledge', badgeText: '◎', badgeBg: 'bg-fuchsia-500/20 text-fuchsia-400 border-fuchsia-500/40' },
+        { key: 'english', label: 'English', badgeText: 'EN', badgeBg: 'bg-blue-500/20 text-blue-400 border-blue-500/40' },
+        { key: 'hindi', label: 'Hindi', badgeText: 'हि', badgeBg: 'bg-lime-500/20 text-lime-400 border-lime-500/40' },
+        { key: 'maths', label: 'Mathematics', badgeText: 'π', badgeBg: 'bg-indigo-500/20 text-indigo-400 border-indigo-500/40' },
+        { key: 'physics', label: 'Physics', badgeText: '⚛', badgeBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' },
+        { key: 'chemistry', label: 'Chemistry', badgeText: '⚗', badgeBg: 'bg-amber-500/20 text-amber-400 border-amber-500/40' },
+        { key: 'biology', label: 'Biology', badgeText: '🧬', badgeBg: 'bg-sky-500/20 text-sky-400 border-sky-500/40' },
+        { key: 'agriculture', label: 'Agriculture', badgeText: '🌱', badgeBg: 'bg-green-500/20 text-green-400 border-green-500/40' },
+        { key: 'accountancy', label: 'Accountancy', badgeText: '▤', badgeBg: 'bg-rose-500/20 text-rose-400 border-rose-500/40' },
+        { key: 'business', label: 'Business Studies', badgeText: '🤝', badgeBg: 'bg-purple-500/20 text-purple-400 border-purple-500/40' },
+        { key: 'economics', label: 'Economics', badgeText: '📈', badgeBg: 'bg-blue-500/20 text-blue-400 border-blue-500/40' },
+        { key: 'history', label: 'History', badgeText: '♜', badgeBg: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/40' },
+        { key: 'pol_sci', label: 'Political Science', badgeText: '🏛', badgeBg: 'bg-orange-500/20 text-orange-400 border-orange-500/40' },
+        { key: 'geography', label: 'Geography', badgeText: '🌍', badgeBg: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40' },
+        { key: 'evs', label: 'Environmental Studies', badgeText: '🌿', badgeBg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' },
+        { key: 'mass_media', label: 'Mass Media & Communication', badgeText: '🎙', badgeBg: 'bg-violet-500/20 text-violet-400 border-violet-500/40' },
+      ];
+
+      const q = (state.searchQuery || '').trim().toLowerCase();
+      const filteredCards = q
+        ? homeCards.filter((c) => c.label.toLowerCase().includes(q))
+        : homeCards;
+
+      const pct = state.profileCompletion ?? 97;
+
+      return `
+        <main class="max-w-6xl mx-auto w-full bg-[#09090b] text-white flex-1">
+          <div class="bg-[#059669] text-white px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold tracking-tight">Profile Completed : ${pct}%</span>
+            <button
+              type="button"
+              onclick="openProfileModal()"
+              class="px-3 py-1 rounded-full bg-[#facc15] hover:bg-[#eab308] text-zinc-950 text-xs font-extrabold transition shrink-0"
+            >
+              Complete Profile &gt;
+            </button>
+          </div>
+
+          ${
+            state.showDisclaimer !== false
+              ? `
+            <div class="bg-[#fef9c3] text-zinc-900 px-3 sm:px-6 py-2 flex items-center justify-between gap-2 border-b border-amber-200/70">
+              <div class="flex items-center gap-2 text-[11px] sm:text-xs font-medium min-w-0">
+                <span class="w-4 h-4 rounded-full bg-sky-600 text-white text-[10px] font-extrabold inline-flex items-center justify-center shrink-0">i</span>
+                <span class="truncate sm:whitespace-normal">Disclaimer: This app is not affiliated with or represents any government entity.</span>
+              </div>
               <button
                 type="button"
-                onclick="${c.id === 'creator' ? `startCreator({ category: 'mock' })` : `navigateTo('${c.id}')`}"
-                class="text-left bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 rounded-2xl p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between group"
+                onclick="state.showDisclaimer = false; saveState(); render();"
+                aria-label="Dismiss disclaimer"
+                class="text-zinc-700 hover:text-zinc-950 font-extrabold text-xs px-1.5 py-0.5 rounded shrink-0"
               >
-                <div>
-                  <span class="inline-block text-[10px] font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 mb-3">
-                    ${c.badge}
-                  </span>
-                  <h2 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
-                    ${c.title}
-                  </h2>
-                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-                    ${c.desc}
-                  </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
-                  <span>${c.meta}</span>
-                  <span class="text-indigo-600 dark:text-indigo-400">Open →</span>
-                </div>
+                ✕
+              </button>
+            </div>
+          `
+              : ''
+          }
+
+          ${
+            q
+              ? `
+            <div class="px-3 sm:px-6 pt-3 flex items-center justify-between text-xs text-zinc-400">
+              <span>Showing ${filteredCards.length} match(es) for "${escapeHtml(state.searchQuery)}"</span>
+              <button type="button" onclick="state.searchQuery = ''; saveState(); render();" class="text-sky-400 font-bold hover:underline">Clear search</button>
+            </div>
+          `
+              : ''
+          }
+
+          <div class="px-2.5 sm:px-6 py-3.5 grid grid-cols-3 gap-2 sm:gap-3.5">
+            ${filteredCards
+              .map(
+                (card) => `
+              <button
+                type="button"
+                onclick="openSubjectOrSection('${card.key}', '${escapeHtml(card.label)}')"
+                class="text-left bg-[#18181b] hover:bg-[#222227] active:scale-[0.99] border border-zinc-800/90 hover:border-zinc-700 rounded-xl p-2.5 sm:p-4 flex items-center gap-2 sm:gap-3 transition min-h-[70px] sm:min-h-[82px]"
+              >
+                <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full border flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0 ${card.badgeBg}">
+                  ${card.badgeText}
+                </span>
+                <span class="text-[11px] sm:text-sm font-bold text-zinc-100 leading-snug line-clamp-2 break-words">
+                  ${escapeHtml(card.label)}
+                </span>
               </button>
             `
               )
               .join('')}
-          </section>
+          </div>
         </main>
+        ${renderBottomNav('home')}
       `;
     }
 
-    /**
-     * Renders reusable Folder + Multiple Mocks UI for 'mock' (Landscape prioritized) and 'pyq'
-     */
     function renderFolderMockSection(category) {
       const isMock = category === 'mock';
-      const title = isMock ? 'Mock Test' : 'Previous Year';
+      const title = isMock ? 'Mock Test' : 'Previous Year Paper';
       const folders = state.folders[category] || [];
       const activeFolderId = state.activeFolderId[category] || folders[0]?.id;
       const activeFolder = folders.find((f) => f.id === activeFolderId) || folders[0];
@@ -1517,7 +1650,7 @@
                 }
               </div>
               <h1 class="text-2xl font-extrabold mt-1">${title}</h1>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
                 Select or create a folder and add multiple mock tests inside it.
               </p>
             </div>
@@ -1526,7 +1659,7 @@
               <button
                 type="button"
                 onclick="promptNewFolder('${category}')"
-                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800"
               >
                 + Add Folder
               </button>
@@ -1541,8 +1674,7 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Folders Column -->
-            <aside class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+            <aside class="lg:col-span-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4">
               <div class="flex items-center justify-between mb-3">
                 <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Folders (${folders.length})</h2>
               </div>
@@ -1555,7 +1687,7 @@
                       <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${
                         selected
                           ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-400 dark:border-indigo-700'
-                          : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 hover:border-slate-300'
+                          : 'bg-slate-50/70 dark:bg-zinc-800/40 border-slate-200/80 dark:border-zinc-800 hover:border-slate-300'
                       }">
                         <button
                           type="button"
@@ -1563,7 +1695,7 @@
                           class="flex-1 text-left flex items-center justify-between gap-2 min-w-0"
                         >
                           <span class="font-bold text-sm truncate">${escapeHtml(f.name)}</span>
-                          <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 shrink-0">
+                          <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 shrink-0">
                             ${count}
                           </span>
                         </button>
@@ -1572,7 +1704,7 @@
                             type="button"
                             onclick="promptRenameFolder('${category}', '${f.id}')"
                             title="Rename folder"
-                            class="p-1.5 rounded-lg text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-700"
+                            class="p-1.5 rounded-lg text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-zinc-700"
                           >
                             ✎
                           </button>
@@ -1592,9 +1724,8 @@
               </div>
             </aside>
 
-            <!-- Mocks Inside Selected Folder -->
             <section class="lg:col-span-8 space-y-4">
-              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                   <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">${title} Folder</div>
                   <h2 class="text-lg font-extrabold">${escapeHtml(activeFolder?.name || 'Folder')}</h2>
@@ -1611,8 +1742,8 @@
               ${
                 folderTests.length === 0
                   ? `
-                <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center">
-                  <p class="text-sm font-bold text-slate-700 dark:text-slate-300">No mock tests in "${escapeHtml(activeFolder?.name || '')}" yet.</p>
+                <div class="bg-white dark:bg-zinc-900 border border-dashed border-slate-300 dark:border-zinc-700 rounded-2xl p-8 text-center">
+                  <p class="text-sm font-bold text-slate-700 dark:text-zinc-300">No mock tests in "${escapeHtml(activeFolder?.name || '')}" yet.</p>
                   <p class="text-xs text-slate-500 mt-1">Click "+ Add Mock Here" to add multiple mocks into this folder.</p>
                 </div>
               `
@@ -1624,9 +1755,6 @@
       `;
     }
 
-    /**
-     * Renders Imp section: Subject -> Chapter -> Multiple Mocks
-     */
     function renderImpSection() {
       const subjects = state.impSubjects || [];
       const activeSubj = subjects.find((s) => s.id === state.impSelection.subjectId) || subjects[0];
@@ -1641,8 +1769,8 @@
               <button type="button" onclick="navigateTo('home')" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
                 ← CUET UG Home
               </button>
-              <h1 class="text-2xl font-extrabold mt-1">Imp (Subject → Chapter → Mock)</h1>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              <h1 class="text-2xl font-extrabold mt-1">Important Question (Subject → Chapter → Mock)</h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
                 Choose a Subject, select a Chapter, and add or take multiple important mocks.
               </p>
             </div>
@@ -1650,14 +1778,14 @@
               <button
                 type="button"
                 onclick="promptNewImpSubject()"
-                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800"
               >
                 + Add Subject
               </button>
               <button
                 type="button"
                 onclick="promptNewImpChapter('${activeSubj?.id || ''}')"
-                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800"
               >
                 + Add Chapter
               </button>
@@ -1671,7 +1799,6 @@
             </div>
           </div>
 
-          <!-- Subject Pills -->
           <div class="flex flex-wrap gap-2 mb-5">
             ${subjects
               .map((s) => {
@@ -1683,7 +1810,7 @@
                     class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
                       selected
                         ? 'bg-indigo-600 text-white border-indigo-600'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                        : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 hover:border-indigo-400'
                     }"
                   >
                     ${escapeHtml(s.name)}
@@ -1694,8 +1821,7 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Chapters List -->
-            <aside class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+            <aside class="lg:col-span-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4">
               <div class="flex items-center justify-between mb-3">
                 <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                   ${escapeHtml(activeSubj?.name || 'Subject')} Chapters (${chapters.length})
@@ -1712,11 +1838,11 @@
                         class="w-full text-left p-3 rounded-xl border flex items-center justify-between gap-2 transition ${
                           selected
                             ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-400 dark:border-indigo-700 font-bold'
-                            : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 hover:border-slate-300'
+                            : 'bg-slate-50/70 dark:bg-zinc-800/40 border-slate-200/80 dark:border-zinc-800 hover:border-slate-300'
                         }"
                       >
                         <span class="text-sm truncate">${escapeHtml(c.name)}</span>
-                        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 shrink-0">
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 shrink-0">
                           ${c.tests?.length || 0}
                         </span>
                       </button>
@@ -1726,9 +1852,8 @@
               </div>
             </aside>
 
-            <!-- Mocks inside selected Chapter -->
             <section class="lg:col-span-8 space-y-4">
-              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                   <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">
                     ${escapeHtml(activeSubj?.name || '')} → Chapter
@@ -1747,7 +1872,7 @@
               ${
                 tests.length === 0
                   ? `
-                <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center">
+                <div class="bg-white dark:bg-zinc-900 border border-dashed border-slate-300 dark:border-zinc-700 rounded-2xl p-8 text-center">
                   <p class="text-sm font-bold">No mocks added in this chapter yet.</p>
                   <p class="text-xs text-slate-500 mt-1">Add multiple mocks under "${escapeHtml(activeChp?.name || '')}".</p>
                 </div>
@@ -1760,11 +1885,8 @@
       `;
     }
 
-    /**
-     * Renders Most Repeated Question section: P, C, B, M with multiple mocks
-     */
     function renderRepeatedSection() {
-      const code = state.repeatedSubject || 'P';
+      const code = ['P', 'C', 'B', 'M'].includes(state.repeatedSubject) ? state.repeatedSubject : 'B';
       const labels = {
         P: 'P — Physics',
         C: 'C — Chemistry',
@@ -1781,7 +1903,7 @@
                 ← CUET UG Home
               </button>
               <h1 class="text-2xl font-extrabold mt-1">Most Repeated Question (P, C, B, M)</h1>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
                 Switch between P, C, B, and M and add or practice multiple repeated-question mocks.
               </p>
             </div>
@@ -1806,7 +1928,7 @@
                     class="p-3.5 rounded-2xl border text-left transition ${
                       active
                         ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                        : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 hover:border-indigo-400'
                     }"
                   >
                     <div class="text-sm font-extrabold">${labels[k]}</div>
@@ -1821,7 +1943,7 @@
             ${
               tests.length === 0
                 ? `
-              <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center">
+              <div class="bg-white dark:bg-zinc-900 border border-dashed border-slate-300 dark:border-zinc-700 rounded-2xl p-8 text-center">
                 <p class="text-sm font-bold">No mocks in ${labels[code]} yet.</p>
                 <button
                   type="button"
@@ -1839,9 +1961,6 @@
       `;
     }
 
-    /**
-     * Renders Mind Map section: P, C, B -> Folders -> PDF/Image Upload + Interactive Viewer
-     */
     function renderMindMapSection() {
       const code = ['P', 'C', 'B'].includes(state.mindMapSubject) ? state.mindMapSubject : 'B';
       const subjNames = { P: 'Physics', C: 'Chemistry', B: 'Biology' };
@@ -1859,7 +1978,7 @@
                 ← CUET UG Home
               </button>
               <h1 class="text-2xl font-extrabold mt-1">Mind Map (P, C, B)</h1>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
                 Create folders inside P, C, or B and upload PDF or Image mind maps.
               </p>
             </div>
@@ -1867,7 +1986,7 @@
               <button
                 type="button"
                 onclick="promptNewMindMapFolder('${code}')"
-                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800"
               >
                 + Add Folder in ${code}
               </button>
@@ -1881,7 +2000,6 @@
             </div>
           </div>
 
-          <!-- P, C, B Tabs -->
           <div class="grid grid-cols-3 gap-2.5 mb-6">
             ${['P', 'C', 'B']
               .map((k) => {
@@ -1894,7 +2012,7 @@
                     class="p-3.5 rounded-2xl border text-left transition ${
                       active
                         ? 'bg-indigo-600 text-white border-indigo-600'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                        : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 hover:border-indigo-400'
                     }"
                   >
                     <div class="text-sm font-extrabold">${k} — ${subjNames[k]}</div>
@@ -1906,8 +2024,7 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Folders -->
-            <aside class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+            <aside class="lg:col-span-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4">
               <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">
                 ${code} Folders (${folders.length})
               </h2>
@@ -1923,11 +2040,11 @@
                         class="w-full text-left p-3 rounded-xl border flex items-center justify-between gap-2 transition ${
                           selected
                             ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-400 dark:border-indigo-700 font-bold'
-                            : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 hover:border-slate-300'
+                            : 'bg-slate-50/70 dark:bg-zinc-800/40 border-slate-200/80 dark:border-zinc-800 hover:border-slate-300'
                         }"
                       >
                         <span class="text-sm truncate">${escapeHtml(f.name)}</span>
-                        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 shrink-0">
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 shrink-0">
                           ${cnt}
                         </span>
                       </button>
@@ -1937,9 +2054,8 @@
               </div>
             </aside>
 
-            <!-- Mind Map Files -->
             <section class="lg:col-span-8 space-y-4">
-              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                   <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">${subjNames[code]} Mind Maps</div>
                   <h2 class="text-lg font-extrabold">${escapeHtml(activeFolder?.name || 'Folder')}</h2>
@@ -1956,7 +2072,7 @@
               ${
                 items.length === 0
                   ? `
-                <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center">
+                <div class="bg-white dark:bg-zinc-900 border border-dashed border-slate-300 dark:border-zinc-700 rounded-2xl p-8 text-center">
                   <p class="text-sm font-bold">No PDF or Image mind maps in "${escapeHtml(activeFolder?.name || '')}" yet.</p>
                   <p class="text-xs text-slate-500 mt-1">Click "+ Upload PDF / Image" to add a mind map.</p>
                 </div>
@@ -1966,7 +2082,7 @@
                   ${items
                     .map(
                       (mm) => `
-                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                    <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
                       <div>
                         <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${
                           mm.fileType === 'pdf'
@@ -1978,7 +2094,7 @@
                         <h3 class="text-base font-bold mt-2">${escapeHtml(mm.title)}</h3>
                         <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(mm.fileName)}</p>
                       </div>
-                      <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                      <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-zinc-800">
                         <button
                           type="button"
                           onclick="openMindMapViewer('${mm.id}')"
@@ -2005,7 +2121,7 @@
               ${
                 viewingMap && state.viewerObjectUrl
                   ? `
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
+                <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5">
                   <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                     <div>
                       <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Interactive Mind Map Viewer</div>
@@ -2014,19 +2130,19 @@
                     <div class="flex flex-wrap items-center gap-2">
                       ${
                         viewingMap.fileType === 'image'
-                          ? `<button type="button" onclick="mindMapZoom = Math.max(0.5, +(mindMapZoom - 0.25).toFixed(2)); render();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">−</button>
+                          ? `<button type="button" onclick="mindMapZoom = Math.max(0.5, +(mindMapZoom - 0.25).toFixed(2)); render();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700">−</button>
                              <span class="text-xs font-bold font-mono px-1">${Math.round(mindMapZoom * 100)}%</span>
-                             <button type="button" onclick="mindMapZoom = Math.min(3, +(mindMapZoom + 0.25).toFixed(2)); render();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">+</button>
-                             <button type="button" onclick="mindMapZoom = 1; render();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Reset</button>`
+                             <button type="button" onclick="mindMapZoom = Math.min(3, +(mindMapZoom + 0.25).toFixed(2)); render();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700">+</button>
+                             <button type="button" onclick="mindMapZoom = 1; render();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700">Reset</button>`
                           : ''
                       }
-                      <a href="${state.viewerObjectUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+                      <a href="${state.viewerObjectUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800">
                         Open Fullscreen
                       </a>
                       <button
                         type="button"
                         onclick="if (state.viewerObjectUrl) URL.revokeObjectURL(state.viewerObjectUrl); state.viewerObjectUrl = null; state.viewerMindMapId = null; mindMapZoom = 1; render();"
-                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200"
                       >
                         Close Viewer ✕
                       </button>
@@ -2034,8 +2150,8 @@
                   </div>
                   ${
                     viewingMap.fileType === 'pdf'
-                      ? `<iframe src="${state.viewerObjectUrl}" class="w-full h-[540px] rounded-xl border border-slate-200 dark:border-slate-800 bg-white"></iframe>`
-                      : `<div class="rounded-xl overflow-auto max-h-[560px] border border-slate-200 dark:border-slate-800 bg-slate-950 flex justify-center p-3 custom-scrollbar">
+                      ? `<iframe src="${state.viewerObjectUrl}" class="w-full h-[540px] rounded-xl border border-slate-200 dark:border-zinc-800 bg-white"></iframe>`
+                      : `<div class="rounded-xl overflow-auto max-h-[560px] border border-slate-200 dark:border-zinc-800 bg-zinc-950 flex justify-center p-3 custom-scrollbar">
                            <img src="${state.viewerObjectUrl}" alt="${escapeHtml(viewingMap.title)}" style="transform: scale(${mindMapZoom}); transform-origin: center center;" class="max-h-[520px] w-auto object-contain rounded-lg transition-transform duration-150" />
                          </div>`
                   }
@@ -2049,13 +2165,10 @@
       `;
     }
 
-    /**
-     * Renders a mock test card with Landscape-prioritized start button + Portrait option
-     */
     function renderTestCard(t, prioritizeLandscape = false) {
       const qCount = t.questions?.length || 0;
       return `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-2xs">
+        <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-2xs">
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">
@@ -2088,14 +2201,14 @@
             <button
               type="button"
               onclick="startExam('${t.id}', 'portrait')"
-              class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800 transition"
             >
               Portrait
             </button>
             <button
               type="button"
               onclick="startCreator({ testId: '${t.id}' })"
-              class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+              class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-800"
             >
               Edit
             </button>
@@ -2111,9 +2224,6 @@
       `;
     }
 
-    /**
-     * Renders the Creator / TXT & PDF Parser / Manual Editor view
-     */
     function renderCreator() {
       if (!creatorDraft) {
         startCreator({ category: 'mock' });
@@ -2138,7 +2248,7 @@
               <button
                 type="button"
                 onclick="const cat = creatorDraft?.category || 'mock'; creatorDraft = null; navigateTo(cat);"
-                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800"
               >
                 Cancel
               </button>
@@ -2152,8 +2262,7 @@
             </div>
           </div>
 
-          <!-- 1. Destination & Test Settings -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-6">
+          <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 mb-6">
             <h2 class="text-base font-bold mb-4">1. Section, Folder &amp; Test Settings</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
@@ -2163,7 +2272,7 @@
                   type="text"
                   value="${escapeHtml(d.title)}"
                   placeholder="e.g., CUET UG Biology Set 01"
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                 />
               </div>
 
@@ -2172,7 +2281,7 @@
                 <select
                   id="creator-category"
                   onchange="syncCreatorFormToDraft(); render();"
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                 >
                   <option value="mock" ${d.category === 'mock' ? 'selected' : ''}>Mock Test (Folder)</option>
                   <option value="pyq" ${d.category === 'pyq' ? 'selected' : ''}>Previous Year (Folder)</option>
@@ -2188,7 +2297,7 @@
                   <label class="block text-xs font-bold mb-1">Select Folder</label>
                   <select
                     id="creator-folder"
-                    class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                   >
                     ${catFolders
                       .map((f) => `<option value="${f.id}" ${f.id === d.folderId ? 'selected' : ''}>${escapeHtml(f.name)}</option>`)
@@ -2207,7 +2316,7 @@
                   <select
                     id="creator-imp-subject"
                     onchange="syncCreatorFormToDraft(); render();"
-                    class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                   >
                     ${state.impSubjects
                       .map((s) => `<option value="${s.id}" ${s.id === selectedSubj?.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`)
@@ -2218,7 +2327,7 @@
                   <label class="block text-xs font-bold mb-1">Chapter</label>
                   <select
                     id="creator-imp-chapter"
-                    class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                   >
                     ${chapters
                       .map((c) => `<option value="${c.id}" ${c.id === d.chapterId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`)
@@ -2236,7 +2345,7 @@
                   <label class="block text-xs font-bold mb-1">Subject (P / C / B / M)</label>
                   <select
                     id="creator-repeated-subject"
-                    class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                   >
                     <option value="P" ${d.subjectCode === 'P' ? 'selected' : ''}>P — Physics</option>
                     <option value="C" ${d.subjectCode === 'C' ? 'selected' : ''}>C — Chemistry</option>
@@ -2256,7 +2365,7 @@
                   min="1"
                   max="300"
                   value="${d.durationMinutes}"
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                 />
               </div>
 
@@ -2264,7 +2373,7 @@
                 <label class="block text-xs font-bold mb-1">Marking Scheme</label>
                 <select
                   id="creator-marking"
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                 >
                   <option value="4_-1" ${d.marksCorrect === 4 && d.marksWrong === -1 ? 'selected' : ''}>+4 Correct / -1 Wrong</option>
                   <option value="1_0" ${d.marksCorrect === 1 && d.marksWrong === 0 ? 'selected' : ''}>+1 Correct / 0 Wrong</option>
@@ -2273,8 +2382,7 @@
             </div>
           </div>
 
-          <!-- 2. TXT / PDF Upload, Export & Bilingual Parser -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-6">
+          <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 mb-6">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
               <div>
                 <h2 class="text-base font-bold">2. TXT / PDF Import, Export &amp; Bilingual Parser (English / हिंदी)</h2>
@@ -2287,21 +2395,21 @@
                   <span>Upload .TXT</span>
                   <input id="import-txt-file" type="file" accept=".txt,text/plain" class="hidden" />
                 </label>
-                <label class="cursor-pointer px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <label class="cursor-pointer px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800">
                   <span>Upload .PDF</span>
                   <input id="import-pdf-file" type="file" accept="application/pdf,.pdf" class="hidden" />
                 </label>
                 <button
                   type="button"
                   onclick="exportGeneratedQuizTxt()"
-                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800"
                 >
                   Export .TXT
                 </button>
                 <button
                   type="button"
                   onclick="exportGeneratedQuizPdf()"
-                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800"
                 >
                   Export .PDF
                 </button>
@@ -2312,7 +2420,7 @@
               id="creator-raw-text"
               rows="7"
               placeholder="Q1. Which of the following is a Mendelian disorder?&#10;1. Haemophilia&#10;2. Down's syndrome&#10;3. Cystic fibrosis&#10;4. Phenylketonuria&#10;Ans: 2"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-mono custom-scrollbar"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs sm:text-sm font-mono custom-scrollbar"
             >${escapeHtml(d.rawText || '')}</textarea>
 
             <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
@@ -2334,7 +2442,6 @@
             </div>
           </div>
 
-          <!-- 3. Question-by-Question Editor -->
           <div class="space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-bold">3. Questions (${d.questions.length})</h2>
@@ -2354,7 +2461,7 @@
             ${d.questions
               .map(
                 (q, idx) => `
-              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">Question ${idx + 1}</span>
                   ${
@@ -2374,7 +2481,7 @@
                   id="q-text-${idx}"
                   rows="2"
                   placeholder="Enter question text..."
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                 >${escapeHtml(q.text)}</textarea>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -2386,7 +2493,7 @@
                       type="text"
                       value="${escapeHtml(q.options[oIdx] || '')}"
                       placeholder="Option ${oIdx + 1}"
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                     />
                   `
                     )
@@ -2398,7 +2505,7 @@
                     <label class="block text-xs font-bold mb-1">Correct Option</label>
                     <select
                       id="q-correct-${idx}"
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                     >
                       ${[0, 1, 2, 3]
                         .map(
@@ -2415,7 +2522,7 @@
                       type="text"
                       value="${escapeHtml(q.explanation || '')}"
                       placeholder="Short note or solution..."
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"
                     />
                   </div>
                 </div>
@@ -2428,9 +2535,6 @@
       `;
     }
 
-    /**
-     * Renders the full exam screen with Landscape / Portrait layout, timer, and question palette
-     */
     function renderExam() {
       const sess = state.examSession;
       if (!sess) {
@@ -2445,17 +2549,17 @@
       const isLandscape = sess.orientation === 'landscape';
 
       const paletteHtml = `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+        <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Question Palette</h2>
-            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">${idx + 1} / ${sess.questions.length}</span>
+            <span class="text-xs font-bold text-slate-600 dark:text-zinc-300">${idx + 1} / ${sess.questions.length}</span>
           </div>
 
           <div class="grid grid-cols-2 gap-2 text-[11px] font-semibold mb-3">
             <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-emerald-500 inline-block"></span> Answered</div>
             <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-rose-500 inline-block"></span> Not Answered</div>
             <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-purple-600 inline-block"></span> Marked Review</div>
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-slate-200 dark:bg-slate-700 inline-block"></span> Not Visited</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-slate-200 dark:bg-zinc-700 inline-block"></span> Not Visited</div>
           </div>
 
           <div class="grid grid-cols-6 sm:grid-cols-8 ${isLandscape ? 'lg:grid-cols-5' : 'lg:grid-cols-8'} gap-1.5 max-h-64 overflow-y-auto custom-scrollbar pr-1">
@@ -2464,12 +2568,12 @@
                 const ans = sess.answers[qIdx];
                 const rev = sess.reviewFlags[qIdx];
                 const vis = sess.visited[qIdx];
-                let cls = 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200';
+                let cls = 'bg-slate-200 dark:bg-zinc-700 text-slate-800 dark:text-zinc-200';
                 if (rev) cls = 'bg-purple-600 text-white';
                 else if (ans !== null) cls = 'bg-emerald-500 text-white';
                 else if (vis) cls = 'bg-rose-500 text-white';
 
-                const ring = qIdx === idx ? 'ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-slate-900' : '';
+                const ring = qIdx === idx ? 'ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-zinc-900' : '';
                 return `
                   <button
                     type="button"
@@ -2498,9 +2602,9 @@
       `;
 
       const questionPanelHtml = `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+        <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
           <div>
-            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-zinc-800">
               <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                 Question ${idx + 1} of ${sess.questions.length}
               </span>
@@ -2524,17 +2628,17 @@
                       class="text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${
                         isSelected
                           ? 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-600 dark:border-indigo-500 ring-1 ring-indigo-600'
-                          : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+                          : 'bg-slate-50/70 dark:bg-zinc-800/40 border-slate-200 dark:border-zinc-700 hover:border-indigo-400'
                       }"
                     >
                       <span class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 ${
                         isSelected
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300'
+                          : 'bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-600 text-slate-700 dark:text-zinc-300'
                       }">
                         ${oIdx + 1}
                       </span>
-                      <span class="text-sm font-medium text-slate-800 dark:text-slate-100 leading-snug">${escapeHtml(opt)}</span>
+                      <span class="text-sm font-medium text-slate-800 dark:text-zinc-100 leading-snug">${escapeHtml(opt)}</span>
                     </button>
                   `;
                 })
@@ -2542,12 +2646,12 @@
             </div>
           </div>
 
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="pt-4 border-t border-slate-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onclick="state.examSession.answers[${idx}] = null; render();"
-                class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800"
               >
                 Clear Response
               </button>
@@ -2578,7 +2682,7 @@
                     render();
                   }
                 "
-                class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-zinc-800"
               >
                 Previous
               </button>
@@ -2604,8 +2708,7 @@
 
       return `
         <main class="${isLandscape ? 'max-w-7xl' : 'max-w-3xl'} mx-auto w-full px-3 sm:px-6 py-5 flex-1">
-          <!-- Exam Top Bar -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="min-w-0">
               <div class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 truncate">
                 ${escapeHtml(sess.locationLabel || 'CUET UG Exam')} • ${isLandscape ? 'Landscape Mode' : 'Portrait Mode'}
@@ -2613,7 +2716,7 @@
               <h1 class="text-base sm:text-lg font-extrabold truncate">${escapeHtml(sess.title)}</h1>
             </div>
             <div class="flex items-center gap-3 shrink-0">
-              <div class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-right">
+              <div class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-right">
                 <div class="text-[10px] font-bold uppercase text-slate-500">Time Left</div>
                 <div
                   id="exam-timer-display"
@@ -2642,9 +2745,6 @@
       `;
     }
 
-    /**
-     * Renders exam result summary & question-by-question review
-     */
     function renderResult() {
       const res = state.lastResult;
       if (!res) {
@@ -2654,7 +2754,7 @@
 
       return `
         <main class="max-w-5xl mx-auto w-full px-3 sm:px-6 py-6 flex-1">
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 mb-6">
+          <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 mb-6">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
               <div>
                 <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(res.locationLabel || 'CUET UG')}</div>
@@ -2671,7 +2771,7 @@
                 <button
                   type="button"
                   onclick="navigateTo('analytics')"
-                  class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800"
                 >
                   All Analytics
                 </button>
@@ -2687,15 +2787,15 @@
                 <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">Accuracy</div>
                 <div class="text-xl font-extrabold mt-0.5">${res.accuracy}%</div>
               </div>
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700">
                 <div class="text-xs font-bold text-slate-500">Correct / Wrong</div>
                 <div class="text-lg font-extrabold mt-0.5">${res.correct} ✓ / ${res.wrong} ✕</div>
               </div>
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700">
                 <div class="text-xs font-bold text-slate-500">Skipped</div>
                 <div class="text-xl font-extrabold mt-0.5">${res.skipped}</div>
               </div>
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700">
                 <div class="text-xs font-bold text-slate-500">Time Taken</div>
                 <div class="text-xl font-extrabold font-mono mt-0.5">${formatDuration(res.timeTakenSec)}</div>
               </div>
@@ -2711,9 +2811,9 @@
                     ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                     : item.status === 'wrong'
                     ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
-                    : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+                    : 'bg-slate-200 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300';
                 return `
-                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
+                  <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5">
                     <div class="flex items-center justify-between gap-2 mb-2">
                       <span class="text-xs font-extrabold text-slate-500">Q${item.index + 1}</span>
                       <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${badgeClass}">
@@ -2726,7 +2826,7 @@
                         .map((opt, oIdx) => {
                           const isRight = oIdx === item.correctIndex;
                           const isChosen = oIdx === item.chosenIndex;
-                          let style = 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700';
+                          let style = 'bg-slate-50 dark:bg-zinc-800/40 border-slate-200 dark:border-zinc-700';
                           if (isRight) style = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 font-bold';
                           else if (isChosen) style = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 font-bold';
                           return `
@@ -2741,7 +2841,7 @@
                     </div>
                     ${
                       item.explanation
-                        ? `<p class="text-xs text-slate-600 dark:text-slate-400 mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+                        ? `<p class="text-xs text-slate-600 dark:text-zinc-400 mt-3 pt-2.5 border-t border-slate-100 dark:border-zinc-800">
                              <span class="font-bold">Explanation:</span> ${escapeHtml(item.explanation)}
                            </p>`
                         : ''
@@ -2755,9 +2855,6 @@
       `;
     }
 
-    /**
-     * Renders score & accuracy analytics persisted in localStorage
-     */
     function renderAnalytics() {
       const attempts = state.attempts || [];
       const totalAttempts = attempts.length;
@@ -2791,19 +2888,19 @@
           </div>
 
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+            <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4">
               <div class="text-xs font-bold text-slate-500">Tests Attempted</div>
               <div class="text-2xl font-extrabold mt-1">${totalAttempts}</div>
             </div>
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+            <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4">
               <div class="text-xs font-bold text-slate-500">Average Accuracy</div>
               <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">${avgAccuracy}%</div>
             </div>
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+            <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4">
               <div class="text-xs font-bold text-slate-500">Highest Score</div>
               <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">${bestScore}</div>
             </div>
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+            <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4">
               <div class="text-xs font-bold text-slate-500">Total Practice Time</div>
               <div class="text-2xl font-extrabold font-mono mt-1">${formatDuration(totalTime)}</div>
             </div>
@@ -2812,7 +2909,7 @@
           ${
             totalAttempts === 0
               ? `
-            <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center">
+            <div class="bg-white dark:bg-zinc-900 border border-dashed border-slate-300 dark:border-zinc-700 rounded-2xl p-8 text-center">
               <p class="text-sm font-bold">No mock test attempts recorded yet.</p>
               <button
                 type="button"
@@ -2824,11 +2921,11 @@
             </div>
           `
               : `
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+            <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs sm:text-sm">
                   <thead>
-                    <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+                    <tr class="border-b border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-800/60">
                       <th class="py-3 px-4 font-bold">Test</th>
                       <th class="py-3 px-4 font-bold">Score</th>
                       <th class="py-3 px-4 font-bold">Accuracy</th>
@@ -2840,7 +2937,7 @@
                     ${attempts
                       .map(
                         (a) => `
-                      <tr class="border-b border-slate-100 dark:border-slate-800/70">
+                      <tr class="border-b border-slate-100 dark:border-zinc-800/70">
                         <td class="py-3 px-4">
                           <div class="font-bold">${escapeHtml(a.title)}</div>
                           <div class="text-[11px] text-slate-500">${escapeHtml(a.locationLabel || '')}</div>
@@ -2863,15 +2960,12 @@
       `;
     }
 
-    /**
-     * Modal helpers for creating/renaming folders, subjects, chapters, and uploading mind maps
-     */
     function promptNewFolder(category) {
       openModal(`
         <h3 class="text-lg font-extrabold mb-3">New Folder</h3>
-        <input id="modal-folder-name" type="text" placeholder="Folder name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-4" />
+        <input id="modal-folder-name" type="text" placeholder="Folder name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm mb-4" />
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Cancel</button>
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700">Cancel</button>
           <button type="button" onclick="const v = document.getElementById('modal-folder-name')?.value || ''; closeModal(); addFolder('${category}', v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Create</button>
         </div>
       `);
@@ -2882,9 +2976,9 @@
       const f = state.folders[category].find((x) => x.id === folderId);
       openModal(`
         <h3 class="text-lg font-extrabold mb-3">Rename Folder</h3>
-        <input id="modal-rename-folder" type="text" value="${escapeHtml(f?.name || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-4" />
+        <input id="modal-rename-folder" type="text" value="${escapeHtml(f?.name || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm mb-4" />
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Cancel</button>
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700">Cancel</button>
           <button type="button" onclick="const v = document.getElementById('modal-rename-folder')?.value || ''; closeModal(); renameFolder('${category}', '${folderId}', v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Save</button>
         </div>
       `);
@@ -2893,9 +2987,9 @@
     function promptNewImpSubject() {
       openModal(`
         <h3 class="text-lg font-extrabold mb-3">Add Subject in Imp</h3>
-        <input id="modal-imp-sub" type="text" placeholder="e.g., Physics, Chemistry, Biology" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-4" />
+        <input id="modal-imp-sub" type="text" placeholder="e.g., Physics, Chemistry, Biology" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm mb-4" />
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Cancel</button>
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700">Cancel</button>
           <button type="button" onclick="const v = document.getElementById('modal-imp-sub')?.value || ''; closeModal(); addImpSubject(v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Add Subject</button>
         </div>
       `);
@@ -2905,9 +2999,9 @@
       if (!subjectId) return showToast('Select a subject first.', 'error');
       openModal(`
         <h3 class="text-lg font-extrabold mb-3">Add Chapter</h3>
-        <input id="modal-imp-chp" type="text" placeholder="Chapter name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-4" />
+        <input id="modal-imp-chp" type="text" placeholder="Chapter name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm mb-4" />
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Cancel</button>
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700">Cancel</button>
           <button type="button" onclick="const v = document.getElementById('modal-imp-chp')?.value || ''; closeModal(); addImpChapter('${subjectId}', v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Add Chapter</button>
         </div>
       `);
@@ -2916,9 +3010,9 @@
     function promptNewMindMapFolder(subjectCode) {
       openModal(`
         <h3 class="text-lg font-extrabold mb-3">New Mind Map Folder (${subjectCode})</h3>
-        <input id="modal-mm-folder" type="text" placeholder="Folder name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm mb-4" />
+        <input id="modal-mm-folder" type="text" placeholder="Folder name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm mb-4" />
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Cancel</button>
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700">Cancel</button>
           <button type="button" onclick="const v = document.getElementById('modal-mm-folder')?.value || ''; closeModal(); addMindMapFolder('${subjectCode}', v);" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Create</button>
         </div>
       `);
@@ -2931,7 +3025,7 @@
         <div class="space-y-3 mb-4">
           <div>
             <label class="block text-xs font-bold mb-1">Mind Map Title</label>
-            <input id="modal-mm-title" type="text" placeholder="e.g., Genetics Flowchart" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+            <input id="modal-mm-title" type="text" placeholder="e.g., Genetics Flowchart" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold mb-1">Choose PDF or Image File</label>
@@ -2939,7 +3033,7 @@
           </div>
         </div>
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700">Cancel</button>
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-zinc-700">Cancel</button>
           <button
             type="button"
             onclick="
@@ -2956,9 +3050,6 @@
       `);
     }
 
-    /**
-     * Main render dispatcher for active view
-     */
     function render() {
       applyThemeClass();
       const root = document.getElementById('app');
@@ -2967,31 +3058,31 @@
       let bodyHtml = '';
       switch (state.view) {
         case 'mock':
-          bodyHtml = renderFolderMockSection('mock');
+          bodyHtml = renderFolderMockSection('mock') + renderBottomNav('test');
           break;
         case 'pyq':
-          bodyHtml = renderFolderMockSection('pyq');
+          bodyHtml = renderFolderMockSection('pyq') + renderBottomNav('pyq');
           break;
         case 'imp':
-          bodyHtml = renderImpSection();
+          bodyHtml = renderImpSection() + renderBottomNav('home');
           break;
         case 'repeated':
-          bodyHtml = renderRepeatedSection();
+          bodyHtml = renderRepeatedSection() + renderBottomNav('home');
           break;
         case 'mindmap':
-          bodyHtml = renderMindMapSection();
+          bodyHtml = renderMindMapSection() + renderBottomNav('home');
           break;
         case 'creator':
-          bodyHtml = renderCreator();
+          bodyHtml = renderCreator() + renderBottomNav('home');
           break;
         case 'exam':
           bodyHtml = renderExam();
           break;
         case 'result':
-          bodyHtml = renderResult();
+          bodyHtml = renderResult() + renderBottomNav('home');
           break;
         case 'analytics':
-          bodyHtml = renderAnalytics();
+          bodyHtml = renderAnalytics() + renderBottomNav('home');
           break;
         case 'home':
         default:
